@@ -9,3 +9,7 @@ test:
 .PHONY: plates
 plates:
 	uv run --locked python scripts/02_targets.py plates
+
+.PHONY: panel
+panel: plates
+	uv run --locked python scripts/02_targets.py panel

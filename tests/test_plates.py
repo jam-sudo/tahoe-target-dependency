@@ -1,11 +1,6 @@
-import runpy
-from pathlib import Path
-
 import pytest
 
-
-module = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/02_targets.py"))
-select_plates = module["select_plates"]
+from plates import select_plates
 
 
 def test_wells_vehicles_and_replicates():

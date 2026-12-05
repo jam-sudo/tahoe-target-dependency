@@ -1,0 +1,143 @@
+import csv
+import hashlib
+import json
+import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import duckdb
+
+from inputs import download, source_file, sources, temporary_path, verify, write_tsv
+from plates import dose_um, plate_number
+
+
+KEY_QUERY = """
+SELECT DISTINCT plate, drug, concentration, concentration_unit, Cell_ID_DepMap
+FROM read_parquet(?)
+ORDER BY ALL
+"""
+
+
+def read_keys(path):
+    with duckdb.connect(config={"threads": 2}) as conn:
+        return conn.execute(KEY_QUERY, [str(path)]).fetchall()
+
+
+def shard_keys(row, cache):
+    output = cache / (row["checksum"] + ".json")
+    if output.exists():
+        try:
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            content = payload["keys"].encode()
+            if hashlib.sha256(content).hexdigest() == payload["sha256"]:
+                return json.loads(content)
+        except (KeyError, UnicodeError, json.JSONDecodeError, AttributeError, TypeError):
+            pass
+        print(f"처리 키 캐시 재검증: {output.name}", flush=True)
+
+    path = Path("data/raw/tahoe") / row["path"]
+    if path.exists():
+        verify(path, row)
+        keys = read_keys(path)
+    else:
+        with temporary_path(cache) as temp:
+            download(row, temp)
+            keys = read_keys(temp)
+    content = json.dumps(keys, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    payload = {"sha256": hashlib.sha256(content.encode()).hexdigest(), "keys": content}
+    with temporary_path(cache) as temp:
+        temp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        temp.replace(output)
+    return keys
+
+
+def census(shards):
+    query_hash = hashlib.sha256(KEY_QUERY.encode()).hexdigest()
+    cache = Path("data/derived/key_inventory") / query_hash
+    keys = set()
+    audit = []
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        for row, records in zip(shards, workers.map(lambda r: shard_keys(r, cache), shards), strict=True):
+            keys.update(map(tuple, records))
+            audit.append((row["path"], row["checksum"], len(records)))
+            if len(audit) % 100 == 0 or len(audit) == len(shards):
+                print(f"처리 키 {len(audit)}/{len(shards)} 파일", flush=True)
+    return keys, audit
+
+
+def depmap_models(model_path, effect_path):
+    with model_path.open(encoding="utf-8-sig", newline="") as file:
+        lineages = {}
+        for row in csv.DictReader(file):
+            model = row["ModelID"]
+            if model in lineages:
+                raise ValueError(f"중복 ModelID: {model}")
+            lineages[model] = row["OncotreeLineage"].strip()
+    with effect_path.open(encoding="utf-8-sig", newline="") as file:
+        header = file.readline().split(",", 1)[0]
+        if header != "":
+            raise ValueError("Chronos 첫 열 헤더 불일치")
+        models = set()
+        for line in file:
+            model = line.split(",", 1)[0]
+            if not re.fullmatch(r"ACH-[0-9]{6}", model) or model in models:
+                raise ValueError(f"잘못된 Chronos ModelID: {model}")
+            models.add(model)
+    return models, lineages
+
+
+def model_panel(keys, plates, models, lineages):
+    counts = {}
+    reasons = Counter()
+    for raw_plate, raw_drug, raw_dose, unit, model in keys:
+        dose = dose_um(raw_dose, unit)
+        plate = plate_number(raw_plate)
+        drug = raw_drug.strip() if raw_drug else ""
+        if dose is None:
+            reason = "invalid_dose_or_unit"
+        elif dose != 0.5:
+            reason = "other_dose"
+        elif plate is None or not drug:
+            reason = "invalid_treatment_key"
+        elif (drug, plate) not in plates:
+            reason = "not_selected_drug_plate"
+        else:
+            reason = "selected_drug_plate"
+            counts.setdefault(model or "", set()).add(drug)
+        reasons[reason] += 1
+    panel, overlap = [], []
+    for model, drugs in sorted(counts.items()):
+        lineage = lineages.get(model, "")
+        if not re.fullmatch(r"ACH-[0-9]{6}", model):
+            status = "invalid_model_id"
+        elif model not in models:
+            status = "no_chronos"
+        elif not lineage:
+            status = "no_lineage"
+        else:
+            status = "selected"
+            panel.append((model, lineage))
+        overlap.append((model, lineage, len(drugs), status))
+    return panel, overlap, sorted(reasons.items())
+
+
+def build_panel():
+    inputs = sources()
+    with Path("config/plates.tsv").open(encoding="utf-8", newline="") as file:
+        plates = {(r["drug"], int(r["plate"])) for r in csv.DictReader(file, delimiter="\t")
+                  if r["dose_um"] == "0.5" and r["decision"] == "selected"}
+    if not plates:
+        raise ValueError("선정된 주 농도 plate 없음")
+    depmap = {r["path"]: source_file(r) for r in inputs if r["source"] == "depmap"}
+    models, lineages = depmap_models(depmap["Model.csv"], depmap["CRISPRGeneEffect.csv"])
+    shards = [r for r in inputs if r["path"].startswith("metadata/pseudobulk_differential_expression/")]
+    if len(shards) != 1026 or len({r["path"] for r in shards}) != 1026:
+        raise ValueError("DE manifest 파일 수 불일치")
+    keys, audit = census(shards)
+    panel, overlap, reasons = model_panel(keys, plates, models, lineages)
+    write_tsv("results/tables/key_qc.tsv", ("decision", "n_distinct_keys"), reasons)
+    write_tsv("results/tables/key_inventory.tsv", ("path", "sha256", "distinct_keys"), audit)
+    write_tsv("results/tables/model_overlap.tsv", ("model_id", "lineage", "n_primary_drugs", "decision"), overlap)
+    write_tsv("config/panel.tsv", ("model_id", "lineage"), panel)
+    print(f"고유 조건 키 {len(keys):,}개, 교집합 모델 {len(panel)}개")

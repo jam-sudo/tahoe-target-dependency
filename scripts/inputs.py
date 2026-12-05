@@ -33,15 +33,19 @@ def verify(path, row):
             raise ValueError(f"체크섬 불일치: {path}")
 
 
+def download(row, path):
+    with urlopen(row["url"], timeout=90) as response, path.open("wb") as out:
+        shutil.copyfileobj(response, out, 1024 * 1024)
+    verify(path, row)
+
+
 def source_file(row):
     path = Path("data/raw") / row["source"] / row["path"]
     if path.exists():
         verify(path, row)
         return path
     with temporary_path(path.parent) as temp:
-        with urlopen(row["url"], timeout=90) as response, temp.open("wb") as out:
-            shutil.copyfileobj(response, out, 1024 * 1024)
-        verify(temp, row)
+        download(row, temp)
         temp.replace(path)
     return path
 

@@ -5,3 +5,7 @@ manifest:
 
 test:
 	uv run --locked pytest -q
+
+.PHONY: plates
+plates:
+	uv run --locked python scripts/02_targets.py plates

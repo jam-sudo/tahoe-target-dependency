@@ -4,7 +4,7 @@ manifest:
 	uv run --locked python scripts/01_manifest.py
 
 test:
-	uv run --locked pytest -q
+	uv run --locked --group curation pytest -q
 
 .PHONY: plates
 plates:
@@ -13,3 +13,7 @@ plates:
 .PHONY: panel
 panel: plates
 	uv run --locked python scripts/02_targets.py panel
+
+.PHONY: identity
+identity:
+	uv run --locked --group curation python scripts/compound_identity.py

@@ -17,3 +17,7 @@ panel: plates
 .PHONY: identity
 identity:
 	uv run --locked --group curation python scripts/compound_identity.py
+
+.PHONY: variation
+variation:
+	uv run --locked python scripts/02_targets.py variation

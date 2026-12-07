@@ -20,9 +20,10 @@ def test_panel_uses_primary_selected_drug_plate_and_chronos_lineage():
         ("2", "X", 0.05, "uM", "ACH-000005"),
         ("2", "X", 0.5, "mM", "ACH-000006"),
     ]
-    panel, overlap, reasons = model_panel(keys, {("X", 2)}, {"ACH-000001", "ACH-000003"},
+    panel, overlap, reasons, coverage = model_panel(keys, {("X", 2), ("Z", 1)}, {"ACH-000001", "ACH-000003"},
                                          {"ACH-000001": "Lung", "ACH-000002": "Skin"})
     assert panel == [("ACH-000001", "Lung")]
+    assert coverage == [("X", 2, 1), ("Z", 1, 0)]
     assert overlap == [("ACH-000001", "Lung", 1, "selected"), ("ACH-000002", "Skin", 1, "no_chronos"),
                        ("ACH-000003", "", 1, "no_lineage"), ("NA", "", 1, "invalid_model_id")]
     assert dict(reasons) == {"invalid_dose_or_unit": 1, "not_selected_drug_plate": 1,

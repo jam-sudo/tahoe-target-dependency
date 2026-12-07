@@ -1,0 +1,380 @@
+drug	pubchem_cid	molecule_chembl_id	parent_chembl_id	identity_decision	moa_fine	tahoe_targets	entrez	primary_plate	panel_models_observed	sample_sd	variation_decision	mechanism_ids	target_ids	actions	mechanism_decision	selected_formulation	decision
+(R)-Verapamil (hydrochloride)	170014	CHEMBL1994739	CHEMBL197	exact_structure	unclear	ABCB1	5243	5	38	0.1180676549105079	low_variation				no_mechanism		low_variation
+(S)-Crizotinib	56671814	CHEMBL1825141	CHEMBL1825141	exact_structure	unclear	NUDT1	4521	8	38	0.13811631466372554	low_variation				no_mechanism		low_variation
+18β-Glycyrrhetinic acid	10114	CHEMBL230006	CHEMBL230006	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+4EGI-1	5717952	CHEMBL3310197	CHEMBL3310197	exact_structure	Protein synthesis inhibitor	EIF4E	1977	2	38	0.32981724881701285	eligible				no_mechanism		no_mechanism
+5-Azacytidine	9444	CHEMBL1489	CHEMBL1489	exact_structure	DNA methyltransferase inhibitor	DNMT1	1786	11	38	0.17348844508471314	eligible	1873|1894|652|654	CHEMBL1992|CHEMBL1993|CHEMBL2311221|CHEMBL2311222	INHIBITOR	multiple_human_targets		multiple_human_targets
+5-Fluorouracil	3385	CHEMBL185	CHEMBL185	exact_structure	DNA synthesis/repair inhibitor	TYMS	7298	11	38	0.7859138934699685	eligible	1888|1895|486	CHEMBL1952|CHEMBL2311221|CHEMBL2311222	INHIBITOR	multiple_human_targets		multiple_human_targets
+8-Hydroxyquinoline	1923	CHEMBL310555	CHEMBL310555	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+9-ING-41	44582816	CHEMBL483465	CHEMBL483465	exact_structure	GSK3 inhibitor	GSK3B	2932	2	38	0.23886278294785526	eligible	8017	CHEMBL262	INHIBITOR	matched	9-ING-41	eligible
+APTO-253	11960271	CHEMBL4297261	CHEMBL4297261	exact_structure	unclear	MYC, KLF4		2	38						not_applicable		multiple_tahoe_targets
+AT7519	11338033	CHEMBL445813	CHEMBL445813	exact_structure	CDK inhibitor	CDK2, CDK4, CDK5, CDK6, CDK9, CDK1, CDK7, GSK3B		2	38			4632	CHEMBL3559691	INHIBITOR	not_applicable		multiple_tahoe_targets
+AZD-7648	135151360	CHEMBL4439259	CHEMBL4439259	exact_structure	DNA synthesis/repair inhibitor	PRKDC		2	38		no_gene_column				no_mechanism		no_gene_column
+AZD-8055	25262965	CHEMBL1801204	CHEMBL1801204	exact_structure	MTOR inhibitor	MTOR	2475	2	38	0.2605737394654009	eligible	4149	CHEMBL2842	INHIBITOR	matched	AZD-8055	eligible
+AZD1390	126689157	CHEMBL4594429	CHEMBL4594429	exact_structure	unclear	ATM	472	2	38	0.2353331878615659	eligible				no_mechanism		no_mechanism
+AZD2858	10138980	CHEMBL2177161	CHEMBL2177161	exact_structure	GSK3 inhibitor	GSK3B, GSK3A		2	38						not_applicable		multiple_tahoe_targets
+Abemaciclib	46220502	CHEMBL3301610	CHEMBL3301610	exact_structure	CDK inhibitor	CDK4, CDK6		2	38			4758|4759	CHEMBL2508|CHEMBL331	INHIBITOR	not_applicable		multiple_tahoe_targets
+Abiraterone acetate	9821849	CHEMBL271227	CHEMBL271227	exact_structure	unclear	CYP17A1	1586	11	38	0.09126883479955082	low_variation	947	CHEMBL3522	INHIBITOR	matched		low_variation
+Acetazolamide	1986	CHEMBL20	CHEMBL20	exact_structure	unclear			11	38			15|17|92|928|929|93|959|960	CHEMBL205|CHEMBL261|CHEMBL3242|CHEMBL3729	INHIBITOR	not_applicable		no_tahoe_target
+Acetohexamide	1989	CHEMBL1589	CHEMBL1589	exact_structure	unclear			5	38			1250	CHEMBL2096972	BLOCKER	not_applicable		no_tahoe_target
+Adagrasib	138611145	CHEMBL4594350	CHEMBL4594350	exact_structure	RAS inhibitor	KRAS	3845	8	38	0.8462548707001432	eligible	8840	CHEMBL2189121	INHIBITOR	matched	Adagrasib	eligible
+Adenine	190	CHEMBL226345	CHEMBL226345	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Adenosine	60961	CHEMBL477	CHEMBL477	exact_structure	unclear	ADORA1, ADORA2A, ADORA2B, ADORA3		5	38			1215	CHEMBL2111329	AGONIST	not_applicable		multiple_tahoe_targets
+Afatinib	10184653	CHEMBL1173655	CHEMBL1173655	exact_structure	EGFR/ERBB inhibitor	EGFR, ERBB2		2	38			2234|2257|2258	CHEMBL1824|CHEMBL203|CHEMBL3009	INHIBITOR	not_applicable		multiple_tahoe_targets
+Aliskiren	5493444	CHEMBL1639	CHEMBL1639	exact_structure	unclear	REN	5972	5	38	0.09542636126402972	low_variation	640	CHEMBL286	INHIBITOR	matched		low_variation
+Allantoin	204	CHEMBL593429	CHEMBL593429	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Allopurinol	135401907	CHEMBL1467	CHEMBL1467	exact_structure	unclear	XDH	7498	11	38	0.07950736937871687	low_variation	437|439	CHEMBL1929	INHIBITOR	matched		low_variation
+Almonertinib (hydrochloride)	137319707		CHEMBL4761468	salt_parent	EGFR/ERBB inhibitor	EGFR	1956	5	38	0.24644512749885672	eligible	8143|8387	CHEMBL203	INHIBITOR	matched	Almonertinib (hydrochloride)	eligible
+Almonertinib (mesylate)	162368359	CHEMBL5095491	CHEMBL4761468	exact_structure	EGFR/ERBB inhibitor	EGFR	1956	8	38	0.24644512749885672	eligible	8143|8387	CHEMBL203	INHIBITOR	matched	Almonertinib (hydrochloride)	duplicate_parent
+Alpelisib	56649450	CHEMBL2396661	CHEMBL2396661	exact_structure	PI3K/AKT inhibitor	PIK3CA	5290	2	38	0.31565949759012946	eligible	4681	CHEMBL4005	INHIBITOR	matched	Alpelisib	eligible
+Altretamine	2123	CHEMBL1455	CHEMBL1455	exact_structure	DNA synthesis/repair inhibitor			8	38			1857	CHEMBL2311221	INHIBITOR	not_applicable		no_tahoe_target
+Amsacrine	2179	CHEMBL43	CHEMBL43	exact_structure	DNA synthesis/repair inhibitor	TOP2A	7153	5	38	0.5336492168920572	eligible	6455	CHEMBL2094255	INHIBITOR	not_single_protein		not_single_protein
+Anastrozole	2187	CHEMBL1399	CHEMBL1399	exact_structure	unclear	CYP19A1	1588	2	38	0.09494073867195073	low_variation	523	CHEMBL1978	INHIBITOR	matched		low_variation
+Anethole trithione	2194	CHEMBL178862	CHEMBL178862	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Apalutamide	24872560	CHEMBL3183409	CHEMBL3183409	exact_structure	Androgen receptor antagonist	AR	367	8	38	0.10494982395480171	low_variation	5219	CHEMBL1871	ANTAGONIST	matched		low_variation
+Aprepitant	135413536	CHEMBL1471	CHEMBL1471	exact_structure	unclear	TACR1	6869	11	38	0.10367423096964955	low_variation	1371	CHEMBL249	ANTAGONIST	matched		low_variation
+Arbutin	440936	CHEMBL232202	CHEMBL232202	exact_structure	unclear	MYC, KLF4		8	38			8857	CHEMBL1973	INHIBITOR	not_applicable		multiple_tahoe_targets
+Artemether	68911	CHEMBL566534	CHEMBL566534	exact_structure	unclear			11	38			1001	CHEMBL613897	INHIBITOR	not_applicable		no_tahoe_target
+Artesunate	6917864	CHEMBL361497	CHEMBL361497	exact_structure	JAK/STAT inhibitor			5	38			2202			not_applicable		no_tahoe_target
+Asciminib	72165228	CHEMBL4208229	CHEMBL4208229	exact_structure	Other TK inhibitor	ABL1	25	11	38	0.15869485881217582	eligible	4093|9527	CHEMBL1862|CHEMBL2096618	INHIBITOR	multiple_human_targets		multiple_human_targets
+Aspirin	2244	CHEMBL25	CHEMBL25	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2		11	38			1187	CHEMBL2094253	INHIBITOR	not_applicable		multiple_tahoe_targets
+Ataluren	11219835	CHEMBL256997	CHEMBL256997	exact_structure	unclear	CFTR	1080	11	38	0.09401505404612877	low_variation	8024	CHEMBL3987582	MODULATOR	not_single_protein		low_variation
+Atazanavir (sulfate)	158550	CHEMBL1200678	CHEMBL1163	exact_structure	unclear	CYP3A4	1576	11	38	0.13436506159972672	low_variation	1500	CHEMBL243	INHIBITOR	no_human_target		low_variation
+Auranofin	24199313			unresolved_components	unclear	TXNRD1, TXNRD2		11	38						not_applicable		multiple_tahoe_targets
+Azithromycin (hydrate)	3033819		CHEMBL529	salt_parent	unclear			5	38			1788	CHEMBL2363135	INHIBITOR	not_applicable		no_tahoe_target
+BAY1125976	70817911	CHEMBL4751394	CHEMBL4751394	exact_structure	PI3K/AKT inhibitor	AKT1, AKT2, AKT3		2	38			4156|4157	CHEMBL2431|CHEMBL4282	INHIBITOR	not_applicable		multiple_tahoe_targets
+BI-3406	138911318	CHEMBL4519023	CHEMBL4519023	exact_structure	RAS inhibitor	KRAS, SOS1		2	38						not_applicable		multiple_tahoe_targets
+BI-78D3	2747117	CHEMBL508280	CHEMBL508280	exact_structure	Other MAPK inhibitor			2	38						not_applicable		no_tahoe_target
+Baicalin	64982	CHEMBL485818	CHEMBL485818	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Balsalazide (sodium hydrate)	92044433		CHEMBL1208641	salt_parent	JAK/STAT inhibitor	IL6, STAT3		5	38						not_applicable		multiple_tahoe_targets
+Belinostat	6918638	CHEMBL408513	CHEMBL408513	exact_structure	HDAC inhibitor	HDAC6	10013	11	38	0.08659861984663361	low_variation	2279	CHEMBL2093865	INHIBITOR	not_single_protein		low_variation
+Belumosudil	11950170	CHEMBL2005186	CHEMBL2005186	exact_structure	unclear	ROCK2, ROCK1		8	38			8779|8780	CHEMBL2111459|CHEMBL2973	INHIBITOR	not_applicable		multiple_tahoe_targets
+Belumosudil (mesylate)	146681181	CHEMBL4802130	CHEMBL2005186	exact_structure	unclear	ROCK2, ROCK1		2	38			8779|8780	CHEMBL2111459|CHEMBL2973	INHIBITOR	not_applicable		multiple_tahoe_targets
+Belzutifan	117947097	CHEMBL4585668	CHEMBL4585668	exact_structure	unclear	EPAS1	2034	2	38	0.10601740478890133	low_variation	8567	CHEMBL1744522	INHIBITOR	matched		low_variation
+Bendamustine	65628	CHEMBL487253	CHEMBL487253	exact_structure	DNA synthesis/repair inhibitor			8	38			1844	CHEMBL2311221	INHIBITOR	not_applicable		no_tahoe_target
+Benproperine (phosphate)	167811	CHEMBL4544020	CHEMBL2105910	exact_structure	unclear	ARPC2	10109	8	38	0.20265869524603464	eligible				no_mechanism		no_mechanism
+Bentamapimod	10195250	CHEMBL3545213	CHEMBL3545213	exact_structure	Other MAPK inhibitor	MAPK8, MAPK9, MAPK10		2	38			4628	CHEMBL2096667	INHIBITOR	not_applicable		multiple_tahoe_targets
+Benztropine (mesylate)	238053	CHEMBL85236	CHEMBL116590	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Berbamine	275182	CHEMBL504323	CHEMBL504323	exact_structure	unclear	CACNA1C	775	5	38	0.08295969295623884	low_variation				no_mechanism		low_variation
+Berbamine (dihydrochloride)	16217067	CHEMBL3142494	CHEMBL504323	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Berberine (chloride hydrate)	155074		CHEMBL295124	salt_parent	unclear			5	38						not_applicable		no_tahoe_target
+Bergenin	66065	CHEMBL273019	CHEMBL273019	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Bestatin	72172	CHEMBL29292	CHEMBL29292	exact_structure	unclear	ANPEP	290	8	38	0.12244963053618131	low_variation				no_mechanism		low_variation
+Bestatin (hydrochloride)	11957481	CHEMBL538595	CHEMBL29292	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Betamethasone dipropionate	21800	CHEMBL1200384	CHEMBL1200384	exact_structure	Glucocorticoid receptor agonist	NR3C1	2908	8	38	0.10751771103681045	low_variation	778	CHEMBL2034	AGONIST	ineligible_action		low_variation
+Bexarotene	82146	CHEMBL1023	CHEMBL1023	exact_structure	Retinoic receptor agonist	RXRA, RXRB, RXRG		11	38			1576	CHEMBL2363070	AGONIST	not_applicable		multiple_tahoe_targets
+Bicalutamide	2375	CHEMBL409	CHEMBL409	exact_structure	Androgen receptor antagonist	AR	367	11	38	0.10494982395480171	low_variation	1320	CHEMBL1871	ANTAGONIST	matched		low_variation
+Bimatoprost	5311027	CHEMBL1200963	CHEMBL1200963	exact_structure	unclear			5	38			645	CHEMBL1987	AGONIST	not_applicable		no_tahoe_target
+Bimiralisib	58507717	CHEMBL4084907	CHEMBL4084907	exact_structure	PI3K/AKT inhibitor	PIK3CA, PIK3CB, MTOR		2	38						not_applicable		multiple_tahoe_targets
+Binimetinib	10288191	CHEMBL3187723	CHEMBL3187723	exact_structure	MEK inhibitor	MAP2K1, MAP2K2		2	38			5301|5302	CHEMBL2964|CHEMBL3587	INHIBITOR	not_applicable		multiple_tahoe_targets
+Bisoprolol (hemifumarate)	168312271			unresolved_components	Adrenoceptor agonist	ADRB1	153	8	38	0.07667806889848744	low_variation				not_applicable		unresolved_components
+Bortezomib	387447	CHEMBL325041	CHEMBL325041	exact_structure	Proteasome inhibitor	PSMB5	5693	2	38	0.6604839853290573	eligible	1431|9841	CHEMBL2364701	INHIBITOR	not_single_protein		not_single_protein
+Bosentan (hydrate)	185462		CHEMBL957	salt_parent	unclear	EDNRA, EDNRB		8	38			1040	CHEMBL2096678	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Brimonidine	2435	CHEMBL844	CHEMBL844	exact_structure	Adrenoceptor agonist	ADRA2A, ADRA2B, ADRA2C		11	38			1138	CHEMBL2095158	AGONIST	not_applicable		multiple_tahoe_targets
+Brivudine	446727	CHEMBL31634	CHEMBL31634	exact_structure	unclear			2	38						not_applicable		no_tahoe_target
+Budesonide	5281004	CHEMBL1370	CHEMBL1370	exact_structure	Glucocorticoid receptor agonist	NR3C1	2908	11	38	0.10751771103681045	low_variation	812	CHEMBL2034	AGONIST	ineligible_action		low_variation
+Busulfan	2478	CHEMBL820	CHEMBL820	exact_structure	DNA synthesis/repair inhibitor			5	38			1851	CHEMBL2311221	INHIBITOR	not_applicable		no_tahoe_target
+CP21R7	5327711	CHEMBL54547	CHEMBL54547	exact_structure	GSK3 inhibitor	GSK3B, PRKCA		2	38						not_applicable		multiple_tahoe_targets
+Cabozantinib (S-malate)	25102846	CHEMBL2103868	CHEMBL2105717	exact_structure	Multi-TK inhibitor	MET, KDR, AXL		11	38			753|954	CHEMBL279|CHEMBL3717	INHIBITOR	not_applicable		multiple_tahoe_targets
+Canagliflozin	24812758	CHEMBL2048484	CHEMBL2048484	exact_structure	Glucose transporter inhibitor	SLC5A2	6524	8	38	0.08602600928107627	low_variation	939	CHEMBL3884	INHIBITOR	matched		low_variation
+Canagliflozin (hemihydrate)	24997615	CHEMBL2103841	CHEMBL2048484	exact_structure	Glucose transporter inhibitor	SLC5A2	6524	11	38	0.08602600928107627	low_variation	939	CHEMBL3884	INHIBITOR	matched		low_variation
+Capivasertib	25227436	CHEMBL2325741	CHEMBL2325741	exact_structure	PI3K/AKT inhibitor	AKT1, AKT2, AKT3, RPS6KB1, PRKACA, ROCK2, ROCK1		2	38			7260	CHEMBL2111353	INHIBITOR	not_applicable		multiple_tahoe_targets
+Capmatinib	25145656	CHEMBL3188267	CHEMBL3188267	exact_structure	EGFR/ERBB inhibitor	MET	4233	2	38	0.11629338970259684	low_variation	4867|7763	CHEMBL3717	INHIBITOR	matched		low_variation
+Captopril	44093	CHEMBL1560	CHEMBL1560	exact_structure	unclear	ACE	1636	11	38	0.12531871522167937	low_variation	114	CHEMBL1808	INHIBITOR	matched		low_variation
+Carbamazepine	2554	CHEMBL108	CHEMBL108	exact_structure	HDAC inhibitor			11	38			1972	CHEMBL2331043	BLOCKER	not_applicable		no_tahoe_target
+Carbidopa (monohydrate)	2563	CHEMBL1179357	CHEMBL1179357	exact_structure	unclear	AHR	196	13	38	0.2175138007691481	eligible				no_mechanism		no_mechanism
+Celecoxib	2662	CHEMBL118	CHEMBL118	exact_structure	Cyclooxygenase inhibitor	PTGS2	5743	2	38	0.06972791756593597	low_variation	1462	CHEMBL230	INHIBITOR	matched		low_variation
+Cepharanthine	10206	CHEMBL449782	CHEMBL449782	exact_structure	unclear	CYP3A4, CYP2E1, CYP2C9		5	38						not_applicable		multiple_tahoe_targets
+Chlorhexidine (diacetate)	9562059	CHEMBL486819	CHEMBL790	exact_structure	unclear			5	38			1812	CHEMBL2364031	INHIBITOR	not_applicable		no_tahoe_target
+Ciclopirox	2749	CHEMBL1413	CHEMBL1413	exact_structure	unclear			5	38			2200|2224	CHEMBL2363058|CHEMBL2366381	CHELATING AGENT	not_applicable		no_tahoe_target
+Cilostazol	2754	CHEMBL799	CHEMBL799	exact_structure	unclear	PDE3A	5139	8	38	0.07382331587969664	low_variation	1380	CHEMBL241	INHIBITOR	matched		low_variation
+Cinacalcet	156419	CHEMBL1201284	CHEMBL1201284	exact_structure	unclear	CASR	846	11	38	0.1005501131894374	low_variation	357	CHEMBL1878	POSITIVE ALLOSTERIC MODULATOR	ineligible_action		low_variation
+Citalopram (hydrobromide)	77995	CHEMBL1200781	CHEMBL549	exact_structure	unclear	SLC6A4	6532	11	38	0.11972506569608898	low_variation	397	CHEMBL228	INHIBITOR	matched		low_variation
+Clobetasol propionate	32798	CHEMBL1159650	CHEMBL1159650	exact_structure	unclear	CYP3A5,CYP3A4		11	38			768	CHEMBL2034	AGONIST	not_applicable		multiple_tahoe_targets
+Clofarabine	119182	CHEMBL1750	CHEMBL1750	exact_structure	DNA synthesis/repair inhibitor			8	38			1259|1879|1915	CHEMBL2095215|CHEMBL2311221|CHEMBL2363042	INHIBITOR	not_applicable		no_tahoe_target
+Clonidine (hydrochloride)	20179	CHEMBL1705	CHEMBL134	exact_structure	Adrenoceptor agonist	ADRA2A, ADRA2B, ADRA2C		5	38			1142|1145	CHEMBL2095158	AGONIST	not_applicable		multiple_tahoe_targets
+Clopidogrel	60606	CHEMBL1771	CHEMBL1771	exact_structure	unclear	P2RY12	64805	11	38	0.08515906896912878	low_variation	10003|1501|9915|9963	CHEMBL2001	ANTAGONIST	matched		low_variation
+Clotrimazole	2812	CHEMBL104	CHEMBL104	exact_structure	unclear	CYP2A6, CYP51A1		5	38			1442	CHEMBL1780	INHIBITOR	not_applicable		multiple_tahoe_targets
+Cloxacillin (sodium)	23675320	CHEMBL262636	CHEMBL891	exact_structure	unclear			5	38			1425	CHEMBL2363021	INHIBITOR	not_applicable		no_tahoe_target
+Cobimetinib	16222096	CHEMBL2146883	CHEMBL2146883	exact_structure	MEK inhibitor	MAP2K1	5604	8	38	0.2315474344001761	eligible	2422|2423|5324|5325	CHEMBL2964|CHEMBL3587	INHIBITOR	multiple_human_targets		multiple_human_targets
+Crizotinib (hydrochloride)	71576688		CHEMBL601719	salt_parent	Multi-TK inhibitor	ALK, MET, ROS1		11	38			10125|10127|8635|8637|955|973	CHEMBL2111387|CHEMBL2689|CHEMBL3717|CHEMBL3883330|CHEMBL4247|CHEMBL5568	INHIBITOR	not_applicable		multiple_tahoe_targets
+Cyclosporin A	5284373	CHEMBL160	CHEMBL160	exact_structure	unclear	PPP3CA, PPP3CB, PPP3CC		11	38			474	CHEMBL1949	MODULATOR	not_applicable		multiple_tahoe_targets
+Cysteamine (hydrochloride)	9082	CHEMBL1256137	CHEMBL602	exact_structure	unclear			5	38			1822|1823	CHEMBL2364039	REDUCING AGENT	not_applicable		no_tahoe_target
+Cytarabine	6253	CHEMBL803	CHEMBL803	exact_structure	DNA synthesis/repair inhibitor			8	38			1883|1893|1916	CHEMBL2311221|CHEMBL2311222|CHEMBL2363042	INHIBITOR	not_applicable		no_tahoe_target
+Cytarabine (hydrochloride)	6252	CHEMBL1256472	CHEMBL803	exact_structure	DNA synthesis/repair inhibitor			8	38			1883|1893|1916	CHEMBL2311221|CHEMBL2311222|CHEMBL2363042	INHIBITOR	not_applicable		no_tahoe_target
+DT-061	91885558	CHEMBL4450419	CHEMBL4450419	exact_structure	unclear			2	38						not_applicable		no_tahoe_target
+DTP3	86295191			no_structure_match	unclear			2	38						not_applicable		no_tahoe_target
+Dabrafenib	44462760	CHEMBL2028663	CHEMBL2028663	exact_structure	RAF inhibitor	BRAF, RAF1		2	38			992	CHEMBL5145	INHIBITOR	not_applicable		multiple_tahoe_targets
+Daidzin	107971	CHEMBL486422	CHEMBL486422	exact_structure	unclear	ALDH2	217	8	38	0.12325387480033423	low_variation				no_mechanism		low_variation
+Dapagliflozin	9887712	CHEMBL429910	CHEMBL429910	exact_structure	Glucose transporter inhibitor	SLC5A2	6524	11	38	0.08602600928107627	low_variation	2394|7267	CHEMBL3884	INHIBITOR	matched		low_variation
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	24906252	CHEMBL2103802	CHEMBL429910	exact_structure	Glucose transporter inhibitor	SLC5A2	6524	8	38	0.08602600928107627	low_variation	2394|7267	CHEMBL3884	INHIBITOR	matched		low_variation
+Daptomycin	21585658	CHEMBL4744444	CHEMBL4744444	exact_structure	unclear			13	38						not_applicable		no_tahoe_target
+Darinaparsin	11683005	CHEMBL3247378	CHEMBL3247378	exact_structure	unclear			5	38			9392			not_applicable		no_tahoe_target
+Darolutamide	67171867	CHEMBL4297185	CHEMBL4297185	exact_structure	Androgen receptor antagonist	AR	367	11	38	0.10494982395480171	low_variation	5217	CHEMBL1871	ANTAGONIST	matched		low_variation
+Decitabine	451668	CHEMBL1201129	CHEMBL1201129	exact_structure	DNA methyltransferase inhibitor	DNMT1, DNMT3A, DNMT3B		8	38			1880|653|655	CHEMBL1992|CHEMBL1993|CHEMBL2311221	INHIBITOR	not_applicable		multiple_tahoe_targets
+Delamanid	6480466	CHEMBL218650	CHEMBL218650	exact_structure	unclear			11	38			5617	CHEMBL2111188	INHIBITOR	not_applicable		no_tahoe_target
+Demeclocycline	54680690			no_structure_match	unclear			5	38						not_applicable		no_tahoe_target
+Dexamethasone	5743	CHEMBL384467	CHEMBL384467	exact_structure	Glucocorticoid receptor agonist	NR3C1	2908	11	38	0.10751771103681045	low_variation	813	CHEMBL2034	AGONIST	ineligible_action		low_variation
+Dexmedetomidine	5311068	CHEMBL778	CHEMBL778	exact_structure	Adrenoceptor agonist	ADRA2A, ADRA2B, ADRA2C		8	38			1139	CHEMBL2095158	AGONIST	not_applicable		multiple_tahoe_targets
+Diammonium Glycyrrhizinate	656656		CHEMBL441687	salt_parent	unclear			5	38						not_applicable		no_tahoe_target
+Digitoxin	441207	CHEMBL254219	CHEMBL254219	exact_structure	unclear			11	38			1584	CHEMBL2095186	INHIBITOR	not_applicable		no_tahoe_target
+Dihydroartemisinin	3000518	CHEMBL307261	CHEMBL307261	exact_structure	unclear			11	38			9858	CHEMBL613897	BINDING AGENT	not_applicable		no_tahoe_target
+Dimethyl fumarate	637568	CHEMBL2107333	CHEMBL2107333	exact_structure	unclear	NFE2L2	4780	8	38	0.35600818633682735	eligible	1298	CHEMBL2069156	INHIBITOR	gene_mismatch		gene_mismatch
+Dinaciclib	46926350	CHEMBL2103840	CHEMBL2103840	exact_structure	CDK inhibitor	CDK1, CDK2, CDK5, CDK9		8	38			5303|5304|5305|5306	CHEMBL301|CHEMBL308|CHEMBL3116|CHEMBL4036	INHIBITOR	not_applicable		multiple_tahoe_targets
+Diphenhydramine	3100	CHEMBL657	CHEMBL657	exact_structure	unclear	HRH1	3269	8	38	0.08917874300751444	low_variation	162|175	CHEMBL231	ANTAGONIST	matched		low_variation
+Docetaxel	148124	CHEMBL92	CHEMBL92	exact_structure	Microtubule inhibitor			5	38			1103|9960	CHEMBL2095182	INHIBITOR|STABILISER	not_applicable		no_tahoe_target
+Docetaxel (Trihydrate)	148123	CHEMBL3545252	CHEMBL92	exact_structure	Microtubule inhibitor	TUBB1, TUBB3, TUBB4B, TUBB4A, TUBB2A, TUBB2B		8	38			1103|9960	CHEMBL2095182	INHIBITOR|STABILISER	not_applicable		multiple_tahoe_targets
+Dorzolamide (hydrochloride)	6918132	CHEMBL1201162	CHEMBL218490	exact_structure	unclear	CA2	760	8	38	0.08576476941701437	low_variation	88	CHEMBL205	INHIBITOR	matched		low_variation
+Doxorubicin (hydrochloride)	443939	CHEMBL359744	CHEMBL53463	exact_structure	DNA synthesis/repair inhibitor	TOP2A, TOP2B, TOP1		8	38			102|1878	CHEMBL1806|CHEMBL2311221	INHIBITOR	not_applicable		multiple_tahoe_targets
+Doxycycline (monohydrate)	54684461			no_structure_match	unclear	MMP7, MMP8, MMP9, MMP13, MMP14		8	38						not_applicable		multiple_tahoe_targets
+Drospirenone	68873	CHEMBL1509	CHEMBL1509	exact_structure	unclear			11	38			1027|661	CHEMBL1994|CHEMBL208	AGONIST|ANTAGONIST	not_applicable		no_tahoe_target
+ERK5-IN-2	118959080	CHEMBL4436895	CHEMBL4436895	exact_structure	Other MAPK inhibitor	MAPK7	5598	2	38	0.15304512300806478	eligible				no_mechanism		no_mechanism
+ETC-206	71766360	CHEMBL4211649	CHEMBL4211649	exact_structure	Protein synthesis inhibitor			2	38						not_applicable		no_tahoe_target
+EX229	45256693	CHEMBL3393127	CHEMBL3393127	exact_structure	unclear	PRKAA1	5562	2	38	0.1464133445821188	low_variation				no_mechanism		low_variation
+Econazole	3198	CHEMBL808	CHEMBL808	exact_structure	unclear			11	38			1443	CHEMBL1780	INHIBITOR	not_applicable		no_tahoe_target
+Edoxaban (tosylate monohydrate)	25022378		CHEMBL1269025	salt_parent	unclear	F10	2159	13	38	0.10838136690254888	low_variation	2318	CHEMBL244	INHIBITOR	matched		low_variation
+Elagolix sodium	24785956	CHEMBL502182	CHEMBL1208155	exact_structure	unclear	GNRHR	2798	5	38	0.15477162447886383	eligible	5343|7403	CHEMBL1855	ANTAGONIST	matched	Elagolix sodium	eligible
+Elimusertib hydrochloride	118869362	CHEMBL4647810	CHEMBL4647810	exact_structure	unclear	ATR	545	2	38	0.2034057983142374	eligible	8587	CHEMBL5024	INHIBITOR	matched	Elimusertib hydrochloride	eligible
+Encorafenib	50922675	CHEMBL3301612	CHEMBL3301612	exact_structure	RAF inhibitor	BRAF	673	2	27	0.336709256370663	eligible	5298	CHEMBL5145	INHIBITOR	matched	Encorafenib	eligible
+Entecavir (monohydrate)	135526609	CHEMBL5314362	CHEMBL713	exact_structure	unclear			8	38			1923	CHEMBL2362994	INHIBITOR	not_applicable		no_tahoe_target
+Entrectinib	25141092	CHEMBL1983268	CHEMBL1983268	exact_structure	Other TK inhibitor	NTRK1, NTRK2, NTRK3, ROS1, ALK		11	38			7454|7455|7456	CHEMBL3559684|CHEMBL4247|CHEMBL5568	INHIBITOR	not_applicable		multiple_tahoe_targets
+Epirubicin (hydrochloride)	65348	CHEMBL1200981	CHEMBL417	exact_structure	DNA synthesis/repair inhibitor	TOP2A	7153	8	38	0.5336492168920572	eligible	1850	CHEMBL2311221	INHIBITOR	not_single_protein		not_single_protein
+Eplerenone	443872	CHEMBL1095097	CHEMBL1095097	exact_structure	unclear	NR3C2	4306	8	38	0.06530986979565336	low_variation	656	CHEMBL1994	ANTAGONIST	matched		low_variation
+Erdafitinib	67462786	CHEMBL3545376	CHEMBL3545376	exact_structure	Other TK inhibitor	FGFR1, FGFR2, FGFR3, FGFR4		2	35			7379	CHEMBL2095217	INHIBITOR	not_applicable		multiple_tahoe_targets
+Erlotinib	176870	CHEMBL553	CHEMBL553	exact_structure	EGFR/ERBB inhibitor	EGFR	1956	8	38	0.24644512749885672	eligible	243	CHEMBL203	INHIBITOR	matched	Erlotinib	eligible
+Erythromycin	12560	CHEMBL532	CHEMBL532	exact_structure	unclear			11	38			1758|1760|1770|1783	CHEMBL2363135	INHIBITOR	not_applicable		no_tahoe_target
+Esmolol (hydrochloride)	104769	CHEMBL1201115	CHEMBL768	exact_structure	unclear	ADRB1	153	11	38	0.07667806889848744	low_variation	1367|312	CHEMBL210|CHEMBL213	ANTAGONIST	multiple_human_targets		low_variation
+Estrone sulfate (potassium)	23674502	CHEMBL1546237	CHEMBL494753	exact_structure	unclear			11	38			865	CHEMBL206	AGONIST	not_applicable		no_tahoe_target
+Everolimus	6442177	CHEMBL1908360	CHEMBL1908360	exact_structure	MTOR inhibitor	MTOR, FKBP1A			0			384	CHEMBL1902	INHIBITOR	not_applicable		multiple_tahoe_targets
+Fedratinib (hydrochloride hydrate)	67517580	CHEMBL4297216	CHEMBL1287853	exact_structure	JAK/STAT inhibitor	JAK2, FLT3, RET		11	38			5326|5327|7451|7452	CHEMBL1974|CHEMBL2971	INHIBITOR	not_applicable		multiple_tahoe_targets
+Fenofibrate	3339	CHEMBL672	CHEMBL672	exact_structure	unclear	CYP2C19, CYP2B6, CYP2C9, CYP2C8, CYP3A4, PPARA		8	38			433	CHEMBL239	AGONIST	not_applicable		multiple_tahoe_targets
+Ferulic acid	445858	CHEMBL32749	CHEMBL32749	exact_structure	Other TK inhibitor	FGFR1, FGFR2		8	38						not_applicable		multiple_tahoe_targets
+Filgotinib	49831257	CHEMBL3301607	CHEMBL3301607	exact_structure	JAK/STAT inhibitor	JAK1, JAK2, TYK2, JAK3		11	38			4723|9795|9796|9797|9819|9820|9821|9822	CHEMBL2148|CHEMBL2835|CHEMBL2971|CHEMBL3553	INHIBITOR	not_applicable		multiple_tahoe_targets
+Finasteride	57363	CHEMBL710	CHEMBL710	exact_structure	unclear	SRD5A2		8	38		no_gene_column	266	CHEMBL1856	INHIBITOR	matched		no_gene_column
+Fingolimod (hydrochloride)	107969	CHEMBL544665	CHEMBL314854	exact_structure	unclear	PAK1	5058	11	38	0.147907553368743	low_variation	1914|9596	CHEMBL2363041	AGONIST|BINDING AGENT	not_single_protein		low_variation
+Flumatinib (mesylate)	46910592	CHEMBL3901539	CHEMBL3545413	exact_structure	Other TK inhibitor	ABL1	25	8	38	0.15869485881217582	eligible	5284	CHEMBL1862	INHIBITOR	matched	Flumatinib (mesylate)	eligible
+Flutamide	3397	CHEMBL806	CHEMBL806	exact_structure	Androgen receptor antagonist	AR	367	11	38	0.10494982395480171	low_variation	1317	CHEMBL1871	ANTAGONIST	matched		low_variation
+Fluvoxamine	5324346	CHEMBL814	CHEMBL814	exact_structure	unclear	SLC6A4	6532	8	38	0.11972506569608898	low_variation	398	CHEMBL228	INHIBITOR	matched		low_variation
+Fluvoxamine (maleate)	9560989	CHEMBL1409	CHEMBL814	exact_structure	unclear			5	38			398	CHEMBL228	INHIBITOR	not_applicable		no_tahoe_target
+Folic acid	135398658	CHEMBL1622	CHEMBL1622	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Fostamatinib (disodium hexahydrate)	146673142	CHEMBL3989516	CHEMBL2103830	exact_structure	Other TK inhibitor	SYK, FLT3, LYN, LCK		13	38			5323|7349	CHEMBL2599	INHIBITOR	not_applicable		multiple_tahoe_targets
+Fulvestrant	104741	CHEMBL1358	CHEMBL1358	exact_structure	unclear	ESR1	2099	11	38	0.11584773631827126	low_variation	10100|1075	CHEMBL206	ANTAGONIST|DEGRADER	ineligible_action		low_variation
+Fumaric acid	444972	CHEMBL503160	CHEMBL503160	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Furosemide	3440	CHEMBL35	CHEMBL35	exact_structure	unclear	SLC12A1, SLC12A2		5	38			340	CHEMBL1874	INHIBITOR	not_applicable		multiple_tahoe_targets
+Fusidic acid	3000226	CHEMBL374975	CHEMBL374975	exact_structure	unclear			5	38			9065|9075	CHEMBL4665583	INHIBITOR	not_applicable		no_tahoe_target
+Futibatinib	71621331	CHEMBL3701238	CHEMBL3701238	exact_structure	Other TK inhibitor	FGFR1, FGFR2, FGFR3, FGFR4		2	38			8365	CHEMBL2095217	INHIBITOR	not_applicable		multiple_tahoe_targets
+GSK1059615	23582824	CHEMBL3544966	CHEMBL3544966	exact_structure	PI3K/AKT inhibitor	PIK3CA, PIK3CB, PIK3CD, PIK3CG, MTOR		2	38			4219	CHEMBL3559703	INHIBITOR	not_applicable		multiple_tahoe_targets
+Gallic acid	370	CHEMBL288114	CHEMBL288114	exact_structure	Cyclooxygenase inhibitor			5	38						not_applicable		no_tahoe_target
+Gallic acid (hydrate)	24721416	CHEMBL3634562	CHEMBL288114	exact_structure	Cyclooxygenase inhibitor			5	38						not_applicable		no_tahoe_target
+Gefitinib	123631	CHEMBL939	CHEMBL939	exact_structure	EGFR/ERBB inhibitor	EGFR	1956	11	38	0.24644512749885672	eligible	244	CHEMBL203	INHIBITOR	matched	Gefitinib	eligible
+Gemcitabine	60750	CHEMBL888	CHEMBL888	exact_structure	DNA synthesis/repair inhibitor				0			1260|1918	CHEMBL2095215|CHEMBL2363042	INHIBITOR	not_applicable		no_tahoe_target
+Gemfibrozil	3463	CHEMBL457	CHEMBL457	exact_structure	unclear	PPARA, CYP2C9, CYP2C19, CYP2C8, CYP1A2		5	38			432	CHEMBL239	AGONIST	not_applicable		multiple_tahoe_targets
+Glasdegib	25166913	CHEMBL2043437	CHEMBL2043437	exact_structure	Sonic inhibitor	SMO	6608	13	38	0.07968619543381796	low_variation	4887|7351	CHEMBL5971	ANTAGONIST	matched		low_variation
+Glycyrrhizic acid	14982	CHEMBL441687	CHEMBL441687	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Goserelin (acetate)	16052011	CHEMBL1200501	CHEMBL1201247	exact_structure	unclear	GNRHR	2798	5	38	0.15477162447886383	eligible	260	CHEMBL1855	AGONIST	ineligible_action		ineligible_action
+HI-TOPK-032	1936439			no_structure_match	unclear	PBK	55872	2	38	0.11371267143998445	low_variation				not_applicable		no_structure_match
+Harringtonine	276389	CHEMBL433257	CHEMBL433257	exact_structure	Protein synthesis inhibitor			8	38						not_applicable		no_tahoe_target
+Hesperidin	10621	CHEMBL449317	CHEMBL449317	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Hexylresorcinol	3610	CHEMBL443605	CHEMBL443605	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Homoharringtonine	285033	CHEMBL46286	CHEMBL46286	exact_structure	Protein synthesis inhibitor			5	38			2216			not_applicable		no_tahoe_target
+Hydroxyfasudil	3064778	CHEMBL1233300	CHEMBL1233300	exact_structure	unclear	ROCK1, ROCK2, PRKACA		2	38						not_applicable		multiple_tahoe_targets
+Hydroxyurea	3657	CHEMBL467	CHEMBL467	exact_structure	DNA synthesis/repair inhibitor	RRM2, RRM1		8	38			1258	CHEMBL2095215	INHIBITOR	not_applicable		multiple_tahoe_targets
+IQ 1	5823908	CHEMBL3193709	CHEMBL3193709	exact_structure	unclear			2	38						not_applicable		no_tahoe_target
+Idarubicin (hydrochloride)	636362	CHEMBL1200976	CHEMBL1117	exact_structure	DNA synthesis/repair inhibitor	TOP2A	7153	5	38	0.5336492168920572	eligible	105|1889	CHEMBL1806|CHEMBL2311221	INHIBITOR	multiple_human_targets		multiple_human_targets
+Idoxuridine	5905	CHEMBL788	CHEMBL788	exact_structure	DNA synthesis/repair inhibitor			11	38			1929	CHEMBL2366042	INHIBITOR	not_applicable		no_tahoe_target
+Imiquimod (hydrochloride)	13982876		CHEMBL1282	salt_parent	unclear	TLR7	51284	11	38	0.0884856284358496	low_variation	1440	CHEMBL5936	AGONIST	ineligible_action		low_variation
+Imiquimod (maleate)	11595577		CHEMBL1282	salt_parent	unclear	TLR7	51284	8	38	0.0884856284358496	low_variation	1440	CHEMBL5936	AGONIST	ineligible_action		low_variation
+Indacaterol (maleate)	9827599	CHEMBL1789842	CHEMBL1095777	exact_structure	Adrenoceptor agonist	ADRB2	154	11	38	0.11202234014494504	low_variation	1346	CHEMBL210	AGONIST	ineligible_action		low_variation
+Infigratinib	53235510	CHEMBL1852688	CHEMBL1852688	exact_structure	Other TK inhibitor	FGFR1, FGFR2, FGFR3, FGFR4		2	38			4864|8673	CHEMBL2095217	INHIBITOR	not_applicable		multiple_tahoe_targets
+Ipatasertib	24788740	CHEMBL2177390	CHEMBL2177390	exact_structure	PI3K/AKT inhibitor	AKT1, AKT2, AKT3		2	38			4811	CHEMBL2111353	INHIBITOR	not_applicable		multiple_tahoe_targets
+Irinotecan	60838	CHEMBL481	CHEMBL481	exact_structure	DNA synthesis/repair inhibitor	TOP1	7150	2	38	0.22835819782906308	eligible	54	CHEMBL1781	INHIBITOR	matched	Irinotecan	eligible
+Irinotecan (hydrochloride)	74990	CHEMBL541887	CHEMBL481	exact_structure	DNA synthesis/repair inhibitor	TOP1	7150	8	38	0.22835819782906308	eligible	54	CHEMBL1781	INHIBITOR	matched	Irinotecan	duplicate_parent
+Isocorydine	10143	CHEMBL489525	CHEMBL489525	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Ivabradine (hydrochloride)	3045381	CHEMBL2145077	CHEMBL471737	exact_structure	unclear	HCN4	10021	13	38	0.11149071872304783	low_variation	2313|7273	CHEMBL1250417	BLOCKER	ineligible_action		low_variation
+Ivermectin	6321424	CHEMBL263291	CHEMBL263291	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Ixazomib	25183872	CHEMBL2141296	CHEMBL2141296	exact_structure	Proteasome inhibitor	PSMB5	5693	2	38	0.6604839853290573	eligible	7822	CHEMBL2364701	INHIBITOR	not_single_protein		not_single_protein
+Ixazomib citrate	56844015	CHEMBL3545432	CHEMBL3545432	exact_structure	Proteasome inhibitor	PSMB1, PSMB2, PSMB5		11	38			2426	CHEMBL2364701	INHIBITOR	not_applicable		multiple_tahoe_targets
+L-Eflornithine (monohydrochloride)	16048568	CHEMBL537222	CHEMBL222838	exact_structure	unclear	ODC1	4953	11	38	0.11727056790650543	low_variation				no_mechanism		low_variation
+L-Thyroxine (sodium salt pentahydrate)	23665037		CHEMBL1624	salt_parent	unclear			5	38			1304	CHEMBL2111462	AGONIST	not_applicable		no_tahoe_target
+LB-100	3578572			no_structure_match	unclear	PPP2CA, PPP2CB		2	38						not_applicable		multiple_tahoe_targets
+LJI308	118704762	CHEMBL3604794	CHEMBL3604794	exact_structure	Other MAPK inhibitor	RPS6KA1, RPS6KA3, RPS6KA2		2	38						not_applicable		multiple_tahoe_targets
+LY-2584702 (tosylate salt)	46205871	CHEMBL3911801	CHEMBL3545076	exact_structure	MTOR inhibitor	RPS6KB1	6198	2	38	0.11812761114855891	low_variation	4263	CHEMBL4501	INHIBITOR	matched		low_variation
+LY2090314	10029385	CHEMBL362558	CHEMBL362558	exact_structure	GSK3 inhibitor	GSK3B, GSK3A		2	38			4752|4753	CHEMBL262|CHEMBL2850	INHIBITOR	not_applicable		multiple_tahoe_targets
+Lactate (calcium)	168311648			unresolved_components	unclear			11	38						not_applicable		no_tahoe_target
+Lapatinib ditosylate	11557040	CHEMBL1201179	CHEMBL554	exact_structure	EGFR/ERBB inhibitor	EGFR, ERBB2		2	38			130|245	CHEMBL1824|CHEMBL203	INHIBITOR	not_applicable		multiple_tahoe_targets
+Larotrectinib	46188928	CHEMBL3889654	CHEMBL3889654	exact_structure	Other TK inhibitor	NTRK1, NTRK2, NTRK3		5	38			4261|7386	CHEMBL3559684	INHIBITOR	not_applicable		multiple_tahoe_targets
+Larotrectinib sulfate	67330085	CHEMBL3989939	CHEMBL3889654	exact_structure	Other TK inhibitor	NTRK1, NTRK2, NTRK3		13	38			4261|7386	CHEMBL3559684	INHIBITOR	not_applicable		multiple_tahoe_targets
+Lenalidomide (hemihydrate)	46220375		CHEMBL848	salt_parent	unclear	CRBN, IKZF1, IKZF3		5	38			10034|5876	CHEMBL3833061	INHIBITOR|MODULATOR	not_applicable		multiple_tahoe_targets
+Levobupivacaine (hydrochloride)	117965	CHEMBL1200749	CHEMBL1201193	exact_structure	unclear	SCN5A	6331	8	38	0.08641309636884617	low_variation	868	CHEMBL2072	BLOCKER	ineligible_action		low_variation
+Lidocaine (hydrochloride)	6314	CHEMBL541521	CHEMBL79	exact_structure	unclear	MAP2K1, MAPK1, NFKB1		5	38			1992|1993	CHEMBL2331043	BLOCKER	not_applicable		multiple_tahoe_targets
+Ligustrazine	14296	CHEMBL303697	CHEMBL303697	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Lipoic acid	6112	CHEMBL134342	CHEMBL134342	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Lonafarnib	148195	CHEMBL298734	CHEMBL298734	exact_structure	RAS inhibitor	HRAS, KRAS, NRAS		2	38			5629	CHEMBL2094108	INHIBITOR	not_applicable		multiple_tahoe_targets
+Loperamide (hydrochloride)	71420	CHEMBL1707	CHEMBL841	exact_structure	unclear			11	38			706	CHEMBL233	AGONIST	not_applicable		no_tahoe_target
+Lopinavir	92727	CHEMBL729	CHEMBL729	exact_structure	unclear			11	38			1496	CHEMBL243	INHIBITOR	not_applicable		no_tahoe_target
+Lucanthone	10180	CHEMBL279014	CHEMBL279014	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Lumateperone (tosylate)	44241743	CHEMBL3233142	CHEMBL3306803	exact_structure	unclear	HTR2A, DRD2		5	38			5438|5439|5440	CHEMBL217|CHEMBL224|CHEMBL228	ANTAGONIST|INHIBITOR	not_applicable		multiple_tahoe_targets
+MK-3903	45256689	CHEMBL4082745	CHEMBL4082745	exact_structure	unclear	PRKAA1	5562	2	38	0.1464133445821188	low_variation				no_mechanism		low_variation
+MK-8353	58282870	CHEMBL4213970	CHEMBL4213970	exact_structure	Other MAPK inhibitor	MAPK3, MAPK1		2	38			4280|4281	CHEMBL3385|CHEMBL4040	INHIBITOR	not_applicable		multiple_tahoe_targets
+ML264	51003603	CHEMBL4462423	CHEMBL4462423	exact_structure	unclear	KLF5	688	2	38	0.5122663898933809	eligible				no_mechanism		no_mechanism
+Macitentan	16004692	CHEMBL2103873	CHEMBL2103873	exact_structure	unclear	EDNRA, EDNRB		8	38			2240	CHEMBL2096678	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Malotilate	4006	CHEMBL1697754	CHEMBL1697754	exact_structure	unclear	ALOX5	240	11	38	0.12771337508899427	low_variation				no_mechanism		low_variation
+Mebendazole	4030	CHEMBL685	CHEMBL685	exact_structure	Microtubule inhibitor	TUBA1A, TUBA1B, TUBA1C, TUBB, TUBB1, TUBB2A, TUBB3, TUBB4A, TUBB4B, TUBB6		8	38			1434|1438	CHEMBL2364704|CHEMBL2364705	INHIBITOR	not_applicable		multiple_tahoe_targets
+Medroxyprogesterone acetate	6279	CHEMBL717	CHEMBL717	exact_structure	unclear	PGR	5241	5	38	0.13313722576776318	low_variation	1014	CHEMBL208	AGONIST	ineligible_action		low_variation
+Megestrol	19090	CHEMBL4071215	CHEMBL4071215	exact_structure	unclear			5	38						not_applicable		no_tahoe_target
+Meloxicam	54677470	CHEMBL599	CHEMBL599	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2		11	38			1459	CHEMBL230	INHIBITOR	not_applicable		multiple_tahoe_targets
+Menadione	4055	CHEMBL590	CHEMBL590	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Methotrexate	126941	CHEMBL34259	CHEMBL34259	exact_structure	DNA synthesis/repair inhibitor	DHFR	1719	11	38		incomplete_panel_scores	2256|849	CHEMBL202	INHIBITOR	matched		incomplete_panel_scores
+Methyl aminolevulinate (hydrochloride)	157921	CHEMBL1201093	CHEMBL1096562	exact_structure	unclear			11	38			2219	CHEMBL2311221	INHIBITOR	not_applicable		no_tahoe_target
+Methylprednisolone succinate	16923	CHEMBL1201265	CHEMBL1201265	exact_structure	Glucocorticoid receptor agonist	NR3C1	2908	2	38	0.10751771103681045	low_variation	781	CHEMBL2034	AGONIST	ineligible_action		low_variation
+Methylthiouracil	667493	CHEMBL1330588	CHEMBL1330588	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Mifepristone	55245	CHEMBL1276308	CHEMBL1276308	exact_structure	unclear	NR3C1, PGR		8	38			1026|821	CHEMBL2034|CHEMBL208	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Minodronic acid	130956	CHEMBL319144	CHEMBL319144	exact_structure	unclear	P2RX2, P2RX3		2	38			7562	CHEMBL1782	INHIBITOR	not_applicable		multiple_tahoe_targets
+Mitoxantrone (dihydrochloride)	51082	CHEMBL1417019	CHEMBL58	exact_structure	DNA synthesis/repair inhibitor	TOP2A, TOP2B, PRKCA		5	38			103|1886	CHEMBL1806|CHEMBL2311221	INHIBITOR	not_applicable		multiple_tahoe_targets
+Monocrotaline	9415	CHEMBL521035	CHEMBL521035	exact_structure	unclear	SLC22A1, SLC22A2		8	38						not_applicable		multiple_tahoe_targets
+Mozavaptan	119369	CHEMBL420762	CHEMBL420762	exact_structure	unclear	AVPR2	554	8	38	0.09316995477404023	low_variation	7558	CHEMBL1790	ANTAGONIST	matched		low_variation
+NG25	53340664	CHEMBL4125960	CHEMBL4125960	exact_structure	Other MAPK inhibitor	MAP4K2, MAP3K7, LYN, ABL1, ABL2, FER, SRC, EPHA2, EPHB2, EPHB4, ZAK, ZKSCAN1, RAF1		2	38						not_applicable		multiple_tahoe_targets
+NVP-BHG712	16747388	CHEMBL3752910	CHEMBL3752910	exact_structure	unclear	EPHB4	2050	2	38	0.10008212243283628	low_variation				no_mechanism		low_variation
+Nafamostat (mesylate)	5311180	CHEMBL3989553	CHEMBL273264	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Naproxen	156391	CHEMBL154	CHEMBL154	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2		8	38			1173|1174	CHEMBL2094253	INHIBITOR	not_applicable		multiple_tahoe_targets
+Neratinib	9915743	CHEMBL180022	CHEMBL180022	exact_structure	EGFR/ERBB inhibitor	EGFR, ERBB2		11	38			5285|5286|7420|7421|7422|7423	CHEMBL1824|CHEMBL203|CHEMBL3009	INHIBITOR	not_applicable		multiple_tahoe_targets
+Neratinib (maleate)	67307512	CHEMBL3989921	CHEMBL180022	exact_structure	EGFR/ERBB inhibitor	EGFR, ERBB2		5	38			5285|5286|7420|7421|7422|7423	CHEMBL1824|CHEMBL203|CHEMBL3009	INHIBITOR	not_applicable		multiple_tahoe_targets
+Nevirapine	4463	CHEMBL57	CHEMBL57	exact_structure	unclear			8	38			830	CHEMBL247	INHIBITOR	not_applicable		no_tahoe_target
+Niclosamide (olamine)	14992	CHEMBL3794255	CHEMBL1448	exact_structure	unclear	STAT3	6774	8	38	0.14067509851981372	low_variation	1931|1933	CHEMBL2366043|CHEMBL2366044	INHIBITOR	no_human_target		low_variation
+Nimesulide	4495	CHEMBL56367	CHEMBL56367	exact_structure	Cyclooxygenase inhibitor	PTGS2	5743	13	38	0.06972791756593597	low_variation				no_mechanism		low_variation
+Norepinephrine (hydrochloride)	11672905	CHEMBL3248963	CHEMBL1437	exact_structure	Adrenoceptor agonist	ADRA1A, ADRA1B, ADRA1D, ADRA2A, ADRA2B, ADRA2C, ADRB1		5	38			2001	CHEMBL2331074	AGONIST	not_applicable		multiple_tahoe_targets
+OTS514	67448836	CHEMBL3672295	CHEMBL3672295	exact_structure	Other MAPK inhibitor	MAP3K8	1326	2	38	0.08706213212682817	low_variation				no_mechanism		low_variation
+Olanzapine	135398745	CHEMBL715	CHEMBL715	exact_structure	unclear	HTR2A, HTR2C, DRD2, DRD4, ADRA1A, ADRA1B, ADRA1D, HTR6, CHRM1, CHRM2, CHRM3, CHRM4, CHRM5		5	38			2008|2023|594|595|620|621	CHEMBL224|CHEMBL225|CHEMBL2331075	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Oleic acid	445639	CHEMBL8659	CHEMBL8659	exact_structure	unclear			2	38						not_applicable		no_tahoe_target
+Omeprazole	4594	CHEMBL1503	CHEMBL1503	exact_structure	unclear			11	38			1080|1082	CHEMBL2095173	INHIBITOR	not_applicable		no_tahoe_target
+Omeprazole (sodium)	12108541	CHEMBL2105294	CHEMBL1503	exact_structure	unclear			11	38			1080|1082	CHEMBL2095173	INHIBITOR	not_applicable		no_tahoe_target
+Orlistat	3034010	CHEMBL175247	CHEMBL175247	exact_structure	unclear			8	38			122|70	CHEMBL1796|CHEMBL1812	INHIBITOR	not_applicable		no_tahoe_target
+Ornidazole	28061	CHEMBL1449676	CHEMBL1449676	exact_structure	unclear			13	38			9394			not_applicable		no_tahoe_target
+Osimertinib (mesylate)	78357807	CHEMBL3545063	CHEMBL3353410	exact_structure	EGFR/ERBB inhibitor	EGFR	1956	11	38	0.24644512749885672	eligible	2424|5260	CHEMBL203	INHIBITOR	matched	Osimertinib (mesylate)	eligible
+Ouabain (Octahydrate)	6364534	CHEMBL1889436	CHEMBL222863	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Oxaliplatin	9887053			unresolved_components	DNA synthesis/repair inhibitor			2	38						not_applicable		no_tahoe_target
+Oxaprozin	4614	CHEMBL1071	CHEMBL1071	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2, NFKB1		11	38			1200|1204	CHEMBL2094253	INHIBITOR	not_applicable		multiple_tahoe_targets
+PF-06260933	118701008	CHEMBL3754515	CHEMBL3754515	exact_structure	Other MAPK inhibitor	MAP4K4	9448	2	38	0.2210552423299457	eligible				no_mechanism		no_mechanism
+PH-797804	22049997	CHEMBL1088751	CHEMBL1088751	exact_structure	Other MAPK inhibitor	MAPK14	1432	2	38	0.28006677502334365	eligible	4790	CHEMBL260	INHIBITOR	matched	PH-797804	eligible
+Paclitaxel	36314	CHEMBL428647	CHEMBL428647	exact_structure	Microtubule inhibitor			2	38			1102	CHEMBL2095182	INHIBITOR	not_applicable		no_tahoe_target
+Palmatine (chloride)	73442	CHEMBL274189	CHEMBL206106	exact_structure	unclear	IDO1, WNV NS2B-NS3		5	38						not_applicable		multiple_tahoe_targets
+Panobinostat	6918837	CHEMBL483254	CHEMBL483254	exact_structure	HDAC inhibitor	HDAC1, HDAC2, HDAC3, HDAC6, HDAC8, HDAC10, HDAC11		11	38			2340	CHEMBL2093865	INHIBITOR	not_applicable		multiple_tahoe_targets
+Pasireotide (acetate)	72205932		CHEMBL3349607	salt_parent	unclear	SSTR1, SSTR2, SSTR3, SSTR5		5	38			2395|2396|2397|2398|419|66|754|94	CHEMBL1792|CHEMBL1804|CHEMBL1917|CHEMBL2028	AGONIST	not_applicable		multiple_tahoe_targets
+Pemetrexed	135410875	CHEMBL225072	CHEMBL225072	exact_structure	DNA synthesis/repair inhibitor	TYMS, DHFR, GART		8	38			484|850|9594|9595|9597|963|9635|9637|9666|9824|9825|9826|9932|9950|9994	CHEMBL1952|CHEMBL202|CHEMBL2555|CHEMBL3972	INHIBITOR	not_applicable		multiple_tahoe_targets
+Pemigatinib	86705695	CHEMBL4297522	CHEMBL4297522	exact_structure	Other TK inhibitor	FGFR1, FGFR2, FGFR3, FGFR4		2	38			7598|7654|7655	CHEMBL2742|CHEMBL3650|CHEMBL4142	INHIBITOR	not_applicable		multiple_tahoe_targets
+Penfluridol	33630	CHEMBL47050	CHEMBL47050	exact_structure	unclear	DRD2	1813	8	38	0.11874426472100563	low_variation				no_mechanism		low_variation
+Pentagastrin	9853654	CHEMBL1328	CHEMBL1328	exact_structure	unclear	CCKBR	887	5	38	0.09718723618768879	low_variation				no_mechanism		low_variation
+Pentamidine (isethionate)	8813	CHEMBL361506	CHEMBL55	exact_structure	unclear	PRLR	5618	5	38	0.10284370645136157	low_variation	1935|1936	CHEMBL2366046|CHEMBL2366047	INHIBITOR	no_human_target		low_variation
+Pentoxifylline	4740	CHEMBL628	CHEMBL628	exact_structure	unclear			11	38			1211|1571	CHEMBL2094257|CHEMBL2363066	ANTAGONIST|INHIBITOR	not_applicable		no_tahoe_target
+Peretinoin	6437836	CHEMBL4303228	CHEMBL4303228	exact_structure	Retinoic receptor agonist	RXRA, RXRB, RXRG		8	38						not_applicable		multiple_tahoe_targets
+Perindopril (erbumine)	441313	CHEMBL1200343	CHEMBL1581	exact_structure	unclear	STAT3, ACE		11	38			115|2399	CHEMBL1808	INHIBITOR	not_applicable		multiple_tahoe_targets
+Pexidartinib (hydrochloride)	73053710	CHEMBL3989973	CHEMBL3813873	exact_structure	Multi-TK inhibitor	CSF1R, KIT, FLT3		8	38			4796|4797|4798|7389|7426|7427	CHEMBL1844|CHEMBL1936|CHEMBL1974	INHIBITOR	not_applicable		multiple_tahoe_targets
+Phenylephrine (hydrochloride)	5284443	CHEMBL1200339	CHEMBL1215	exact_structure	Adrenoceptor agonist	ADRA1A, ADRA1B, ADRA1D		11	38			1159|1167	CHEMBL2094251	AGONIST	not_applicable		multiple_tahoe_targets
+Phenytoin (sodium)	23679632	CHEMBL1611	CHEMBL16	exact_structure	unclear			8	38			1967|1987	CHEMBL2331043	BLOCKER	not_applicable		no_tahoe_target
+Pimitespib	67501411	CHEMBL3661115	CHEMBL3661115	exact_structure	unclear	HSP90AA1, HSP90AB1		2	38						not_applicable		multiple_tahoe_targets
+Pimozide	16362	CHEMBL1423	CHEMBL1423	exact_structure	unclear	DRD2, DRD3		11	38			1153|600	CHEMBL2096905|CHEMBL224	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Pioglitazone	4829	CHEMBL595	CHEMBL595	exact_structure	unclear	PPARG	5468	11	38	0.18914850469191538	eligible	422	CHEMBL235	AGONIST	ineligible_action		ineligible_action
+Piroxicam	54676228	CHEMBL527	CHEMBL527	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2		11	38			1206	CHEMBL2094253	INHIBITOR	not_applicable		multiple_tahoe_targets
+Pitavastatin (Calcium)	5282451	CHEMBL1237061	CHEMBL1201753	exact_structure	unclear	HMGCR	3156	8	38	0.29397573871408156	eligible	1054|6914|6915	CHEMBL402	INHIBITOR	matched	Pitavastatin (Calcium)	eligible
+Plicamycin	163659	CHEMBL257619	CHEMBL257619	exact_structure	unclear	SP1, GSTM2		13	38						not_applicable		multiple_tahoe_targets
+Ponatinib	24826799	CHEMBL1171837	CHEMBL1171837	exact_structure	Multi-TK inhibitor	ABL1, PDGFRA, KDR, FGFR1, SRC, KIT		11	38			1119	CHEMBL2096618	INHIBITOR	not_applicable		multiple_tahoe_targets
+Posaconazole	468595	CHEMBL1397	CHEMBL1397	exact_structure	unclear			8	38			1453	CHEMBL1780	INHIBITOR	not_applicable		no_tahoe_target
+Pralsetinib	129073603	CHEMBL5171764	CHEMBL5171764	exact_structure	Other TK inhibitor	RET	5979	2	38	0.13526649760321327	low_variation				no_mechanism		low_variation
+Pravastatin (sodium)	16759173	CHEMBL690	CHEMBL1144	exact_structure	unclear	HMGCR	3156	8	38	0.29397573871408156	eligible	1057	CHEMBL402	INHIBITOR	matched	Pravastatin (sodium)	eligible
+Procainamide (hydrochloride)	66068	CHEMBL605	CHEMBL640	exact_structure	DNA methyltransferase inhibitor	DNMT1	1786	8	38	0.17348844508471314	eligible	1981	CHEMBL2331043	BLOCKER	not_single_protein		not_single_protein
+Proglumide	4922	CHEMBL316561	CHEMBL316561	exact_structure	unclear	CCKBR, CCKAR		11	38			6289	CHEMBL2095185	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Pyridoxine	1054	CHEMBL1364	CHEMBL1364	exact_structure	unclear			5	38			8259			not_applicable		no_tahoe_target
+Pyridoxine (hydrochloride)	6019	CHEMBL1200756	CHEMBL1364	exact_structure	unclear			5	38			8259			not_applicable		no_tahoe_target
+Quinestrol	9046	CHEMBL1201165	CHEMBL1201165	exact_structure	unclear			5	38			1074	CHEMBL2093866	AGONIST	not_applicable		no_tahoe_target
+Quinidine (15% dihydroquinidine)	441074	CHEMBL1294	CHEMBL1294	exact_structure	unclear	KCNH2	3757	8	38	0.10487840661461548	low_variation	1959|1965	CHEMBL2331043	BLOCKER	not_single_protein		low_variation
+RMC-6236	164726578	CHEMBL6168538	CHEMBL6168538	exact_structure	RAS inhibitor	KRAS	3845	2	38	0.8462548707001432	eligible				no_mechanism		no_mechanism
+Radotinib	16063245	CHEMBL4297524	CHEMBL4297524	exact_structure	Other TK inhibitor	ABL1	25	5	38	0.15869485881217582	eligible	7940	CHEMBL2096618	INHIBITOR	not_single_protein		not_single_protein
+Ralimetinib dimesylate	11570805	CHEMBL2364627	CHEMBL2364626	exact_structure	Other MAPK inhibitor	MAPKAPK2, MAPK14, MAPK11		2	38			4755	CHEMBL260	INHIBITOR	not_applicable		multiple_tahoe_targets
+Raltitrexed	135400182	CHEMBL225071	CHEMBL225071	exact_structure	DNA synthesis/repair inhibitor	TYMS	7298	5	38	0.7859138934699685	eligible	5908	CHEMBL1952	INHIBITOR	matched	Raltitrexed	eligible
+Ranolazine	56959	CHEMBL1404	CHEMBL1404	exact_structure	unclear			11	38			529|871	CHEMBL1980|CHEMBL2072	BLOCKER	not_applicable		no_tahoe_target
+Rapamycin	5284616	CHEMBL413	CHEMBL413	exact_structure	MTOR inhibitor	MTOR, FKBP1A		5	38			383	CHEMBL1902	INHIBITOR	not_applicable		multiple_tahoe_targets
+Regorafenib	11167602	CHEMBL1946170	CHEMBL1946170	exact_structure	Multi-TK inhibitor	BRAF, FLT1, FLT4, KDR, KIT, PDGFRB, RAF1, RET, TEK		2	38			1033|1117|1268|1516|303|387|448|8645|8646|951|962|970|972|991|993	CHEMBL1862|CHEMBL1906|CHEMBL1936|CHEMBL2041|CHEMBL2068|CHEMBL2095189|CHEMBL2095227|CHEMBL2815|CHEMBL3650|CHEMBL3961|CHEMBL4128|CHEMBL4142|CHEMBL4223|CHEMBL5122|CHEMBL5145	INHIBITOR	not_applicable		multiple_tahoe_targets
+Relugolix	10348973	CHEMBL1800159	CHEMBL1800159	exact_structure	unclear	GNRHR	2798	5	38	0.15477162447886383	eligible	5010	CHEMBL1855	ANTAGONIST	matched	Relugolix	eligible
+Resveratrol	445154	CHEMBL165	CHEMBL165	exact_structure	unclear	SIRT1	23411	5	38	0.18831381638325015	eligible				no_mechanism		no_mechanism
+Retinoic acid	444795	CHEMBL38	CHEMBL38	exact_structure	Retinoic receptor agonist	RARB, RARG, RARA, PPARD		5	38			1575	CHEMBL2363069	AGONIST	not_applicable		multiple_tahoe_targets
+Ribociclib	44631912	CHEMBL3545110	CHEMBL3545110	exact_structure	CDK inhibitor	CDK4, CDK6		13	38			5296|5297|6161|6162	CHEMBL2508|CHEMBL331	INHIBITOR	not_applicable		multiple_tahoe_targets
+Rifaximin	6436173	CHEMBL1617	CHEMBL1617	exact_structure	unclear			8	38			1389	CHEMBL2364672	INHIBITOR	not_applicable		no_tahoe_target
+Riluzole hydrochloride	6419992	CHEMBL1531817	CHEMBL744	exact_structure	unclear			5	38			1956	CHEMBL2331043	BLOCKER	not_applicable		no_tahoe_target
+Rimonabant	104850	CHEMBL111	CHEMBL111	exact_structure	unclear	CNR1	1268	5	38	0.0672913738142468	low_variation	6296	CHEMBL218	ANTAGONIST	matched		low_variation
+Rimonabant (Hydrochloride)	104849	CHEMBL558598	CHEMBL111	exact_structure	unclear	CNR1	1268	13	38	0.0672913738142468	low_variation	6296	CHEMBL218	ANTAGONIST	matched		low_variation
+Ritonavir	392622	CHEMBL163	CHEMBL163	exact_structure	unclear			5	38			1491|8613	CHEMBL2364675|CHEMBL243	INHIBITOR	not_applicable		no_tahoe_target
+Ropivacaine (hydrochloride monohydrate)	6918111		CHEMBL1077896	salt_parent	unclear			5	38			1951	CHEMBL2331043	BLOCKER	not_applicable		no_tahoe_target
+Rosiglitazone	77999	CHEMBL121	CHEMBL121	exact_structure	unclear	PPARG, TRPC5, TRPM3		8	38			423|9861	CHEMBL235	AGONIST	not_applicable		multiple_tahoe_targets
+Roxadustat	11256664	CHEMBL2338329	CHEMBL2338329	exact_structure	unclear			8	38			5785	CHEMBL3831261	INHIBITOR	not_applicable		no_tahoe_target
+Rucaparib (phosphate)	9931953	CHEMBL2105733	CHEMBL1173055	exact_structure	DNA synthesis/repair inhibitor	PARP1, PARP2, PARP3		8	38			5674|6159	CHEMBL3390820	INHIBITOR	not_applicable		multiple_tahoe_targets
+Rutin (trihydrate)	16218542		CHEMBL226335	salt_parent	unclear			8	38						not_applicable		no_tahoe_target
+S-Adenosyl-L-methionine (disulfate tosylate)	9875462		CHEMBL224120	salt_parent	unclear			5	38						not_applicable		no_tahoe_target
+SBI-0640756	121241171	CHEMBL5997639	CHEMBL5997639	exact_structure	Protein synthesis inhibitor			2	37						not_applicable		no_tahoe_target
+Sacubitril/Valsartan				missing_cid_or_structure	unclear	AGTR1	185	8	38	0.12406794278869356	low_variation				not_applicable		missing_cid_or_structure
+Salicylic acid	338	CHEMBL424	CHEMBL424	exact_structure	Cyclooxygenase inhibitor			5	38						not_applicable		no_tahoe_target
+Sapanisertib	45375953	CHEMBL3545097	CHEMBL3545097	exact_structure	MTOR inhibitor	MTOR	2475	2	38	0.2605737394654009	eligible	3893	CHEMBL2842	INHIBITOR	matched	Sapanisertib	eligible
+Saquinavir	441243	CHEMBL114	CHEMBL114	exact_structure	unclear			5	38			1490|1495	CHEMBL243	INHIBITOR	not_applicable		no_tahoe_target
+Selinexor	71481097	CHEMBL3545185	CHEMBL3545185	exact_structure	unclear	XPO1	7514	5	38	0.369529940377969	eligible	5815	CHEMBL5661	INHIBITOR	matched	Selinexor	eligible
+Sildenafil	135398744	CHEMBL192	CHEMBL192	exact_structure	unclear	PDE5A	8654	8	38	0.07549624937319312	low_variation	187	CHEMBL1827	INHIBITOR	matched		low_variation
+Silodosin	5312125	CHEMBL24778	CHEMBL24778	exact_structure	unclear	ADRA1A, ADRA1B, ADRA1D		8	38			238	CHEMBL229	ANTAGONIST	not_applicable		multiple_tahoe_targets
+Simotinib	16735117	CHEMBL3545235	CHEMBL3545235	exact_structure	EGFR/ERBB inhibitor	EGFR	1956	8	38	0.24644512749885672	eligible	5330	CHEMBL203	INHIBITOR	matched	Simotinib	eligible
+Sinomenine	5459308	CHEMBL248095	CHEMBL248095	exact_structure	unclear	OPRM1	4988	5	38	0.09111608336976447	low_variation				no_mechanism		low_variation
+Sivelestat (sodium tetrahydrate)	23663985	CHEMBL3182314	CHEMBL76688	exact_structure	unclear	ELANE	1991	8	38	0.1352713291587406	low_variation	9409	CHEMBL248	INHIBITOR	matched		low_variation
+Sodium Salicylate	16760658	CHEMBL447868		parent_conflict	Cyclooxygenase inhibitor	PTGS2	5743	5	38	0.06972791756593597	low_variation				not_applicable		parent_conflict
+Sonidegib	24775005	CHEMBL2105737	CHEMBL2105737	exact_structure	Sonic inhibitor	SMO	6608	2	38	0.07968619543381796	low_variation	2400	CHEMBL5971	INHIBITOR	matched		low_variation
+Sulfatinib	52920501	CHEMBL4297190	CHEMBL4297190	exact_structure	Multi-TK inhibitor	FLT1, KDR, FLT4, FGFR1, CSF1R		8	38			4234|4235	CHEMBL2095227|CHEMBL3650	INHIBITOR	not_applicable		multiple_tahoe_targets
+Sulfisoxazole	5344	CHEMBL453	CHEMBL453	exact_structure	unclear	EDNRA, EDNRB		5	38			1654|1658	CHEMBL2364668	INHIBITOR	not_applicable		multiple_tahoe_targets
+Sunitinib	5329102	CHEMBL535	CHEMBL535	exact_structure	Multi-TK inhibitor	KDR, PDGFRB		11	38			1118|1263|1518|236|450|511|9798|9799|9800|9801|9802|9803|9804|9805|9806	CHEMBL1844|CHEMBL1868|CHEMBL1913|CHEMBL1936|CHEMBL1955|CHEMBL1974|CHEMBL2007|CHEMBL2041|CHEMBL2095189|CHEMBL2095227|CHEMBL279	INHIBITOR	not_applicable		multiple_tahoe_targets
+TAK-733	24963252	CHEMBL1615025	CHEMBL1615025	exact_structure	MEK inhibitor	MAP2K1	5604	2	38	0.2315474344001761	eligible	4390|4391	CHEMBL2964|CHEMBL3587	INHIBITOR	multiple_human_targets		multiple_human_targets
+TAK-901	16124208	CHEMBL3544932	CHEMBL3544932	exact_structure	unclear	AURKB	9212	2	38	0.3203529966579051	eligible	4392	CHEMBL2185	INHIBITOR	matched	TAK-901	eligible
+Tadalafil	110635	CHEMBL779	CHEMBL779	exact_structure	unclear	PDE5A	8654	8	38	0.07549624937319312	low_variation	185	CHEMBL1827	INHIBITOR	matched		low_variation
+Talc	165411828			unresolved_components	unclear			11	38						not_applicable		no_tahoe_target
+Tazarotene	5381	CHEMBL1657	CHEMBL1657	exact_structure	Retinoic receptor agonist	RARA, RARB, RARG		11	38			1574	CHEMBL2363069	AGONIST	not_applicable		multiple_tahoe_targets
+Temsirolimus	6918289	CHEMBL1201182	CHEMBL1201182	exact_structure	MTOR inhibitor	MTOR	2475	5	38	0.2605737394654009	eligible	382	CHEMBL1902	INHIBITOR	gene_mismatch		gene_mismatch
+Temuterkib	121408882	CHEMBL4650285	CHEMBL4650285	exact_structure	Other MAPK inhibitor			2	38			8527	CHEMBL1907606	INHIBITOR	not_applicable		no_tahoe_target
+Terfenadine	5405	CHEMBL17157	CHEMBL17157	exact_structure	unclear	HRH1	3269	5	38	0.08917874300751444	low_variation	6308	CHEMBL231	ANTAGONIST	matched		low_variation
+Tetracycline (hydrochloride)	54704426			no_structure_match	unclear			8	38						not_applicable		no_tahoe_target
+Thymol	6989	CHEMBL29411	CHEMBL29411	exact_structure	unclear	TRPA1	8989	5	38	0.1235738670334156	low_variation				no_mechanism		low_variation
+Thymopentin	451417	CHEMBL156025	CHEMBL156025	exact_structure	unclear			8	38						not_applicable		no_tahoe_target
+Tirabrutinib	54755438	CHEMBL4071161	CHEMBL4071161	exact_structure	Other TK inhibitor	BTK	695	8	38	0.08439104866687154	low_variation	4297	CHEMBL5251	INHIBITOR	matched		low_variation
+Tirabrutinib (hydrochloride)	71571562	CHEMBL5314600	CHEMBL4071161	exact_structure	Other TK inhibitor	BTK	695	11	38	0.08439104866687154	low_variation	4297	CHEMBL5251	INHIBITOR	matched		low_variation
+Tofacitinib	9926791	CHEMBL221959	CHEMBL221959	exact_structure	JAK/STAT inhibitor	JAK1, JAK2, JAK3		5	38			1565	CHEMBL2363062	INHIBITOR	not_applicable		multiple_tahoe_targets
+Tofacitinib (citrate)	10174505	CHEMBL2103743	CHEMBL221959	exact_structure	JAK/STAT inhibitor	JAK1, JAK2, JAK3		5	38			1565	CHEMBL2363062	INHIBITOR	not_applicable		multiple_tahoe_targets
+Tolcapone	4659569	CHEMBL1324	CHEMBL1324	exact_structure	unclear	COMT	1312	5	38	0.15231169892616508	eligible	735	CHEMBL2023	INHIBITOR	matched	Tolcapone	eligible
+Tolmetin	5509	CHEMBL1020	CHEMBL1020	exact_structure	Cyclooxygenase inhibitor	PTGS1, PTGS2		8	38			1188	CHEMBL2094253	INHIBITOR	not_applicable		multiple_tahoe_targets
+Tomivosertib	118598754	CHEMBL4073443	CHEMBL4073443	exact_structure	Protein synthesis inhibitor			2	38			8388	CHEMBL3883293	INHIBITOR	not_applicable		no_tahoe_target
+Topotecan (hydrochloride)	60699	CHEMBL1607	CHEMBL84	exact_structure	DNA synthesis/repair inhibitor	TOP1	7150	8	38	0.22835819782906308	eligible	1742	CHEMBL1781	INHIBITOR	matched	Topotecan (hydrochloride)	eligible
+Torkinib	135565635	CHEMBL1241674	CHEMBL1241674	exact_structure	MTOR inhibitor	MTOR, PDGFRA, PRKDC, PIK3CD, PIK3CG, PIK3CA, PIK3CB, HCK, SRC, KDR, ABL1, EPHB4, EGFR		2	38						not_applicable		multiple_tahoe_targets
+Trametinib	11707110	CHEMBL2103875	CHEMBL2103875	exact_structure	MEK inhibitor	MAP2K1, MAP2K2		2	38			7580|935|948	CHEMBL2111289|CHEMBL2964|CHEMBL3587	INHIBITOR	not_applicable		multiple_tahoe_targets
+Trametinib (DMSO_TF solvate)	11707110	CHEMBL2103875	CHEMBL2103875	exact_structure	MEK inhibitor	MAP2K1, MAP2K2		8	38			7580|935|948	CHEMBL2111289|CHEMBL2964|CHEMBL3587	INHIBITOR	not_applicable		multiple_tahoe_targets
+Tranilast	5282230	CHEMBL415324	CHEMBL415324	exact_structure	unclear	PLA2G2A, EGR1		8	38						not_applicable		multiple_tahoe_targets
+Triamcinolone	31307	CHEMBL1451	CHEMBL1451	exact_structure	Glucocorticoid receptor agonist	NR3C1	2908	5	38	0.10751771103681045	low_variation	791	CHEMBL2034	AGONIST	ineligible_action		low_variation
+Triclosan	5564	CHEMBL849	CHEMBL849	exact_structure	unclear			5	38			1400	CHEMBL2364678	INHIBITOR	not_applicable		no_tahoe_target
+Trifluridine	6256	CHEMBL1129	CHEMBL1129	exact_structure	DNA synthesis/repair inhibitor			5	38			1930	CHEMBL2366042	INHIBITOR	not_applicable		no_tahoe_target
+Trimetrexate	5583	CHEMBL119	CHEMBL119	exact_structure	DNA synthesis/repair inhibitor	DHFR	1719	5	38		incomplete_panel_scores	1488	CHEMBL1926	INHIBITOR	no_human_target		incomplete_panel_scores
+Tubulin inhibitor 6	2359994	CHEMBL1801816	CHEMBL1801816	exact_structure	Microtubule inhibitor			2	38						not_applicable		no_tahoe_target
+Tucatinib	51039094	CHEMBL3989868	CHEMBL3989868	exact_structure	EGFR/ERBB inhibitor	ERBB2	2064	2	38	0.24457359771008533	eligible	4298	CHEMBL1824	INHIBITOR	matched	Tucatinib	eligible
+Tucidinostat	12136798	CHEMBL3621988	CHEMBL3621988	exact_structure	HDAC inhibitor	HDAC1, HDAC2, HDAC3, HDAC10, HDAC8, HDAC11		5	38						not_applicable		multiple_tahoe_targets
+ULK-101	137628686	CHEMBL4744680	CHEMBL4744680	exact_structure	unclear	ULK1, ULK2		2	38						not_applicable		multiple_tahoe_targets
+Uridine	6029	CHEMBL100259	CHEMBL100259	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Valdecoxib	119607	CHEMBL865	CHEMBL865	exact_structure	Cyclooxygenase inhibitor	PTGS2	5743	11	38	0.06972791756593597	low_variation	1461	CHEMBL230	INHIBITOR	matched		low_variation
+Vandetanib	3081361	CHEMBL24828	CHEMBL24828	exact_structure	Multi-TK inhibitor	EGFR, KDR		11	38			1034|1265|1519|1541|1546|683|984	CHEMBL2041|CHEMBL2095227|CHEMBL2363043|CHEMBL2363049|CHEMBL267|CHEMBL4128|CHEMBL4601	INHIBITOR	not_applicable		multiple_tahoe_targets
+Vemurafenib	42611257	CHEMBL1229517	CHEMBL1229517	exact_structure	RAF inhibitor	BRAF	673	2	38	0.336709256370663	eligible	995	CHEMBL5145	INHIBITOR	matched	Vemurafenib	eligible
+Verapamil	2520	CHEMBL6966	CHEMBL6966	exact_structure	unclear	CYP3A4, ABCB1		8	38			1275	CHEMBL2095229	BLOCKER	not_applicable		multiple_tahoe_targets
+Verteporfin				missing_cid_or_structure	unclear	YAP1	10413	8	38	0.2792312730503549	eligible				not_applicable		missing_cid_or_structure
+Vilanterol	10184665	CHEMBL1198857	CHEMBL1198857	exact_structure	Adrenoceptor agonist	ADRB2	154	5	38	0.11202234014494504	low_variation	1337	CHEMBL210	AGONIST	ineligible_action		low_variation
+Vinblastine (sulfate)	5388983	CHEMBL378544	CHEMBL159	exact_structure	Microtubule inhibitor			5	38			1110	CHEMBL2095182	INHIBITOR	not_applicable		no_tahoe_target
+Vismodegib	24776445	CHEMBL473417	CHEMBL473417	exact_structure	Sonic inhibitor	SMO, ABCB1, ABCG2		11	38			1030	CHEMBL5971	INHIBITOR	not_applicable		multiple_tahoe_targets
+Vitamin K4	11310	CHEMBL1479848	CHEMBL1479848	exact_structure	unclear			11	38						not_applicable		no_tahoe_target
+Volasertib	10461508	CHEMBL4284151	CHEMBL4284151	exact_structure	unclear	PLK1, PLK2, PLK3		2	38						not_applicable		multiple_tahoe_targets
+Voriconazole	71616	CHEMBL638	CHEMBL638	exact_structure	unclear			11	38			1444	CHEMBL1780	INHIBITOR	not_applicable		no_tahoe_target
+Vortioxetine	9966051	CHEMBL2104993	CHEMBL2104993	exact_structure	unclear	SLC6A4, HTR3A, HTR7		11	38			2236|2237|2238	CHEMBL1899|CHEMBL214|CHEMBL228	AGONIST|ANTAGONIST|INHIBITOR	not_applicable		multiple_tahoe_targets
+XRK3F2	135397144	CHEMBL4643149		parent_conflict	unclear			2	38						not_applicable		no_tahoe_target
+Zileuton	60490	CHEMBL93	CHEMBL93	exact_structure	unclear	ALOX5	240	11	38	0.12771337508899427	low_variation	267	CHEMBL215	INHIBITOR	matched		low_variation
+c-Kit-IN-1	46208890	CHEMBL4303619	CHEMBL4303619	exact_structure	Multi-TK inhibitor	KIT, MET, KDR, PDGFRA, PDGFRB		2	38						not_applicable		multiple_tahoe_targets
+crizotinib	11626560	CHEMBL601719	CHEMBL601719	exact_structure	Multi-TK inhibitor	ALK, MET, ROS1		8	38			10125|10127|8635|8637|955|973	CHEMBL2111387|CHEMBL2689|CHEMBL3717|CHEMBL3883330|CHEMBL4247|CHEMBL5568	INHIBITOR	not_applicable		multiple_tahoe_targets
+olaparib	23725625	CHEMBL521686	CHEMBL521686	exact_structure	DNA synthesis/repair inhibitor	PARP1, PARP2		2	38			2320	CHEMBL3390820	INHIBITOR	not_applicable		multiple_tahoe_targets
+palbociclib	5330286	CHEMBL189963	CHEMBL189963	exact_structure	CDK inhibitor	CDK4, CDK6		2	38			2316|2317	CHEMBL1907601|CHEMBL2111455	INHIBITOR	not_applicable		multiple_tahoe_targets
+venetoclax	49846579	CHEMBL3137309	CHEMBL3137309	exact_structure	unclear	BCL2	596	2	38	0.08802693835629291	low_variation	5516	CHEMBL4860	INHIBITOR	matched		low_variation
+vincristine	249332	CHEMBL501867	CHEMBL90555	exact_structure	Microtubule inhibitor			2	38			1108	CHEMBL2095182	INHIBITOR	not_applicable		no_tahoe_target
+γ-Oryzanol	5282164	CHEMBL388595	CHEMBL388595	exact_structure	DNA methyltransferase inhibitor			11	38						not_applicable		no_tahoe_target

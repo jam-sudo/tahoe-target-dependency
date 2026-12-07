@@ -1,0 +1,3 @@
+mechanism_id	target_id	drug	ref_type	spl_version	section	ref_url	xml_url	checked_date	sha256
+4298	CHEMBL1824	Tucatinib	DailyMed	10	12.1	https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f27eb1b9-b7fc-424e-988f-84dd7bb195a3	https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f27eb1b9-b7fc-424e-988f-84dd7bb195a3.xml	2026-12-07	ff5dade7d044411b74105b066f707e601306773d51bc5d38d87d75978173de8e
+8567	CHEMBL1744522	Belzutifan	DailyMed	14	12.1	https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13e15ee0-d679-4fa9-9430-e2e2170474da	https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/13e15ee0-d679-4fa9-9430-e2e2170474da.xml	2026-12-07	bed4b886677b26a7b514ade019be79ab75b0e077bef4ba40a8b7a917160b08f2

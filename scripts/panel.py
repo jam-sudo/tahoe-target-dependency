@@ -119,7 +119,8 @@ def model_panel(keys, plates, models, lineages):
             status = "selected"
             panel.append((model, lineage))
         overlap.append((model, lineage, len(drugs), status))
-    return panel, overlap, sorted(reasons.items())
+    coverage = Counter(drug for model, _ in panel for drug in counts[model])
+    return panel, overlap, sorted(reasons.items()), [(d, p, coverage[d]) for d, p in sorted(plates)]
 
 
 def build_panel():
@@ -135,7 +136,8 @@ def build_panel():
     if len(shards) != 1026 or len({r["path"] for r in shards}) != 1026:
         raise ValueError("DE manifest 파일 수 불일치")
     keys, audit = census(shards)
-    panel, overlap, reasons = model_panel(keys, plates, models, lineages)
+    panel, overlap, reasons, coverage = model_panel(keys, plates, models, lineages)
+    write_tsv("results/tables/primary_coverage.tsv", ("drug", "plate", "panel_models_observed"), coverage)
     write_tsv("results/tables/key_qc.tsv", ("decision", "n_distinct_keys"), reasons)
     write_tsv("results/tables/key_inventory.tsv", ("path", "sha256", "distinct_keys"), audit)
     write_tsv("results/tables/model_overlap.tsv", ("model_id", "lineage", "n_primary_drugs", "decision"), overlap)

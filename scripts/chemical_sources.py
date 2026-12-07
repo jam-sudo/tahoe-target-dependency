@@ -92,12 +92,19 @@ class ChemicalSources:
             endpoint = CHEMBL + resource + ".json"
             url = endpoint + "?" + urlencode(params)
             seen = set()
+            received = 0
             while url:
                 if url in seen or not url.startswith(endpoint + "?"):
                     raise ValueError(f"잘못된 ChEMBL 페이지: {url}")
                 seen.add(url)
                 page = self.get(url)
-                records.extend(page[{"molecule": "molecules", "mechanism": "mechanisms", "target": "targets"}[resource]])
+                items = page[{"molecule": "molecules", "mechanism": "mechanisms", "target": "targets"}[resource]]
+                if page["page_meta"]["offset"] != received:
+                    raise ValueError(f"ChEMBL 페이지 순서 불일치: {url}")
+                received += len(items)
+                records.extend(items)
                 next_url = page["page_meta"]["next"]
                 url = urljoin(url, next_url) if next_url else None
+            if received != page["page_meta"]["total_count"]:
+                raise ValueError(f"ChEMBL 조회 결과 누락: {resource} {field}")
         return records

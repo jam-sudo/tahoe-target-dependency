@@ -26,3 +26,7 @@ variation:
 targets: panel identity
 	uv run --locked python scripts/02_targets.py variation
 	uv run --locked python scripts/mechanisms.py
+
+.PHONY: gate
+gate:
+	uv run --locked python scripts/cohort_gate.py

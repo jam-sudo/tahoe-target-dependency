@@ -1,21 +1,14 @@
-import csv
 from collections import defaultdict
-from pathlib import Path
 
 import duckdb
 
 from chemical_sources import ChemicalSources
-from inputs import source_file, sources, write_tsv
+from inputs import read_tsv, source_file, sources, write_tsv
 
 
 MECHANISM_FIELDS = ("mec_id", "molecule_chembl_id", "parent_molecule_chembl_id", "target_chembl_id",
                     "action_type", "variant_sequence", "mechanism_of_action", "mechanism_refs", "direct_interaction")
 TARGET_FIELDS = ("target_chembl_id", "organism", "target_type", "target_components")
-
-
-def table(path):
-    with Path(path).open(encoding="utf-8", newline="") as file:
-        return list(csv.DictReader(file, delimiter="\t"))
 
 
 def mechanism_records(identity):
@@ -99,9 +92,9 @@ def select_formulations(rows):
 
 
 def curate():
-    identity = table("config/compound_identity.tsv")
+    identity = read_tsv("config/compound_identity.tsv")
     by_id, targets = mechanism_records(identity)
-    for ref in table("config/mechanism_references.tsv"):
+    for ref in read_tsv("config/mechanism_references.tsv"):
         r = by_id[int(ref["mechanism_id"])]
         if ref["target_id"] != r["target_chembl_id"]:
             raise ValueError(f"추가 문헌과 ChEMBL 표적 불일치: {ref['drug']}")
@@ -115,13 +108,13 @@ def curate():
     annotations = {d.strip(): (g or "", moa or "") for d, g, moa in metadata}
     if len(annotations) != len(identity) or set(annotations) != {r["drug"] for r in identity}:
         raise ValueError("처리명 매핑 불일치")
-    plates = {r["drug"]: r["plate"] for r in table("config/plates.tsv")
+    plates = {r["drug"]: r["plate"] for r in read_tsv("config/plates.tsv")
               if r["dose_um"] == "0.5" and r["decision"] == "selected"}
     coverage = {(r["drug"], r["plate"]): int(r["panel_models_observed"])
-                for r in table("results/tables/primary_coverage.tsv")}
+                for r in read_tsv("results/tables/primary_coverage.tsv")}
     if set(plates.items()) != set(coverage):
         raise ValueError("주 농도 plate와 모델 관측 키 불일치")
-    variation = {r["symbol"]: r for r in table("results/tables/target_variation.tsv")}
+    variation = {r["symbol"]: r for r in read_tsv("results/tables/target_variation.tsv")}
     rows = []
     for row in identity:
         drug = row["drug"]

@@ -8,9 +8,13 @@ from pathlib import Path
 from urllib.request import urlopen
 
 
-def sources():
-    with Path("config/sources.tsv").open(encoding="utf-8", newline="") as file:
+def read_tsv(path):
+    with Path(path).open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file, delimiter="\t"))
+
+
+def sources():
+    return read_tsv("config/sources.tsv")
 
 
 @contextmanager

@@ -30,3 +30,7 @@ targets: panel identity
 .PHONY: gate
 gate:
 	uv run --locked python scripts/cohort_gate.py
+
+.PHONY: profiles
+profiles: gate
+	uv run --locked python scripts/03_profiles.py

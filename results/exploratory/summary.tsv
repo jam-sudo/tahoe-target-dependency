@@ -1,0 +1,3 @@
+metric	drugs	targets	drug_models	median_rho	permutations	exceedances	one_sided_p	decision
+L	25	17	916	0.03109243697478991	9999	2679	0.268	computed
+R	25	17	916	0.04733893557422967	9999	977	0.0978	computed

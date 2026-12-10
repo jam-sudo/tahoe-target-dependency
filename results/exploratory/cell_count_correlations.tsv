@@ -1,0 +1,2251 @@
+drug	dose	cell_count	response	rho	n_models
+(R)-Verapamil (hydrochloride)	0.5	trt	L	-0.828117591275486	37
+(R)-Verapamil (hydrochloride)	0.5	trt	R	-0.7446657183499289	37
+(R)-Verapamil (hydrochloride)	0.5	trt	Y	0.25746799431009953	37
+(R)-Verapamil (hydrochloride)	0.5	ctrl	L	-0.7603129445234708	37
+(R)-Verapamil (hydrochloride)	0.5	ctrl	R	-0.684447605500237	37
+(R)-Verapamil (hydrochloride)	0.5	ctrl	Y	0.24751066856330015	37
+(S)-Crizotinib	0.5	trt	L	-0.7789698312539898	37
+(S)-Crizotinib	0.5	trt	R	-0.5483966579487074	37
+(S)-Crizotinib	0.5	trt	Y	0.2981447459448766	37
+(S)-Crizotinib	0.5	ctrl	L	-0.7223802750118539	37
+(S)-Crizotinib	0.5	ctrl	R	-0.4734471313418681	37
+(S)-Crizotinib	0.5	ctrl	Y	0.3098624940730203	37
+18β-Glycyrrhetinic acid	0.5	trt	L	-0.7923186344238975	37
+18β-Glycyrrhetinic acid	0.5	trt	R	-0.622569938359412	37
+18β-Glycyrrhetinic acid	0.5	trt	Y	0.40018966334755807	37
+18β-Glycyrrhetinic acid	0.5	ctrl	L	-0.7581792318634424	37
+18β-Glycyrrhetinic acid	0.5	ctrl	R	-0.6064485538169748	37
+18β-Glycyrrhetinic acid	0.5	ctrl	Y	0.37505926979611187	37
+4EGI-1	0.5	trt	L	-0.47036510194404924	37
+4EGI-1	0.5	trt	R	0.09862494073020389	37
+4EGI-1	0.5	trt	Y	-0.1389284020862968	37
+4EGI-1	0.5	ctrl	L	-0.5030820293978188	37
+4EGI-1	0.5	ctrl	R	0.07705073494547177	37
+4EGI-1	0.5	ctrl	Y	-0.18278805120910382	37
+5-Azacytidine	0.5	trt	L	-0.7740523859261704	36
+5-Azacytidine	0.5	trt	R	-0.5512581258599581	36
+5-Azacytidine	0.5	trt	Y	0.0897097627187464	36
+5-Azacytidine	0.5	ctrl	L	-0.7933075933075933	36
+5-Azacytidine	0.5	ctrl	R	-0.5747747747747748	36
+5-Azacytidine	0.5	ctrl	Y	0.08056628056628058	36
+5-Fluorouracil	0.5	trt	L	-0.7664770033191085	37
+5-Fluorouracil	0.5	trt	R	-0.3387861545756282	37
+5-Fluorouracil	0.5	trt	Y	-0.09127548601232811	37
+5-Fluorouracil	0.5	ctrl	L	-0.6963015647226173	37
+5-Fluorouracil	0.5	ctrl	R	-0.2510668563300142	37
+5-Fluorouracil	0.5	ctrl	Y	-0.05547652916073968	37
+8-Hydroxyquinoline	0.5	trt	L	-0.7655286865813181	37
+8-Hydroxyquinoline	0.5	trt	R	-0.2939781887150308	37
+8-Hydroxyquinoline	0.5	trt	Y	0.012802275960170697	37
+8-Hydroxyquinoline	0.5	ctrl	L	-0.7524893314366998	37
+8-Hydroxyquinoline	0.5	ctrl	R	-0.28947368421052627	37
+8-Hydroxyquinoline	0.5	ctrl	Y	-0.03176861071597913	37
+9-ING-41	0.5	trt	L	-0.5063063063063064	36
+9-ING-41	0.5	trt	R	-0.2906048906048906	36
+9-ING-41	0.5	trt	Y	0.16344916344916346	36
+9-ING-41	0.5	ctrl	L	-0.45920205920205925	36
+9-ING-41	0.5	ctrl	R	-0.24787644787644786	36
+9-ING-41	0.5	ctrl	Y	0.12149292149292151	36
+APTO-253	0.5	trt	L	-0.6465149359886202	37
+APTO-253	0.5	trt	R	-0.20554765291607394	37
+APTO-253	0.5	trt	Y	-0.22261735419630155	37
+APTO-253	0.5	ctrl	L	-0.6012328117591275	37
+APTO-253	0.5	ctrl	R	-0.1505452821242295	37
+APTO-253	0.5	ctrl	Y	-0.19724988146040778	37
+AT7519	0.5	trt	L	-0.7138454243717401	37
+AT7519	0.5	trt	R	-0.013987671882408723	37
+AT7519	0.5	trt	Y	-0.22759601706970123	37
+AT7519	0.5	ctrl	L	-0.7162162162162161	37
+AT7519	0.5	ctrl	R	-0.010668563300142247	37
+AT7519	0.5	ctrl	Y	-0.23944997629208153	37
+AZD-7648	0.5	trt	L	-0.5207207207207207	36
+AZD-7648	0.5	trt	R	-0.41776061776061774	36
+AZD-7648	0.5	trt	Y	-0.10090090090090091	36
+AZD-7648	0.5	ctrl	L	-0.5214929214929216	36
+AZD-7648	0.5	ctrl	R	-0.4025740025740026	36
+AZD-7648	0.5	ctrl	Y	-0.07464607464607464	36
+AZD-8055	0.5	trt	L	-0.3397344713134186	37
+AZD-8055	0.5	trt	R	0.027975343764817445	37
+AZD-8055	0.5	trt	Y	-0.0779990516832622	37
+AZD-8055	0.5	ctrl	L	-0.3667614983404457	37
+AZD-8055	0.5	ctrl	R	0.012802275960170697	37
+AZD-8055	0.5	ctrl	Y	-0.09388335704125178	37
+AZD1390	0.5	trt	L	-0.42128971076339494	37
+AZD1390	0.5	trt	R	-0.04385964912280701	37
+AZD1390	0.5	trt	Y	0.30464675201517305	37
+AZD1390	0.5	ctrl	L	-0.5146989094357515	37
+AZD1390	0.5	ctrl	R	-0.12707444286391653	37
+AZD1390	0.5	ctrl	Y	0.182076813655761	37
+AZD2858	0.5	trt	L	-0.6864449368822134	33
+AZD2858	0.5	trt	R	-0.5401972330176075	33
+AZD2858	0.5	trt	Y	-0.12351663217822152	33
+AZD2858	0.5	ctrl	L	-0.7767379679144385	33
+AZD2858	0.5	ctrl	R	-0.6293449197860963	33
+AZD2858	0.5	ctrl	Y	-0.14772727272727273	33
+Abemaciclib	0.5	trt	L	-0.23044096728307253	37
+Abemaciclib	0.5	trt	R	0.010194404931247035	37
+Abemaciclib	0.5	trt	Y	0.07373162636320531	37
+Abemaciclib	0.5	ctrl	L	-0.2418207681365576	37
+Abemaciclib	0.5	ctrl	R	0.0033191085822664762	37
+Abemaciclib	0.5	ctrl	Y	0.05666192508297771	37
+Abiraterone acetate	0.5	trt	L	-0.371977240398293	37
+Abiraterone acetate	0.5	trt	R	0.32313892840208625	37
+Abiraterone acetate	0.5	trt	Y	0.11640587956377428	37
+Abiraterone acetate	0.5	ctrl	L	-0.36533902323376	37
+Abiraterone acetate	0.5	ctrl	R	0.3954480796586059	37
+Abiraterone acetate	0.5	ctrl	Y	-0.029397818871503077	37
+Acetazolamide	0.5	trt	L	-0.8020388809862493	37
+Acetazolamide	0.5	trt	R	-0.5452821242294926	37
+Acetazolamide	0.5	trt	Y	0.22143195827406353	37
+Acetazolamide	0.5	ctrl	L	-0.7655286865813181	37
+Acetazolamide	0.5	ctrl	R	-0.5163584637268848	37
+Acetazolamide	0.5	ctrl	Y	0.23020388809862494	37
+Acetohexamide	0.5	trt	L	-0.8102661385818017	37
+Acetohexamide	0.5	trt	R	-0.6162053238256336	37
+Acetohexamide	0.5	trt	Y	0.2589058151664455	37
+Acetohexamide	0.5	ctrl	L	-0.7596017069701281	37
+Acetohexamide	0.5	ctrl	R	-0.5704125177809388	37
+Acetohexamide	0.5	ctrl	Y	0.26908487434803224	37
+Adagrasib	0.5	trt	L	-0.4646074646074646	36
+Adagrasib	0.5	trt	R	-0.1433719433719434	36
+Adagrasib	0.5	trt	Y	0.14054054054054055	36
+Adagrasib	0.5	ctrl	L	-0.4566280566280566	36
+Adagrasib	0.5	ctrl	R	-0.10321750321750323	36
+Adagrasib	0.5	ctrl	Y	-0.0900900900900901	36
+Adenine	0.5	trt	L	-0.8636794689426268	37
+Adenine	0.5	trt	R	-0.4642010431484115	37
+Adenine	0.5	trt	Y	0.3397344713134186	37
+Adenine	0.5	ctrl	L	-0.8587008060692269	37
+Adenine	0.5	ctrl	R	-0.40896159317211944	37
+Adenine	0.5	ctrl	Y	0.26173541963015645	37
+Adenosine	0.5	trt	L	-0.8402086296823138	37
+Adenosine	0.5	trt	R	-0.05926979611190136	37
+Adenosine	0.5	trt	Y	-0.2977714556661925	37
+Adenosine	0.5	ctrl	L	-0.8444760550023707	37
+Adenosine	0.5	ctrl	R	-0.0649596965386439	37
+Adenosine	0.5	ctrl	Y	-0.32788051209103836	37
+Afatinib	0.5	trt	L	-0.3895211000474158	37
+Afatinib	0.5	trt	R	0.24442863916548122	37
+Afatinib	0.5	trt	Y	-0.0030820293978188716	37
+Afatinib	0.5	ctrl	L	-0.4409672830725462	37
+Afatinib	0.5	ctrl	R	0.2086296823138928	37
+Afatinib	0.5	ctrl	Y	-0.08866761498340445	37
+Aliskiren	0.5	trt	L	-0.7897107633949738	37
+Aliskiren	0.5	trt	R	-0.5033191085822665	37
+Aliskiren	0.5	trt	Y	0.3136557610241821	37
+Aliskiren	0.5	ctrl	L	-0.7577050734945471	37
+Aliskiren	0.5	ctrl	R	-0.4255571360834518	37
+Aliskiren	0.5	ctrl	Y	0.23376007586533898	37
+Allantoin	0.5	trt	L	-0.8738738738738738	37
+Allantoin	0.5	trt	R	-0.7228544333807492	37
+Allantoin	0.5	trt	Y	0.3560929350403034	37
+Allantoin	0.5	ctrl	L	-0.8015647226173541	37
+Allantoin	0.5	ctrl	R	-0.6986723565670933	37
+Allantoin	0.5	ctrl	Y	0.2904220009483167	37
+Allopurinol	0.5	trt	L	-0.5993361782835466	37
+Allopurinol	0.5	trt	R	0.10573731626363203	37
+Allopurinol	0.5	trt	Y	0.02963489805595068	37
+Allopurinol	0.5	ctrl	L	-0.6095305832147937	37
+Allopurinol	0.5	ctrl	R	0.17520151730678044	37
+Allopurinol	0.5	ctrl	Y	-0.013513513513513513	37
+Almonertinib (hydrochloride)	0.5	trt	L	-0.8831199620673305	37
+Almonertinib (hydrochloride)	0.5	trt	R	-0.7387387387387386	37
+Almonertinib (hydrochloride)	0.5	trt	Y	0.3627311522048364	37
+Almonertinib (hydrochloride)	0.5	ctrl	L	-0.8416311047889994	37
+Almonertinib (hydrochloride)	0.5	ctrl	R	-0.6972498814604077	37
+Almonertinib (hydrochloride)	0.5	ctrl	Y	0.28188715030820294	37
+Almonertinib (mesylate)	0.5	trt	L	-0.5237079184447605	37
+Almonertinib (mesylate)	0.5	trt	R	0.02252252252252252	37
+Almonertinib (mesylate)	0.5	trt	Y	-0.36605026078710284	37
+Almonertinib (mesylate)	0.5	ctrl	L	-0.5896159317211949	37
+Almonertinib (mesylate)	0.5	ctrl	R	-0.07159791370317686	37
+Almonertinib (mesylate)	0.5	ctrl	Y	-0.18041725936462777	37
+Alpelisib	0.5	trt	L	-0.5855017495911512	37
+Alpelisib	0.5	trt	R	-0.09234781594077889	37
+Alpelisib	0.5	trt	Y	0.1437970484418033	37
+Alpelisib	0.5	ctrl	L	-0.688715030820294	37
+Alpelisib	0.5	ctrl	R	-0.1645329540066382	37
+Alpelisib	0.5	ctrl	Y	0.1043148411569464	37
+Altretamine	0.5	trt	L	-0.5655083655083656	36
+Altretamine	0.5	trt	R	-0.12792792792792793	36
+Altretamine	0.5	trt	Y	-0.24813384813384814	36
+Altretamine	0.5	ctrl	L	-0.5858429858429859	36
+Altretamine	0.5	ctrl	R	-0.03732303732303732	36
+Altretamine	0.5	ctrl	Y	-0.39202059202059203	36
+Amsacrine	0.5	trt	L	-0.37008060692271216	37
+Amsacrine	0.5	trt	R	0.23684210526315785	37
+Amsacrine	0.5	trt	Y	0.10573731626363203	37
+Amsacrine	0.5	ctrl	L	-0.3681839734471313	37
+Amsacrine	0.5	ctrl	R	0.25675675675675674	37
+Amsacrine	0.5	ctrl	Y	0.0047415836889521095	37
+Anastrozole	0.5	trt	L	-0.7086296823138928	37
+Anastrozole	0.5	trt	R	0.3805120910384068	37
+Anastrozole	0.5	trt	Y	-0.36320531057373157	37
+Anastrozole	0.5	ctrl	L	-0.6941678520625888	37
+Anastrozole	0.5	ctrl	R	0.4073020388809862	37
+Anastrozole	0.5	ctrl	Y	-0.3928402086296823	37
+Anethole trithione	0.5	trt	L	-0.7518226555794859	37
+Anethole trithione	0.5	trt	R	0.12494813607391646	37
+Anethole trithione	0.5	trt	Y	-0.23033608006795037	37
+Anethole trithione	0.5	ctrl	L	-0.7482219061166429	37
+Anethole trithione	0.5	ctrl	R	0.1266002844950213	37
+Anethole trithione	0.5	ctrl	Y	-0.2418207681365576	37
+Apalutamide	0.5	trt	L	-0.5032303962369785	37
+Apalutamide	0.5	trt	R	-0.06638610645293475	37
+Apalutamide	0.5	trt	Y	-0.14604943419645644	37
+Apalutamide	0.5	ctrl	L	-0.4065908013276434	37
+Apalutamide	0.5	ctrl	R	0.03698435277382645	37
+Apalutamide	0.5	ctrl	Y	-0.12185870080606921	37
+Aprepitant	0.5	trt	L	-0.7935040303461355	37
+Aprepitant	0.5	trt	R	-0.2472735893788525	37
+Aprepitant	0.5	trt	Y	-0.15386439070649593	37
+Aprepitant	0.5	ctrl	L	-0.7586533902323376	37
+Aprepitant	0.5	ctrl	R	-0.1880037932669511	37
+Aprepitant	0.5	ctrl	Y	-0.25675675675675674	37
+Arbutin	0.5	trt	L	-0.6774774774774777	36
+Arbutin	0.5	trt	R	-0.25920205920205924	36
+Arbutin	0.5	trt	Y	-0.3083655083655084	36
+Arbutin	0.5	ctrl	L	-0.7068211068211069	36
+Arbutin	0.5	ctrl	R	-0.25997425997426005	36
+Arbutin	0.5	ctrl	Y	-0.2926640926640927	36
+Artemether	0.5	trt	L	-0.7527264106211474	37
+Artemether	0.5	trt	R	-0.5275011853959222	37
+Artemether	0.5	trt	Y	-0.10241820768136557	37
+Artemether	0.5	ctrl	L	-0.7150308202939781	37
+Artemether	0.5	ctrl	R	-0.4881460407776197	37
+Artemether	0.5	ctrl	Y	-0.08653390232337599	37
+Artesunate	0.5	trt	L	-0.7001363298411296	37
+Artesunate	0.5	trt	R	0.005690237695965835	37
+Artesunate	0.5	trt	Y	-0.22784660107596533	37
+Artesunate	0.5	ctrl	L	-0.6623992413466097	37
+Artesunate	0.5	ctrl	R	0.05026078710289236	37
+Artesunate	0.5	ctrl	Y	-0.21052631578947367	37
+Asciminib	0.5	trt	L	-0.7086296823138928	37
+Asciminib	0.5	trt	R	0.029397818871503077	37
+Asciminib	0.5	trt	Y	-0.3295400663821716	37
+Asciminib	0.5	ctrl	L	-0.720483641536273	37
+Asciminib	0.5	ctrl	R	0.01778093883357041	37
+Asciminib	0.5	ctrl	Y	-0.3982930298719772	37
+Aspirin	0.5	trt	L	-0.6991465149359885	37
+Aspirin	0.5	trt	R	-0.14746325272641062	37
+Aspirin	0.5	trt	Y	0.293266951161688	37
+Aspirin	0.5	ctrl	L	-0.6899004267425319	37
+Aspirin	0.5	ctrl	R	-0.13987671882408725	37
+Aspirin	0.5	ctrl	Y	0.24917022285443335	37
+Ataluren	0.5	trt	L	-0.7256993835941203	37
+Ataluren	0.5	trt	R	-0.2453769559032717	37
+Ataluren	0.5	trt	Y	0.3643907064959696	37
+Ataluren	0.5	ctrl	L	-0.6718824087245139	37
+Ataluren	0.5	ctrl	R	-0.16642958748221903	37
+Ataluren	0.5	ctrl	Y	0.2515410146989094	37
+Atazanavir (sulfate)	0.5	trt	L	-0.7935040303461355	37
+Atazanavir (sulfate)	0.5	trt	R	-0.5844001896633475	37
+Atazanavir (sulfate)	0.5	trt	Y	0.2681365576102418	37
+Atazanavir (sulfate)	0.5	ctrl	L	-0.7003319108582267	37
+Atazanavir (sulfate)	0.5	ctrl	R	-0.5431484115694641	37
+Atazanavir (sulfate)	0.5	ctrl	Y	0.2306780464675201	37
+Auranofin	0.5	trt	L	-0.7984826932195352	37
+Auranofin	0.5	trt	R	-0.543859649122807	37
+Auranofin	0.5	trt	Y	-0.16239924134660974	37
+Auranofin	0.5	ctrl	L	-0.7669511616880037	37
+Auranofin	0.5	ctrl	R	-0.5481270744428638	37
+Auranofin	0.5	ctrl	Y	-0.23660502607871028	37
+Azithromycin (hydrate)	0.5	trt	L	-0.8373636794689424	37
+Azithromycin (hydrate)	0.5	trt	R	-0.6673779042200094	37
+Azithromycin (hydrate)	0.5	trt	Y	0.09649122807017542	37
+Azithromycin (hydrate)	0.5	ctrl	L	-0.8131816026552868	37
+Azithromycin (hydrate)	0.5	ctrl	R	-0.644855381697487	37
+Azithromycin (hydrate)	0.5	ctrl	Y	0.06638217164532953	37
+BAY1125976	0.5	trt	L	-0.6786793918625919	37
+BAY1125976	0.5	trt	R	-0.4055479824562317	37
+BAY1125976	0.5	trt	Y	0.2685080912783879	37
+BAY1125976	0.5	ctrl	L	-0.7095779990516832	37
+BAY1125976	0.5	ctrl	R	-0.4476055002370791	37
+BAY1125976	0.5	ctrl	Y	0.13987671882408725	37
+BI-3406	0.5	trt	L	-0.11522048364153627	37
+BI-3406	0.5	trt	R	0.2164532954006638	37
+BI-3406	0.5	trt	Y	0.07302038880986249	37
+BI-3406	0.5	ctrl	L	-0.15836889521100045	37
+BI-3406	0.5	ctrl	R	0.18255097202465623	37
+BI-3406	0.5	ctrl	Y	0.057610241820768134	37
+BI-78D3	0.5	trt	L	-0.49528777278635955	37
+BI-78D3	0.5	trt	R	-0.1805465002282493	37
+BI-78D3	0.5	trt	Y	0.3197202305420804	37
+BI-78D3	0.5	ctrl	L	-0.5405405405405405	37
+BI-78D3	0.5	ctrl	R	-0.21811284969179703	37
+BI-78D3	0.5	ctrl	Y	0.22238027501185392	37
+Baicalin	0.5	trt	L	-0.8570412517780938	37
+Baicalin	0.5	trt	R	-0.6318160265528685	37
+Baicalin	0.5	trt	Y	0.2835467045993362	37
+Baicalin	0.5	ctrl	L	-0.810099573257468	37
+Baicalin	0.5	ctrl	R	-0.5590327169274537	37
+Baicalin	0.5	ctrl	Y	0.21834992887624466	37
+Balsalazide (sodium hydrate)	0.5	trt	L	-0.8387861545756281	37
+Balsalazide (sodium hydrate)	0.5	trt	R	-0.34613560929350395	37
+Balsalazide (sodium hydrate)	0.5	trt	Y	-0.06353722143195827	37
+Balsalazide (sodium hydrate)	0.5	ctrl	L	-0.8015647226173541	37
+Balsalazide (sodium hydrate)	0.5	ctrl	R	-0.277619724988146	37
+Balsalazide (sodium hydrate)	0.5	ctrl	Y	-0.08487434803224277	37
+Belinostat	0.5	trt	L	-0.5575010560367221	35
+Belinostat	0.5	trt	R	-0.37652332628811785	35
+Belinostat	0.5	trt	Y	-0.0565905594569939	35
+Belinostat	0.5	ctrl	L	-0.4406162464985995	35
+Belinostat	0.5	ctrl	R	-0.27086834733893556	35
+Belinostat	0.5	ctrl	Y	0.0196078431372549	35
+Belumosudil	0.5	trt	L	-0.44310099573257467	37
+Belumosudil	0.5	trt	R	0.09269796111901375	37
+Belumosudil	0.5	trt	Y	-0.3456614509246088	37
+Belumosudil	0.5	ctrl	L	-0.3494547178757705	37
+Belumosudil	0.5	ctrl	R	0.1872925557136083	37
+Belumosudil	0.5	ctrl	Y	-0.2882882882882883	37
+Belumosudil (mesylate)	0.5	trt	L	-0.582266477003319	37
+Belumosudil (mesylate)	0.5	trt	R	-0.2641062114746325	37
+Belumosudil (mesylate)	0.5	trt	Y	-0.08155523944997628	37
+Belumosudil (mesylate)	0.5	ctrl	L	-0.6173541963015647	37
+Belumosudil (mesylate)	0.5	ctrl	R	-0.2942152678994784	37
+Belumosudil (mesylate)	0.5	ctrl	Y	-0.08392603129445234	37
+Belzutifan	0.5	trt	L	-0.4904273614210554	37
+Belzutifan	0.5	trt	R	-0.0218125778345357	37
+Belzutifan	0.5	trt	Y	0.25333412408914563	37
+Belzutifan	0.5	ctrl	L	-0.5398293029871977	37
+Belzutifan	0.5	ctrl	R	-0.053816974869606446	37
+Belzutifan	0.5	ctrl	Y	0.2038880986249407	37
+Bendamustine	0.5	trt	L	-0.6301564722617353	37
+Bendamustine	0.5	trt	R	-0.04883831199620673	37
+Bendamustine	0.5	trt	Y	0.3885727833096254	37
+Bendamustine	0.5	ctrl	L	-0.7055476529160738	37
+Bendamustine	0.5	ctrl	R	-0.07823613086770981	37
+Bendamustine	0.5	ctrl	Y	0.3271692745376955	37
+Benproperine (phosphate)	0.5	trt	L	-0.615931721194879	37
+Benproperine (phosphate)	0.5	trt	R	-0.338311996206733	37
+Benproperine (phosphate)	0.5	trt	Y	0.10644855381697485	37
+Benproperine (phosphate)	0.5	ctrl	L	-0.5376955903271693	37
+Benproperine (phosphate)	0.5	ctrl	R	-0.2797534376481745	37
+Benproperine (phosphate)	0.5	ctrl	Y	0.1085822664770033	37
+Bentamapimod	0.5	trt	L	-0.4343290659080132	37
+Bentamapimod	0.5	trt	R	0.014461830251303934	37
+Bentamapimod	0.5	trt	Y	0.14082503556187764	37
+Bentamapimod	0.5	ctrl	L	-0.4881460407776197	37
+Bentamapimod	0.5	ctrl	R	-0.036036036036036036	37
+Bentamapimod	0.5	ctrl	Y	0.09364627785680416	37
+Benztropine (mesylate)	0.5	trt	L	-0.5969653864390706	37
+Benztropine (mesylate)	0.5	trt	R	0.29516358463726877	37
+Benztropine (mesylate)	0.5	trt	Y	-0.09222380275011853	37
+Benztropine (mesylate)	0.5	ctrl	L	-0.5779990516832622	37
+Benztropine (mesylate)	0.5	ctrl	R	0.3771929824561403	37
+Benztropine (mesylate)	0.5	ctrl	Y	-0.14675201517306777	37
+Berbamine	0.5	trt	L	-0.8629682313892839	37
+Berbamine	0.5	trt	R	-0.5343764817449027	37
+Berbamine	0.5	trt	Y	0.3850165955429113	37
+Berbamine	0.5	ctrl	L	-0.8475580844001895	37
+Berbamine	0.5	ctrl	R	-0.5104314841156946	37
+Berbamine	0.5	ctrl	Y	0.3157894736842105	37
+Berbamine (dihydrochloride)	0.5	trt	L	-0.6635846372688478	37
+Berbamine (dihydrochloride)	0.5	trt	R	0.34329065908013273	37
+Berbamine (dihydrochloride)	0.5	trt	Y	-0.6012328117591275	37
+Berbamine (dihydrochloride)	0.5	ctrl	L	-0.6773352299668087	37
+Berbamine (dihydrochloride)	0.5	ctrl	R	0.3134186818397344	37
+Berbamine (dihydrochloride)	0.5	ctrl	Y	-0.5908013276434328	37
+Berberine (chloride hydrate)	0.5	trt	L	-0.8836988799505467	37
+Berberine (chloride hydrate)	0.5	trt	R	-0.693538831192742	37
+Berberine (chloride hydrate)	0.5	trt	Y	0.23366923697109307	37
+Berberine (chloride hydrate)	0.5	ctrl	L	-0.8451872925557136	37
+Berberine (chloride hydrate)	0.5	ctrl	R	-0.6268373636794689	37
+Berberine (chloride hydrate)	0.5	ctrl	Y	0.19298245614035084	37
+Bergenin	0.5	trt	L	-0.8643907064959695	37
+Bergenin	0.5	trt	R	-0.7716927453769558	37
+Bergenin	0.5	trt	Y	0.31460407776197247	37
+Bergenin	0.5	ctrl	L	-0.7982456140350875	37
+Bergenin	0.5	ctrl	R	-0.7290184921763868	37
+Bergenin	0.5	ctrl	Y	0.29634898055950687	37
+Bestatin	0.5	trt	L	-0.44262683736367936	37
+Bestatin	0.5	trt	R	0.08866761498340445	37
+Bestatin	0.5	trt	Y	-0.295637743006164	37
+Bestatin	0.5	ctrl	L	-0.525841631104789	37
+Bestatin	0.5	ctrl	R	-0.02963489805595068	37
+Bestatin	0.5	ctrl	Y	-0.3954480796586059	37
+Bestatin (hydrochloride)	0.5	trt	L	-0.32669511616880037	37
+Bestatin (hydrochloride)	0.5	trt	R	0.15955429113323846	37
+Bestatin (hydrochloride)	0.5	trt	Y	0.1514935988620199	37
+Bestatin (hydrochloride)	0.5	ctrl	L	-0.23210052157420574	37
+Bestatin (hydrochloride)	0.5	ctrl	R	0.2550972024656235	37
+Bestatin (hydrochloride)	0.5	ctrl	Y	0.14082503556187764	37
+Betamethasone dipropionate	0.5	trt	L	-0.2285714285714286	36
+Betamethasone dipropionate	0.5	trt	R	-0.11634491634491637	36
+Betamethasone dipropionate	0.5	trt	Y	0.15160875160875162	36
+Betamethasone dipropionate	0.5	ctrl	L	-0.17039897039897042	36
+Betamethasone dipropionate	0.5	ctrl	R	-0.046846846846846854	36
+Betamethasone dipropionate	0.5	ctrl	Y	0.15083655083655087	36
+Bexarotene	0.5	trt	L	-0.613560929350403	37
+Bexarotene	0.5	trt	R	0.22072072072072071	37
+Bexarotene	0.5	trt	Y	0.02299668089141773	37
+Bexarotene	0.5	ctrl	L	-0.6168800379326694	37
+Bexarotene	0.5	ctrl	R	0.21431958274063534	37
+Bexarotene	0.5	ctrl	Y	-0.11000474158368895	37
+Bicalutamide	0.5	trt	L	-0.6647700331910857	37
+Bicalutamide	0.5	trt	R	-0.40137505926979605	37
+Bicalutamide	0.5	trt	Y	0.15813181602655282	37
+Bicalutamide	0.5	ctrl	L	-0.6294452347083926	37
+Bicalutamide	0.5	ctrl	R	-0.33949739212897106	37
+Bicalutamide	0.5	ctrl	Y	0.1657183499288762	37
+Bimatoprost	0.5	trt	L	-0.8300142247510669	37
+Bimatoprost	0.5	trt	R	-0.7593646277856804	37
+Bimatoprost	0.5	trt	Y	0.28781412991939304	37
+Bimatoprost	0.5	ctrl	L	-0.7543859649122806	37
+Bimatoprost	0.5	ctrl	R	-0.6756756756756755	37
+Bimatoprost	0.5	ctrl	Y	0.3259838786154575	37
+Bimiralisib	0.5	trt	L	-0.3760617760617761	36
+Bimiralisib	0.5	trt	R	-0.20205920205920208	36
+Bimiralisib	0.5	trt	Y	0.15135135135135136	36
+Bimiralisib	0.5	ctrl	L	-0.3335907335907336	36
+Bimiralisib	0.5	ctrl	R	-0.16061776061776062	36
+Bimiralisib	0.5	ctrl	Y	0.08416988416988418	36
+Binimetinib	0.5	trt	L	-0.15884305357989567	37
+Binimetinib	0.5	trt	R	0.043148411569464196	37
+Binimetinib	0.5	trt	Y	0.06282598387861545	37
+Binimetinib	0.5	ctrl	L	-0.09743954480796585	37
+Binimetinib	0.5	ctrl	R	0.11853959222380273	37
+Binimetinib	0.5	ctrl	Y	0.07562825983878615	37
+Bisoprolol (hemifumarate)	0.5	trt	L	-0.6414414414414416	36
+Bisoprolol (hemifumarate)	0.5	trt	R	-0.4545688545688546	36
+Bisoprolol (hemifumarate)	0.5	trt	Y	0.2025740025740026	36
+Bisoprolol (hemifumarate)	0.5	ctrl	L	-0.5356499356499357	36
+Bisoprolol (hemifumarate)	0.5	ctrl	R	-0.3428571428571429	36
+Bisoprolol (hemifumarate)	0.5	ctrl	Y	0.19819819819819823	36
+Bortezomib	0.5	trt	L	-0.1870554765291607	37
+Bortezomib	0.5	trt	R	-0.04860123281175912	37
+Bortezomib	0.5	trt	Y	0.0346135609293504	37
+Bortezomib	0.5	ctrl	L	-0.24893314366998573	37
+Bortezomib	0.5	ctrl	R	-0.10407776197249882	37
+Bortezomib	0.5	ctrl	Y	0.03224276908487435	37
+Bosentan (hydrate)	0.5	trt	L	-0.36737597124579424	37
+Bosentan (hydrate)	0.5	trt	R	0.1416632093058161	37
+Bosentan (hydrate)	0.5	trt	Y	-0.12708197520990364	37
+Bosentan (hydrate)	0.5	ctrl	L	-0.3681839734471313	37
+Bosentan (hydrate)	0.5	ctrl	R	0.10834518729255568	37
+Bosentan (hydrate)	0.5	ctrl	Y	-0.05998103366524418	37
+Brimonidine	0.5	trt	L	-0.7734877734877736	36
+Brimonidine	0.5	trt	R	-0.5137709137709139	36
+Brimonidine	0.5	trt	Y	0.29832689832689835	36
+Brimonidine	0.5	ctrl	L	-0.6921492921492922	36
+Brimonidine	0.5	ctrl	R	-0.44555984555984557	36
+Brimonidine	0.5	ctrl	Y	0.3647361647361648	36
+Brivudine	0.5	trt	L	-0.5657044642739368	37
+Brivudine	0.5	trt	R	-0.3602631741258369	37
+Brivudine	0.5	trt	Y	0.05050085955169678	37
+Brivudine	0.5	ctrl	L	-0.5881934566145092	37
+Brivudine	0.5	ctrl	R	-0.39758179231863433	37
+Brivudine	0.5	ctrl	Y	0.053579895685158835	37
+Budesonide	0.5	trt	L	-0.06437462997224937	37
+Budesonide	0.5	trt	R	0.1545939548504847	37
+Budesonide	0.5	trt	Y	0.2905749872228052	37
+Budesonide	0.5	ctrl	L	-0.10052157420578473	37
+Budesonide	0.5	ctrl	R	0.12328117591275484	37
+Budesonide	0.5	ctrl	Y	0.2430061640587956	37
+Busulfan	0.5	trt	L	-0.8562622266241923	37
+Busulfan	0.5	trt	R	-0.7553790541394646	37
+Busulfan	0.5	trt	Y	0.28794973673960444	37
+Busulfan	0.5	ctrl	L	-0.7949265054528212	37
+Busulfan	0.5	ctrl	R	-0.6925082977714556	37
+Busulfan	0.5	ctrl	Y	0.20839260312944521	37
+CP21R7	0.5	trt	L	-0.583605003692496	37
+CP21R7	0.5	trt	R	-0.31450417932077834	37
+CP21R7	0.5	trt	Y	0.21350246021738478	37
+CP21R7	0.5	ctrl	L	-0.6605026078710289	37
+CP21R7	0.5	ctrl	R	-0.3715030820293978	37
+CP21R7	0.5	ctrl	Y	0.10905642484589852	37
+Cabozantinib (S-malate)	0.5	trt	L	-0.4923096734565351	36
+Cabozantinib (S-malate)	0.5	trt	R	-0.21018083575281618	36
+Cabozantinib (S-malate)	0.5	trt	Y	0.37801660416780225	36
+Cabozantinib (S-malate)	0.5	ctrl	L	-0.4370656370656371	36
+Cabozantinib (S-malate)	0.5	ctrl	R	-0.1505791505791506	36
+Cabozantinib (S-malate)	0.5	ctrl	Y	0.34620334620334625	36
+Canagliflozin	0.5	trt	L	-0.7019914651493598	37
+Canagliflozin	0.5	trt	R	-0.44476055002370785	37
+Canagliflozin	0.5	trt	Y	-0.10004741583688952	37
+Canagliflozin	0.5	ctrl	L	-0.6258890469416785	37
+Canagliflozin	0.5	ctrl	R	-0.4115694642010431	37
+Canagliflozin	0.5	ctrl	Y	-0.11024182076813654	37
+Canagliflozin (hemihydrate)	0.5	trt	L	-0.7579831932773109	34
+Canagliflozin (hemihydrate)	0.5	trt	R	-0.5896103896103896	34
+Canagliflozin (hemihydrate)	0.5	trt	Y	-0.08907563025210084	34
+Canagliflozin (hemihydrate)	0.5	ctrl	L	-0.7072574484339189	34
+Canagliflozin (hemihydrate)	0.5	ctrl	R	-0.5306340718105425	34
+Canagliflozin (hemihydrate)	0.5	ctrl	Y	-0.16638655462184873	34
+Capivasertib	0.5	trt	L	-0.4845898530109055	37
+Capivasertib	0.5	trt	R	0.07491702228544332	37
+Capivasertib	0.5	trt	Y	-0.045756282598387855	37
+Capivasertib	0.5	ctrl	L	-0.5116168800379327	37
+Capivasertib	0.5	ctrl	R	0.04101469890943575	37
+Capivasertib	0.5	ctrl	Y	-0.0739687055476529	37
+Capmatinib	0.5	trt	L	-0.18920040339086402	37
+Capmatinib	0.5	trt	R	0.18967458986552785	37
+Capmatinib	0.5	trt	Y	0.20069942540146166	37
+Capmatinib	0.5	ctrl	L	-0.2515410146989094	37
+Capmatinib	0.5	ctrl	R	0.13394973921289707	37
+Capmatinib	0.5	ctrl	Y	0.16287339971550496	37
+Captopril	0.5	trt	L	-0.8674727358937885	37
+Captopril	0.5	trt	R	-0.21337126600284495	37
+Captopril	0.5	trt	Y	0.14864864864864863	37
+Captopril	0.5	ctrl	L	-0.8143669985775248	37
+Captopril	0.5	ctrl	R	-0.21526789947842578	37
+Captopril	0.5	ctrl	Y	0.0993361782835467	37
+Carbamazepine	0.5	trt	L	-0.7454311454311455	36
+Carbamazepine	0.5	trt	R	-0.418018018018018	36
+Carbamazepine	0.5	trt	Y	-0.0435006435006435	36
+Carbamazepine	0.5	ctrl	L	-0.7124839124839126	36
+Carbamazepine	0.5	ctrl	R	-0.3703989703989704	36
+Carbamazepine	0.5	ctrl	Y	-0.0435006435006435	36
+Carbidopa (monohydrate)	0.5	trt	L	-0.5207207207207207	36
+Carbidopa (monohydrate)	0.5	trt	R	0.4146718146718147	36
+Carbidopa (monohydrate)	0.5	trt	Y	-0.24272844272844277	36
+Carbidopa (monohydrate)	0.5	ctrl	L	-0.4677263668865486	36
+Carbidopa (monohydrate)	0.5	ctrl	R	0.43645022292578056	36
+Carbidopa (monohydrate)	0.5	ctrl	Y	-0.2774953348947163	36
+Celecoxib	0.5	trt	L	-0.6606603058253666	37
+Celecoxib	0.5	trt	R	-0.48841206890373423	37
+Celecoxib	0.5	trt	Y	0.06662319969026666	37
+Celecoxib	0.5	ctrl	L	-0.6398767188240871	37
+Celecoxib	0.5	ctrl	R	-0.47889995258416307	37
+Celecoxib	0.5	ctrl	Y	-0.030583214793741105	37
+Cepharanthine	0.5	trt	L	-0.8828828828828829	37
+Cepharanthine	0.5	trt	R	-0.8020388809862493	37
+Cepharanthine	0.5	trt	Y	0.5659080132764344	37
+Cepharanthine	0.5	ctrl	L	-0.8316737790422001	37
+Cepharanthine	0.5	ctrl	R	-0.749407302038881	37
+Cepharanthine	0.5	ctrl	Y	0.5763394973921289	37
+Chlorhexidine (diacetate)	0.5	trt	L	-0.8219535324798483	37
+Chlorhexidine (diacetate)	0.5	trt	R	-0.28733997155049784	37
+Chlorhexidine (diacetate)	0.5	trt	Y	-0.024419155998103365	37
+Chlorhexidine (diacetate)	0.5	ctrl	L	-0.8036984352773825	37
+Chlorhexidine (diacetate)	0.5	ctrl	R	-0.27027027027027023	37
+Chlorhexidine (diacetate)	0.5	ctrl	Y	-0.10573731626363203	37
+Ciclopirox	0.5	trt	L	-0.866524419155998	37
+Ciclopirox	0.5	trt	R	-0.5322427690848742	37
+Ciclopirox	0.5	trt	Y	0.18089141773352296	37
+Ciclopirox	0.5	ctrl	L	-0.8466097676623993	37
+Ciclopirox	0.5	ctrl	R	-0.5237079184447605	37
+Ciclopirox	0.5	ctrl	Y	0.1353722143195827	37
+Cilostazol	0.5	trt	L	-0.5652302777992729	37
+Cilostazol	0.5	trt	R	-0.05512417767966903	37
+Cilostazol	0.5	trt	Y	-0.11582004643663793	37
+Cilostazol	0.5	ctrl	L	-0.5917496443812232	37
+Cilostazol	0.5	ctrl	R	-0.12185870080606921	37
+Cilostazol	0.5	ctrl	Y	-0.0476529160739687	37
+Cinacalcet	0.5	trt	L	-0.8144635504776302	37
+Cinacalcet	0.5	trt	R	-0.5342027304879479	37
+Cinacalcet	0.5	trt	Y	0.09425014885439825	37
+Cinacalcet	0.5	ctrl	L	-0.7591275486012327	37
+Cinacalcet	0.5	ctrl	R	-0.45732574679943094	37
+Cinacalcet	0.5	ctrl	Y	0.09032716927453768	37
+Citalopram (hydrobromide)	0.5	trt	L	-0.6923225447118176	36
+Citalopram (hydrobromide)	0.5	trt	R	-0.3948774060561176	36
+Citalopram (hydrobromide)	0.5	trt	Y	0.42859900983274823	36
+Citalopram (hydrobromide)	0.5	ctrl	L	-0.7075933075933077	36
+Citalopram (hydrobromide)	0.5	ctrl	R	-0.2702702702702703	36
+Citalopram (hydrobromide)	0.5	ctrl	Y	0.42985842985842987	36
+Clobetasol propionate	0.5	trt	L	0.014671814671814673	36
+Clobetasol propionate	0.5	trt	R	0.2792792792792793	36
+Clobetasol propionate	0.5	trt	Y	0.17323037323037324	36
+Clobetasol propionate	0.5	ctrl	L	0.03346203346203346	36
+Clobetasol propionate	0.5	ctrl	R	0.2978120978120979	36
+Clobetasol propionate	0.5	ctrl	Y	0.12483912483912483	36
+Clofarabine	0.5	trt	L	-0.6465855819830958	36
+Clofarabine	0.5	trt	R	-0.20557379542643922	36
+Clofarabine	0.5	trt	Y	0.3175645293156077	36
+Clofarabine	0.5	ctrl	L	-0.7366795366795368	36
+Clofarabine	0.5	ctrl	R	-0.17554697554697557	36
+Clofarabine	0.5	ctrl	Y	0.1462033462033462	36
+Clonidine (hydrochloride)	0.5	trt	L	-0.8172119487908962	37
+Clonidine (hydrochloride)	0.5	trt	R	0.016595542911332382	37
+Clonidine (hydrochloride)	0.5	trt	Y	-0.26884779516358465	37
+Clonidine (hydrochloride)	0.5	ctrl	L	-0.8259838786154574	37
+Clonidine (hydrochloride)	0.5	ctrl	R	0.0173067804646752	37
+Clonidine (hydrochloride)	0.5	ctrl	Y	-0.3198198198198198	37
+Clopidogrel	0.5	trt	L	-0.8257467994310099	37
+Clopidogrel	0.5	trt	R	-0.09767662399241346	37
+Clopidogrel	0.5	trt	Y	-0.27524893314367	37
+Clopidogrel	0.5	ctrl	L	-0.7534376481744901	37
+Clopidogrel	0.5	ctrl	R	-0.048364153627311515	37
+Clopidogrel	0.5	ctrl	Y	-0.31057373162636315	37
+Clotrimazole	0.5	trt	L	-0.8141299193930773	37
+Clotrimazole	0.5	trt	R	-0.6353722143195827	37
+Clotrimazole	0.5	trt	Y	0.469890943575154	37
+Clotrimazole	0.5	ctrl	L	-0.8236130867709814	37
+Clotrimazole	0.5	ctrl	R	-0.6289710763394973	37
+Clotrimazole	0.5	ctrl	Y	0.3895211000474158	37
+Cloxacillin (sodium)	0.5	trt	L	-0.8475580844001895	37
+Cloxacillin (sodium)	0.5	trt	R	-0.17472735893788524	37
+Cloxacillin (sodium)	0.5	trt	Y	-0.059032716927453766	37
+Cloxacillin (sodium)	0.5	ctrl	L	-0.8349928876244664	37
+Cloxacillin (sodium)	0.5	ctrl	R	-0.1206733048838312	37
+Cloxacillin (sodium)	0.5	ctrl	Y	-0.08700806069227122	37
+Cobimetinib	0.5	trt	L	-0.22665551240704793	36
+Cobimetinib	0.5	trt	R	0.02252397198820749	36
+Cobimetinib	0.5	trt	Y	-0.032563228074379974	36
+Cobimetinib	0.5	ctrl	L	-0.17374517374517376	36
+Cobimetinib	0.5	ctrl	R	0.10604890604890606	36
+Cobimetinib	0.5	ctrl	Y	-0.06846846846846848	36
+Crizotinib (hydrochloride)	0.5	trt	L	-0.81003861003861	36
+Crizotinib (hydrochloride)	0.5	trt	R	-0.5449163449163449	36
+Crizotinib (hydrochloride)	0.5	trt	Y	0.3006435006435007	36
+Crizotinib (hydrochloride)	0.5	ctrl	L	-0.7624195624195624	36
+Crizotinib (hydrochloride)	0.5	ctrl	R	-0.5042471042471043	36
+Crizotinib (hydrochloride)	0.5	ctrl	Y	0.3866151866151866	36
+Cyclosporin A	0.5	trt	L	-0.8414414414414414	36
+Cyclosporin A	0.5	trt	R	-0.5387387387387388	36
+Cyclosporin A	0.5	trt	Y	-0.04453024453024454	36
+Cyclosporin A	0.5	ctrl	L	-0.8283140283140284	36
+Cyclosporin A	0.5	ctrl	R	-0.5377091377091378	36
+Cyclosporin A	0.5	ctrl	Y	-0.015444015444015444	36
+Cysteamine (hydrochloride)	0.5	trt	L	-0.8439953731906484	36
+Cysteamine (hydrochloride)	0.5	trt	R	-0.7152786775690764	36
+Cysteamine (hydrochloride)	0.5	trt	Y	0.5753636294284274	36
+Cysteamine (hydrochloride)	0.5	ctrl	L	-0.8460746460746461	36
+Cysteamine (hydrochloride)	0.5	ctrl	R	-0.7153153153153153	36
+Cysteamine (hydrochloride)	0.5	ctrl	Y	0.5361647361647363	36
+Cytarabine	0.5	trt	L	-0.5568990042674252	37
+Cytarabine	0.5	trt	R	0.18918918918918917	37
+Cytarabine	0.5	trt	Y	-0.3669985775248933	37
+Cytarabine	0.5	ctrl	L	-0.5284495021337127	37
+Cytarabine	0.5	ctrl	R	0.21455666192508294	37
+Cytarabine	0.5	ctrl	Y	-0.355144618302513	37
+Cytarabine (hydrochloride)	0.5	trt	L	-0.3845559845559846	36
+Cytarabine (hydrochloride)	0.5	trt	R	-0.22316602316602321	36
+Cytarabine (hydrochloride)	0.5	trt	Y	-0.11145431145431146	36
+Cytarabine (hydrochloride)	0.5	ctrl	L	-0.44967824967824965	36
+Cytarabine (hydrochloride)	0.5	ctrl	R	-0.23114543114543115	36
+Cytarabine (hydrochloride)	0.5	ctrl	Y	-0.16782496782496784	36
+DT-061	0.5	trt	L	-0.7425320056899003	37
+DT-061	0.5	trt	R	-0.15836889521100045	37
+DT-061	0.5	trt	Y	-0.1913229018492176	37
+DT-061	0.5	ctrl	L	-0.7145566619250828	37
+DT-061	0.5	ctrl	R	-0.12446657183499286	37
+DT-061	0.5	ctrl	Y	-0.17449027975343764	37
+DTP3	0.5	trt	L	-0.6725936462778568	37
+DTP3	0.5	trt	R	-0.10360360360360359	37
+DTP3	0.5	trt	Y	-0.19819819819819817	37
+DTP3	0.5	ctrl	L	-0.6633475580844	37
+DTP3	0.5	ctrl	R	-0.09625414888572782	37
+DTP3	0.5	ctrl	Y	-0.19653864390706494	37
+Dabrafenib	0.5	trt	L	-0.36533902323376	37
+Dabrafenib	0.5	trt	R	0.13252726410621146	37
+Dabrafenib	0.5	trt	Y	0.3733997155049786	37
+Dabrafenib	0.5	ctrl	L	-0.4395448079658606	37
+Dabrafenib	0.5	ctrl	R	0.09269796111901375	37
+Dabrafenib	0.5	ctrl	Y	0.26173541963015645	37
+Daidzin	0.5	trt	L	-0.5396242081674267	37
+Daidzin	0.5	trt	R	0.3938118672083022	37
+Daidzin	0.5	trt	Y	-0.2992116655128702	37
+Daidzin	0.5	ctrl	L	-0.5715979137031767	37
+Daidzin	0.5	ctrl	R	0.3805120910384068	37
+Daidzin	0.5	ctrl	Y	-0.23138928402086295	37
+Dapagliflozin	0.5	trt	L	-0.7299668089141772	37
+Dapagliflozin	0.5	trt	R	0.6477003319108582	37
+Dapagliflozin	0.5	trt	Y	-0.35798956851588426	37
+Dapagliflozin	0.5	ctrl	L	-0.7690848743480322	37
+Dapagliflozin	0.5	ctrl	R	0.6078710289236604	37
+Dapagliflozin	0.5	ctrl	Y	-0.3541963015647226	37
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	trt	L	-0.6041572829294054	36
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	trt	R	-0.38380848267905565	36
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	trt	Y	0.2545852376724252	36
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	ctrl	L	-0.705019305019305	36
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	ctrl	R	-0.5081081081081081	36
+Dapagliflozin ((2S)-1,2-propanediol, hydrate)	0.5	ctrl	Y	0.13384813384813385	36
+Daptomycin	0.5	trt	L	-0.3806949806949807	36
+Daptomycin	0.5	trt	R	-0.02084942084942085	36
+Daptomycin	0.5	trt	Y	-0.06821106821106822	36
+Daptomycin	0.5	ctrl	L	-0.42679709207369154	36
+Daptomycin	0.5	ctrl	R	-0.07799729728487849	36
+Daptomycin	0.5	ctrl	Y	-0.1974387030280588	36
+Darinaparsin	0.5	trt	L	-0.8421052631578947	37
+Darinaparsin	0.5	trt	R	-0.6341868183973447	37
+Darinaparsin	0.5	trt	Y	0.48553816974869607	37
+Darinaparsin	0.5	ctrl	L	-0.8311996206733049	37
+Darinaparsin	0.5	ctrl	R	-0.641773352299668	37
+Darinaparsin	0.5	ctrl	Y	0.3643907064959696	37
+Darolutamide	0.5	trt	L	-0.7328117591275485	37
+Darolutamide	0.5	trt	R	-0.3195827406353722	37
+Darolutamide	0.5	trt	Y	-0.1984352773826458	37
+Darolutamide	0.5	ctrl	L	-0.7010431484115695	37
+Darolutamide	0.5	ctrl	R	-0.3036984352773826	37
+Darolutamide	0.5	ctrl	Y	-0.23162636320531055	37
+Decitabine	0.5	trt	L	-0.6862290862290863	36
+Decitabine	0.5	trt	R	-0.5564993564993566	36
+Decitabine	0.5	trt	Y	0.37477477477477483	36
+Decitabine	0.5	ctrl	L	-0.48725868725868726	36
+Decitabine	0.5	ctrl	R	-0.3557271557271558	36
+Decitabine	0.5	ctrl	Y	0.2906048906048906	36
+Delamanid	0.5	trt	L	-0.8084400189663347	37
+Delamanid	0.5	trt	R	-0.2453769559032717	37
+Delamanid	0.5	trt	Y	-0.1256519677572309	37
+Delamanid	0.5	ctrl	L	-0.768610715979137	37
+Delamanid	0.5	ctrl	R	-0.2119487908961593	37
+Delamanid	0.5	ctrl	Y	-0.12233285917496442	37
+Demeclocycline	0.5	trt	L	-0.8776671408250355	37
+Demeclocycline	0.5	trt	R	-0.6963015647226173	37
+Demeclocycline	0.5	trt	Y	0.11427216690374584	37
+Demeclocycline	0.5	ctrl	L	-0.8402086296823138	37
+Demeclocycline	0.5	ctrl	R	-0.658605974395448	37
+Demeclocycline	0.5	ctrl	Y	0.04504504504504504	37
+Dexamethasone	0.5	trt	L	-0.23138928402086295	37
+Dexamethasone	0.5	trt	R	0.04954954954954954	37
+Dexamethasone	0.5	trt	Y	0.17164532954006637	37
+Dexamethasone	0.5	ctrl	L	-0.14319582740635373	37
+Dexamethasone	0.5	ctrl	R	0.1567093409198672	37
+Dexamethasone	0.5	ctrl	Y	0.12707444286391653	37
+Dexmedetomidine	0.5	trt	L	-0.5308202939781886	37
+Dexmedetomidine	0.5	trt	R	0.10312944523470836	37
+Dexmedetomidine	0.5	trt	Y	-0.2797534376481745	37
+Dexmedetomidine	0.5	ctrl	L	-0.5056899004267424	37
+Dexmedetomidine	0.5	ctrl	R	0.1294452347083926	37
+Dexmedetomidine	0.5	ctrl	Y	-0.3364153627311522	37
+Diammonium Glycyrrhizinate	0.5	trt	L	-0.7678994784257942	37
+Diammonium Glycyrrhizinate	0.5	trt	R	-0.5132764343290659	37
+Diammonium Glycyrrhizinate	0.5	trt	Y	0.3741109530583214	37
+Diammonium Glycyrrhizinate	0.5	ctrl	L	-0.7377904220009482	37
+Diammonium Glycyrrhizinate	0.5	ctrl	R	-0.4836415362731152	37
+Diammonium Glycyrrhizinate	0.5	ctrl	Y	0.3447131341868183	37
+Digitoxin	0.5	trt	L	-0.2868658131816026	37
+Digitoxin	0.5	trt	R	-0.19464201043148407	37
+Digitoxin	0.5	trt	Y	0.1256519677572309	37
+Digitoxin	0.5	ctrl	L	-0.05950687529634897	37
+Digitoxin	0.5	ctrl	R	0.038406827880512084	37
+Digitoxin	0.5	ctrl	Y	0.0953058321479374	37
+Dihydroartemisinin	0.5	trt	L	-0.7387387387387386	37
+Dihydroartemisinin	0.5	trt	R	-0.42508297771455655	37
+Dihydroartemisinin	0.5	trt	Y	0.010905642484589853	37
+Dihydroartemisinin	0.5	ctrl	L	-0.639402560455192	37
+Dihydroartemisinin	0.5	ctrl	R	-0.3238501659554291	37
+Dihydroartemisinin	0.5	ctrl	Y	0.033428165007112376	37
+Dimethyl fumarate	0.5	trt	L	-0.7507557360114924	37
+Dimethyl fumarate	0.5	trt	R	0.19834024896265562	37
+Dimethyl fumarate	0.5	trt	Y	-0.5738841809618878	37
+Dimethyl fumarate	0.5	ctrl	L	-0.7157420578473209	37
+Dimethyl fumarate	0.5	ctrl	R	0.25961709487844126	37
+Dimethyl fumarate	0.5	ctrl	Y	-0.5820293978188714	37
+Dinaciclib	0.5	trt	L	-0.6041572829294054	36
+Dinaciclib	0.5	trt	R	-0.5547332529667102	36
+Dinaciclib	0.5	trt	Y	-0.000772250468167114	36
+Dinaciclib	0.5	ctrl	L	-0.1966537966537967	36
+Dinaciclib	0.5	ctrl	R	-0.1433719433719434	36
+Dinaciclib	0.5	ctrl	Y	0.09214929214929216	36
+Diphenhydramine	0.5	trt	L	-0.6545756282598387	37
+Diphenhydramine	0.5	trt	R	-0.1692745376955903	37
+Diphenhydramine	0.5	trt	Y	-0.3672356567093409	37
+Diphenhydramine	0.5	ctrl	L	-0.6410621147463251	37
+Diphenhydramine	0.5	ctrl	R	-0.1126126126126126	37
+Diphenhydramine	0.5	ctrl	Y	-0.31768610715979134	37
+Docetaxel	0.5	trt	L	-0.37299188449225684	37
+Docetaxel	0.5	trt	R	0.3288873132808393	37
+Docetaxel	0.5	trt	Y	0.2349872584436278	37
+Docetaxel	0.5	ctrl	L	-0.3565670934091987	37
+Docetaxel	0.5	ctrl	R	0.3620199146514936	37
+Docetaxel	0.5	ctrl	Y	0.15836889521100045	37
+Docetaxel (Trihydrate)	0.5	trt	L	-0.4107640336775338	37
+Docetaxel (Trihydrate)	0.5	trt	R	-0.22701677474530366	37
+Docetaxel (Trihydrate)	0.5	trt	Y	0.23981980956122675	37
+Docetaxel (Trihydrate)	0.5	ctrl	L	-0.29706021811284966	37
+Docetaxel (Trihydrate)	0.5	ctrl	R	-0.11782835467045992	37
+Docetaxel (Trihydrate)	0.5	ctrl	Y	0.3368895211000474	37
+Dorzolamide (hydrochloride)	0.5	trt	L	-0.6062474078576934	37
+Dorzolamide (hydrochloride)	0.5	trt	R	-0.43340643784273114	37
+Dorzolamide (hydrochloride)	0.5	trt	Y	-0.0835753661594982	37
+Dorzolamide (hydrochloride)	0.5	ctrl	L	-0.5165955429113324	37
+Dorzolamide (hydrochloride)	0.5	ctrl	R	-0.3489805595068753	37
+Dorzolamide (hydrochloride)	0.5	ctrl	Y	0.0007112375533428164	37
+Doxorubicin (hydrochloride)	0.5	trt	L	-0.6645215278578015	36
+Doxorubicin (hydrochloride)	0.5	trt	R	-0.5392882436033679	36
+Doxorubicin (hydrochloride)	0.5	trt	Y	-0.2036167067733957	36
+Doxorubicin (hydrochloride)	0.5	ctrl	L	-0.5214929214929216	36
+Doxorubicin (hydrochloride)	0.5	ctrl	R	-0.3853281853281854	36
+Doxorubicin (hydrochloride)	0.5	ctrl	Y	-0.14002574002574003	36
+Doxycycline (monohydrate)	0.5	trt	L	-0.5232947232947233	36
+Doxycycline (monohydrate)	0.5	trt	R	-0.09266409266409266	36
+Doxycycline (monohydrate)	0.5	trt	Y	0.38507078507078507	36
+Doxycycline (monohydrate)	0.5	ctrl	L	-0.6676962676962678	36
+Doxycycline (monohydrate)	0.5	ctrl	R	-0.15727155727155726	36
+Doxycycline (monohydrate)	0.5	ctrl	Y	0.3253539253539254	36
+Drospirenone	0.5	trt	L	-0.7902187902187902	36
+Drospirenone	0.5	trt	R	-0.5513513513513514	36
+Drospirenone	0.5	trt	Y	0.37709137709137713	36
+Drospirenone	0.5	ctrl	L	-0.7420849420849421	36
+Drospirenone	0.5	ctrl	R	-0.49781209781209784	36
+Drospirenone	0.5	ctrl	Y	0.44839124839124844	36
+ERK5-IN-2	0.5	trt	L	-0.4885771295270607	36
+ERK5-IN-2	0.5	trt	R	-0.32228586204840887	36
+ERK5-IN-2	0.5	trt	Y	0.10914473283428543	36
+ERK5-IN-2	0.5	ctrl	L	-0.5832689832689834	36
+ERK5-IN-2	0.5	ctrl	R	-0.3853281853281854	36
+ERK5-IN-2	0.5	ctrl	Y	0.047361647361647365	36
+ETC-206	0.5	trt	L	-0.633949739212897	37
+ETC-206	0.5	trt	R	-0.021574205784732098	37
+ETC-206	0.5	trt	Y	-0.2586533902323376	37
+ETC-206	0.5	ctrl	L	-0.5964912280701754	37
+ETC-206	0.5	ctrl	R	0.032716927453769556	37
+ETC-206	0.5	ctrl	Y	-0.2385016595542911	37
+EX229	0.5	trt	L	-0.3511142721669037	37
+EX229	0.5	trt	R	-0.1642958748221906	37
+EX229	0.5	trt	Y	0.07847321005215742	37
+EX229	0.5	ctrl	L	-0.3688952110004741	37
+EX229	0.5	ctrl	R	-0.18587008060692267	37
+EX229	0.5	ctrl	Y	0.0045045045045045045	37
+Econazole	0.5	trt	L	-0.6322901849217638	37
+Econazole	0.5	trt	R	0.06424845898530109	37
+Econazole	0.5	trt	Y	-0.05476529160739686	37
+Econazole	0.5	ctrl	L	-0.6386913229018492	37
+Econazole	0.5	ctrl	R	0.11522048364153627	37
+Econazole	0.5	ctrl	Y	-0.13963963963963963	37
+Edoxaban (tosylate monohydrate)	0.5	trt	L	-0.5706563706563708	36
+Edoxaban (tosylate monohydrate)	0.5	trt	R	0.2290862290862291	36
+Edoxaban (tosylate monohydrate)	0.5	trt	Y	-0.11145431145431146	36
+Edoxaban (tosylate monohydrate)	0.5	ctrl	L	-0.617028124065524	36
+Edoxaban (tosylate monohydrate)	0.5	ctrl	R	0.19846837031894826	36
+Edoxaban (tosylate monohydrate)	0.5	ctrl	Y	-0.20953729369601024	36
+Elagolix sodium	0.5	trt	L	-0.7560166028232675	37
+Elagolix sodium	0.5	trt	R	-0.5498518118071687	37
+Elagolix sodium	0.5	trt	Y	0.5081209282892464	37
+Elagolix sodium	0.5	ctrl	L	-0.733760075865339	37
+Elagolix sodium	0.5	ctrl	R	-0.5229966808914176	37
+Elagolix sodium	0.5	ctrl	Y	0.46230440967283065	37
+Elimusertib hydrochloride	0.5	trt	L	-0.4914651493598861	37
+Elimusertib hydrochloride	0.5	trt	R	-0.14129919393077284	37
+Elimusertib hydrochloride	0.5	trt	Y	0.10075865339023234	37
+Elimusertib hydrochloride	0.5	ctrl	L	-0.4065908013276434	37
+Elimusertib hydrochloride	0.5	ctrl	R	-0.05073494547178757	37
+Elimusertib hydrochloride	0.5	ctrl	Y	-0.000474158368895211	37
+Entecavir (monohydrate)	0.5	trt	L	-0.20554765291607394	37
+Entecavir (monohydrate)	0.5	trt	R	0.1733048838311996	37
+Entecavir (monohydrate)	0.5	trt	Y	-0.0346135609293504	37
+Entecavir (monohydrate)	0.5	ctrl	L	-0.4115694642010431	37
+Entecavir (monohydrate)	0.5	ctrl	R	-0.11782835467045992	37
+Entecavir (monohydrate)	0.5	ctrl	Y	-0.09151256519677571	37
+Entrectinib	0.5	trt	L	-0.5550023707918444	37
+Entrectinib	0.5	trt	R	0.24774774774774772	37
+Entrectinib	0.5	trt	Y	-0.014935988620199146	37
+Entrectinib	0.5	ctrl	L	-0.624940730203888	37
+Entrectinib	0.5	ctrl	R	0.22451398767188235	37
+Entrectinib	0.5	ctrl	Y	-0.07965860597439543	37
+Epirubicin (hydrochloride)	0.5	trt	L	-0.612886018502987	37
+Epirubicin (hydrochloride)	0.5	trt	R	-0.23472230495859073	37
+Epirubicin (hydrochloride)	0.5	trt	Y	-0.13822535736450342	37
+Epirubicin (hydrochloride)	0.5	ctrl	L	-0.501185395922238	37
+Epirubicin (hydrochloride)	0.5	ctrl	R	-0.09269796111901375	37
+Epirubicin (hydrochloride)	0.5	ctrl	Y	-0.09080132764343289	37
+Eplerenone	0.5	trt	L	-0.7619724988146039	37
+Eplerenone	0.5	trt	R	-0.3916548127074443	37
+Eplerenone	0.5	trt	Y	0.39189189189189183	37
+Eplerenone	0.5	ctrl	L	-0.7387387387387386	37
+Eplerenone	0.5	ctrl	R	-0.32266477003319105	37
+Eplerenone	0.5	ctrl	Y	0.4826932195353248	37
+Erlotinib	0.5	trt	L	-0.4679943100995732	37
+Erlotinib	0.5	trt	R	-0.01778093883357041	37
+Erlotinib	0.5	trt	Y	-0.4027975343764817	37
+Erlotinib	0.5	ctrl	L	-0.505452821242295	37
+Erlotinib	0.5	ctrl	R	-0.08653390232337599	37
+Erlotinib	0.5	ctrl	Y	-0.42460881934566147	37
+Erythromycin	0.5	trt	L	-0.7089087796224104	37
+Erythromycin	0.5	trt	R	-0.3554027627605328	37
+Erythromycin	0.5	trt	Y	0.19761721331614682	37
+Erythromycin	0.5	ctrl	L	-0.7064959696538643	37
+Erythromycin	0.5	ctrl	R	-0.3157894736842105	37
+Erythromycin	0.5	ctrl	Y	0.18160265528686578	37
+Esmolol (hydrochloride)	0.5	trt	L	-0.8002574002574003	36
+Esmolol (hydrochloride)	0.5	trt	R	-0.4522522522522523	36
+Esmolol (hydrochloride)	0.5	trt	Y	0.5245817245817246	36
+Esmolol (hydrochloride)	0.5	ctrl	L	-0.7680823680823681	36
+Esmolol (hydrochloride)	0.5	ctrl	R	-0.4375804375804376	36
+Esmolol (hydrochloride)	0.5	ctrl	Y	0.5173745173745173	36
+Estrone sulfate (potassium)	0.5	trt	L	-0.8293029871977239	37
+Estrone sulfate (potassium)	0.5	trt	R	-0.676623992413466	37
+Estrone sulfate (potassium)	0.5	trt	Y	0.1555239449976292	37
+Estrone sulfate (potassium)	0.5	ctrl	L	-0.7396870554765291	37
+Estrone sulfate (potassium)	0.5	ctrl	R	-0.5972024656235182	37
+Estrone sulfate (potassium)	0.5	ctrl	Y	0.22735893788525366	37
+Fedratinib (hydrochloride hydrate)	0.5	trt	L	-0.8115220483641535	37
+Fedratinib (hydrochloride hydrate)	0.5	trt	R	-0.40445708866761493	37
+Fedratinib (hydrochloride hydrate)	0.5	trt	Y	-0.049312470365101946	37
+Fedratinib (hydrochloride hydrate)	0.5	ctrl	L	-0.7856804172593645	37
+Fedratinib (hydrochloride hydrate)	0.5	ctrl	R	-0.3781412991939307	37
+Fedratinib (hydrochloride hydrate)	0.5	ctrl	Y	-0.03082029397818871	37
+Fenofibrate	0.5	trt	L	-0.7501185395922237	37
+Fenofibrate	0.5	trt	R	-0.34779516358463725	37
+Fenofibrate	0.5	trt	Y	0.4141773352299668	37
+Fenofibrate	0.5	ctrl	L	-0.665244191559981	37
+Fenofibrate	0.5	ctrl	R	-0.30464675201517305	37
+Fenofibrate	0.5	ctrl	Y	0.44476055002370785	37
+Ferulic acid	0.5	trt	L	-0.5821481445866428	36
+Ferulic acid	0.5	trt	R	-0.38329364903361085	36
+Ferulic acid	0.5	trt	Y	0.21005212734145498	36
+Ferulic acid	0.5	ctrl	L	-0.5814671814671816	36
+Ferulic acid	0.5	ctrl	R	-0.3418275418275419	36
+Ferulic acid	0.5	ctrl	Y	0.10270270270270271	36
+Filgotinib	0.5	trt	L	-0.6664690901399984	37
+Filgotinib	0.5	trt	R	-0.18991168310285975	37
+Filgotinib	0.5	trt	Y	0.2905577623502555	37
+Filgotinib	0.5	ctrl	L	-0.6503082029397818	37
+Filgotinib	0.5	ctrl	R	-0.1775723091512565	37
+Filgotinib	0.5	ctrl	Y	0.31270744428639163	37
+Finasteride	0.5	trt	L	-0.6930947951799847	36
+Finasteride	0.5	trt	R	-0.3257609891551609	36
+Finasteride	0.5	trt	Y	0.035652229947048426	36
+Finasteride	0.5	ctrl	L	-0.8105534105534108	36
+Finasteride	0.5	ctrl	R	-0.36396396396396397	36
+Finasteride	0.5	ctrl	Y	-0.07078507078507079	36
+Fingolimod (hydrochloride)	0.5	trt	L	-0.742769084874348	37
+Fingolimod (hydrochloride)	0.5	trt	R	0.29065908013276437	37
+Fingolimod (hydrochloride)	0.5	trt	Y	-0.34826932195353244	37
+Fingolimod (hydrochloride)	0.5	ctrl	L	-0.7631578947368419	37
+Fingolimod (hydrochloride)	0.5	ctrl	R	0.36984352773826457	37
+Fingolimod (hydrochloride)	0.5	ctrl	Y	-0.396633475580844	37
+Flumatinib (mesylate)	0.5	trt	L	-0.36533902323376	37
+Flumatinib (mesylate)	0.5	trt	R	-0.0649596965386439	37
+Flumatinib (mesylate)	0.5	trt	Y	-0.13347558084400188	37
+Flumatinib (mesylate)	0.5	ctrl	L	-0.43859649122807015	37
+Flumatinib (mesylate)	0.5	ctrl	R	-0.15362731152204834	37
+Flumatinib (mesylate)	0.5	ctrl	Y	-0.0993361782835467	37
+Flutamide	0.5	trt	L	-0.8656274094988026	37
+Flutamide	0.5	trt	R	-0.7155473902677038	37
+Flutamide	0.5	trt	Y	0.09412601522076817	37
+Flutamide	0.5	ctrl	L	-0.7361308677098151	37
+Flutamide	0.5	ctrl	R	-0.5704125177809388	37
+Flutamide	0.5	ctrl	Y	0.2027027027027027	37
+Fluvoxamine	0.5	trt	L	-0.29729729729729737	36
+Fluvoxamine	0.5	trt	R	0.24813384813384814	36
+Fluvoxamine	0.5	trt	Y	-0.21235521235521235	36
+Fluvoxamine	0.5	ctrl	L	-0.5271557271557272	36
+Fluvoxamine	0.5	ctrl	R	0.05353925353925355	36
+Fluvoxamine	0.5	ctrl	Y	-0.36962676962676966	36
+Fluvoxamine (maleate)	0.5	trt	L	-0.8202939781887149	37
+Fluvoxamine (maleate)	0.5	trt	R	-0.566619250829777	37
+Fluvoxamine (maleate)	0.5	trt	Y	0.36486486486486486	37
+Fluvoxamine (maleate)	0.5	ctrl	L	-0.8380749170222854	37
+Fluvoxamine (maleate)	0.5	ctrl	R	-0.5917496443812232	37
+Fluvoxamine (maleate)	0.5	ctrl	Y	0.30061640587956373	37
+Folic acid	0.5	trt	L	-0.8074917022285442	37
+Folic acid	0.5	trt	R	0.3063063063063063	37
+Folic acid	0.5	trt	Y	-0.31721194879089615	37
+Folic acid	0.5	ctrl	L	-0.79800853485064	37
+Folic acid	0.5	ctrl	R	0.3191085822664769	37
+Folic acid	0.5	ctrl	Y	-0.36154575628259833	37
+Fostamatinib (disodium hexahydrate)	0.5	trt	L	-0.6133848133848134	36
+Fostamatinib (disodium hexahydrate)	0.5	trt	R	0.16602316602316602	36
+Fostamatinib (disodium hexahydrate)	0.5	trt	Y	-0.32741312741312745	36
+Fostamatinib (disodium hexahydrate)	0.5	ctrl	L	-0.561554798768853	36
+Fostamatinib (disodium hexahydrate)	0.5	ctrl	R	0.2677134956312662	36
+Fostamatinib (disodium hexahydrate)	0.5	ctrl	Y	-0.4434004771392846	36
+Fulvestrant	0.5	trt	L	-0.7058369279047421	36
+Fulvestrant	0.5	trt	R	-0.4373511818053089	36
+Fulvestrant	0.5	trt	Y	-0.11261985994103745	36
+Fulvestrant	0.5	ctrl	L	-0.7423423423423423	36
+Fulvestrant	0.5	ctrl	R	-0.450965250965251	36
+Fulvestrant	0.5	ctrl	Y	-0.15083655083655087	36
+Fumaric acid	0.5	trt	L	-0.6737790422000948	37
+Fumaric acid	0.5	trt	R	0.19250829777145564	37
+Fumaric acid	0.5	trt	Y	-0.5308202939781886	37
+Fumaric acid	0.5	ctrl	L	-0.6780464675201516	37
+Fumaric acid	0.5	ctrl	R	0.13963963963963963	37
+Fumaric acid	0.5	ctrl	Y	-0.510194404931247	37
+Furosemide	0.5	trt	L	-0.7457024355901446	37
+Furosemide	0.5	trt	R	-0.2868998241857154	37
+Furosemide	0.5	trt	Y	0.4465915858295827	37
+Furosemide	0.5	ctrl	L	-0.677809388335704	37
+Furosemide	0.5	ctrl	R	-0.17994310099573257	37
+Furosemide	0.5	ctrl	Y	0.39639639639639634	37
+Fusidic acid	0.5	trt	L	-0.8206982410244058	37
+Fusidic acid	0.5	trt	R	-0.6084997936123464	37
+Fusidic acid	0.5	trt	Y	0.1275561616845675	37
+Fusidic acid	0.5	ctrl	L	-0.7835467045993362	37
+Fusidic acid	0.5	ctrl	R	-0.5673304883831198	37
+Fusidic acid	0.5	ctrl	Y	0.09720246562351824	37
+Futibatinib	0.5	trt	L	-0.6377430061640588	37
+Futibatinib	0.5	trt	R	-0.3968705547652916	37
+Futibatinib	0.5	trt	Y	-0.022759601706970126	37
+Futibatinib	0.5	ctrl	L	-0.6017069701280228	37
+Futibatinib	0.5	ctrl	R	-0.3722143195827406	37
+Futibatinib	0.5	ctrl	Y	-0.015173067804646752	37
+GSK1059615	0.5	trt	L	-0.6200772200772201	36
+GSK1059615	0.5	trt	R	-0.5104247104247105	36
+GSK1059615	0.5	trt	Y	0.01724581724581725	36
+GSK1059615	0.5	ctrl	L	-0.607979407979408	36
+GSK1059615	0.5	ctrl	R	-0.4983268983268983	36
+GSK1059615	0.5	ctrl	Y	0.0028314028314028314	36
+Gallic acid	0.5	trt	L	-0.8217164532954006	37
+Gallic acid	0.5	trt	R	0.3681839734471313	37
+Gallic acid	0.5	trt	Y	-0.19108582266477003	37
+Gallic acid	0.5	ctrl	L	-0.8027501185395921	37
+Gallic acid	0.5	ctrl	R	0.38003793266951164	37
+Gallic acid	0.5	ctrl	Y	-0.24039829302987195	37
+Gallic acid (hydrate)	0.5	trt	L	-0.8238501659554291	37
+Gallic acid (hydrate)	0.5	trt	R	-0.7036510194404931	37
+Gallic acid (hydrate)	0.5	trt	Y	0.3243243243243243	37
+Gallic acid (hydrate)	0.5	ctrl	L	-0.7690848743480322	37
+Gallic acid (hydrate)	0.5	ctrl	R	-0.6616880037932669	37
+Gallic acid (hydrate)	0.5	ctrl	Y	0.2984826932195353	37
+Gefitinib	0.5	trt	L	-0.7446657183499289	37
+Gefitinib	0.5	trt	R	0.07918444760550022	37
+Gefitinib	0.5	trt	Y	0.25533428165007105	37
+Gefitinib	0.5	ctrl	L	-0.7202465623518254	37
+Gefitinib	0.5	ctrl	R	0.12754860123281175	37
+Gefitinib	0.5	ctrl	Y	0.20815552394499764	37
+Gemfibrozil	0.5	trt	L	-0.8634423897581791	37
+Gemfibrozil	0.5	trt	R	-0.6913229018492176	37
+Gemfibrozil	0.5	trt	Y	0.19037458511142719	37
+Gemfibrozil	0.5	ctrl	L	-0.8077287814129919	37
+Gemfibrozil	0.5	ctrl	R	-0.6137980085348506	37
+Gemfibrozil	0.5	ctrl	Y	0.10218112849691796	37
+Glasdegib	0.5	trt	L	-0.3669985775248933	37
+Glasdegib	0.5	trt	R	0.20009483167377903	37
+Glasdegib	0.5	trt	Y	-0.1872925557136083	37
+Glasdegib	0.5	ctrl	L	-0.30407207687817434	37
+Glasdegib	0.5	ctrl	R	0.3197202305420804	37
+Glasdegib	0.5	ctrl	Y	-0.1345504121858588	37
+Glycyrrhizic acid	0.5	trt	L	-0.5832153478613433	36
+Glycyrrhizic acid	0.5	trt	R	-0.3162569211422027	36
+Glycyrrhizic acid	0.5	trt	Y	0.1791736403052284	36
+Glycyrrhizic acid	0.5	ctrl	L	-0.5832689832689834	36
+Glycyrrhizic acid	0.5	ctrl	R	-0.34594594594594597	36
+Glycyrrhizic acid	0.5	ctrl	Y	0.24324324324324326	36
+Goserelin (acetate)	0.5	trt	L	-0.8300142247510669	37
+Goserelin (acetate)	0.5	trt	R	-0.12636320531057374	37
+Goserelin (acetate)	0.5	trt	Y	-0.10241820768136557	37
+Goserelin (acetate)	0.5	ctrl	L	-0.7823613086770981	37
+Goserelin (acetate)	0.5	ctrl	R	-0.044570886676149835	37
+Goserelin (acetate)	0.5	ctrl	Y	-0.13560929350403034	37
+HI-TOPK-032	0.5	trt	L	-0.4335249844613971	37
+HI-TOPK-032	0.5	trt	R	-0.10692905003669131	37
+HI-TOPK-032	0.5	trt	Y	-0.1280303481592313	37
+HI-TOPK-032	0.5	ctrl	L	-0.41915599810336646	37
+HI-TOPK-032	0.5	ctrl	R	-0.08700806069227122	37
+HI-TOPK-032	0.5	ctrl	Y	-0.15030820293978187	37
+Harringtonine	0.5	trt	L	-0.12849691797060217	37
+Harringtonine	0.5	trt	R	-0.04125177809388335	37
+Harringtonine	0.5	trt	Y	-0.08843053579895685	37
+Harringtonine	0.5	ctrl	L	-0.000474158368895211	37
+Harringtonine	0.5	ctrl	R	0.10550023707918445	37
+Harringtonine	0.5	ctrl	Y	-0.017069701280227594	37
+Hesperidin	0.5	trt	L	-0.7581792318634424	37
+Hesperidin	0.5	trt	R	-0.6479374110953057	37
+Hesperidin	0.5	trt	Y	0.4184447605500237	37
+Hesperidin	0.5	ctrl	L	-0.6296823138928401	37
+Hesperidin	0.5	ctrl	R	-0.5165955429113324	37
+Hesperidin	0.5	ctrl	Y	0.44191559981033657	37
+Hexylresorcinol	0.5	trt	L	-0.7901132134085894	37
+Hexylresorcinol	0.5	trt	R	-0.4718155422905005	37
+Hexylresorcinol	0.5	trt	Y	0.02394641697052289	37
+Hexylresorcinol	0.5	ctrl	L	-0.728307254623044	37
+Hexylresorcinol	0.5	ctrl	R	-0.3968705547652916	37
+Hexylresorcinol	0.5	ctrl	Y	0.018018018018018018	37
+Homoharringtonine	0.5	trt	L	-0.20531057373162634	37
+Homoharringtonine	0.5	trt	R	-0.12588904694167852	37
+Homoharringtonine	0.5	trt	Y	-0.021811284969179705	37
+Homoharringtonine	0.5	ctrl	L	0.07728781412991939	37
+Homoharringtonine	0.5	ctrl	R	0.15789473684210525	37
+Homoharringtonine	0.5	ctrl	Y	0.029871977240398292	37
+Hydroxyfasudil	0.5	trt	L	-0.518018018018018	37
+Hydroxyfasudil	0.5	trt	R	-0.26671408250355616	37
+Hydroxyfasudil	0.5	trt	Y	0.23376007586533898	37
+Hydroxyfasudil	0.5	ctrl	L	-0.5642484589853012	37
+Hydroxyfasudil	0.5	ctrl	R	-0.29492650545282123	37
+Hydroxyfasudil	0.5	ctrl	Y	0.21669037458511137	37
+Hydroxyurea	0.5	trt	L	-0.6471042471042471	36
+Hydroxyurea	0.5	trt	R	-0.23371943371943374	36
+Hydroxyurea	0.5	trt	Y	0.2684684684684685	36
+Hydroxyurea	0.5	ctrl	L	-0.7160875160875162	36
+Hydroxyurea	0.5	ctrl	R	-0.24453024453024458	36
+Hydroxyurea	0.5	ctrl	Y	0.1456885456885457	36
+IQ 1	0.5	trt	L	-0.6188133494362846	37
+IQ 1	0.5	trt	R	-0.3724734758484303	37
+IQ 1	0.5	trt	Y	0.28664572393427895	37
+IQ 1	0.5	ctrl	L	-0.6512565196775724	37
+IQ 1	0.5	ctrl	R	-0.3859649122807017	37
+IQ 1	0.5	ctrl	Y	0.1733048838311996	37
+Idarubicin (hydrochloride)	0.5	trt	L	-0.20544129014809984	37
+Idarubicin (hydrochloride)	0.5	trt	R	0.003556398559978647	37
+Idarubicin (hydrochloride)	0.5	trt	Y	0.03236322689580569	37
+Idarubicin (hydrochloride)	0.5	ctrl	L	0.05452821242294926	37
+Idarubicin (hydrochloride)	0.5	ctrl	R	0.2636320531057373	37
+Idarubicin (hydrochloride)	0.5	ctrl	Y	0.010905642484589853	37
+Idoxuridine	0.5	trt	L	-0.7477477477477475	37
+Idoxuridine	0.5	trt	R	-0.5886676149834044	37
+Idoxuridine	0.5	trt	Y	0.40848743480322425	37
+Idoxuridine	0.5	ctrl	L	-0.6842105263157894	37
+Idoxuridine	0.5	ctrl	R	-0.5142247510668563	37
+Idoxuridine	0.5	ctrl	Y	0.33333333333333326	37
+Imiquimod (hydrochloride)	0.5	trt	L	-0.7684191821927197	37
+Imiquimod (hydrochloride)	0.5	trt	R	0.32339517572072496	37
+Imiquimod (hydrochloride)	0.5	trt	Y	-0.0967340408314192	37
+Imiquimod (hydrochloride)	0.5	ctrl	L	-0.7195353247984827	37
+Imiquimod (hydrochloride)	0.5	ctrl	R	0.33736367946894263	37
+Imiquimod (hydrochloride)	0.5	ctrl	Y	-0.17045993361782832	37
+Imiquimod (maleate)	0.5	trt	L	-0.5488479901303835	36
+Imiquimod (maleate)	0.5	trt	R	-0.26296820915487185	36
+Imiquimod (maleate)	0.5	trt	Y	0.20864976360256843	36
+Imiquimod (maleate)	0.5	ctrl	L	-0.7238095238095239	36
+Imiquimod (maleate)	0.5	ctrl	R	-0.44530244530244534	36
+Imiquimod (maleate)	0.5	ctrl	Y	0.18481338481338483	36
+Indacaterol (maleate)	0.5	trt	L	-0.6839734471313418	37
+Indacaterol (maleate)	0.5	trt	R	0.21787577050734944	37
+Indacaterol (maleate)	0.5	trt	Y	-0.058795637743006154	37
+Indacaterol (maleate)	0.5	ctrl	L	-0.6953532479848268	37
+Indacaterol (maleate)	0.5	ctrl	R	0.25675675675675674	37
+Indacaterol (maleate)	0.5	ctrl	Y	-0.12778568041725935	37
+Infigratinib	0.5	trt	L	-0.6367946894262683	37
+Infigratinib	0.5	trt	R	-0.000948316737790422	37
+Infigratinib	0.5	trt	Y	0.3696064485538169	37
+Infigratinib	0.5	ctrl	L	-0.7164532954006638	37
+Infigratinib	0.5	ctrl	R	-0.0476529160739687	37
+Infigratinib	0.5	ctrl	Y	0.15884305357989567	37
+Ipatasertib	0.5	trt	L	-0.7716859716859717	36
+Ipatasertib	0.5	trt	R	-0.7258687258687259	36
+Ipatasertib	0.5	trt	Y	0.31402831402831405	36
+Ipatasertib	0.5	ctrl	L	-0.6720720720720721	36
+Ipatasertib	0.5	ctrl	R	-0.646074646074646	36
+Ipatasertib	0.5	ctrl	Y	0.1667953667953668	36
+Irinotecan	0.5	trt	L	-0.4244530244530245	36
+Irinotecan	0.5	trt	R	0.3341055341055341	36
+Irinotecan	0.5	trt	Y	-0.13564993564993566	36
+Irinotecan	0.5	ctrl	L	-0.52998712998713	36
+Irinotecan	0.5	ctrl	R	0.2913770913770914	36
+Irinotecan	0.5	ctrl	Y	-0.16293436293436295	36
+Irinotecan (hydrochloride)	0.5	trt	L	-0.6365576102418207	37
+Irinotecan (hydrochloride)	0.5	trt	R	-0.06638217164532953	37
+Irinotecan (hydrochloride)	0.5	trt	Y	-0.3596491228070175	37
+Irinotecan (hydrochloride)	0.5	ctrl	L	-0.5659080132764344	37
+Irinotecan (hydrochloride)	0.5	ctrl	R	0.015410146989094355	37
+Irinotecan (hydrochloride)	0.5	ctrl	Y	-0.20625889046941673	37
+Isocorydine	0.5	trt	L	-0.8254826254826254	36
+Isocorydine	0.5	trt	R	-0.6051480051480052	36
+Isocorydine	0.5	trt	Y	0.594079794079794	36
+Isocorydine	0.5	ctrl	L	-0.7742599742599742	36
+Isocorydine	0.5	ctrl	R	-0.5268983268983269	36
+Isocorydine	0.5	ctrl	Y	0.5258687258687259	36
+Ivabradine (hydrochloride)	0.5	trt	L	-0.8117639504549978	36
+Ivabradine (hydrochloride)	0.5	trt	R	-0.49629963420873185	36
+Ivabradine (hydrochloride)	0.5	trt	Y	0.10502606367072749	36
+Ivabradine (hydrochloride)	0.5	ctrl	L	-0.6427698063377612	36
+Ivabradine (hydrochloride)	0.5	ctrl	R	-0.3023360582874251	36
+Ivabradine (hydrochloride)	0.5	ctrl	Y	0.06203745427609148	36
+Ivermectin	0.5	trt	L	-0.7872313104215352	36
+Ivermectin	0.5	trt	R	-0.4284978797242136	36
+Ivermectin	0.5	trt	Y	0.27275067802211134	36
+Ivermectin	0.5	ctrl	L	-0.7117117117117118	36
+Ivermectin	0.5	ctrl	R	-0.2398970398970399	36
+Ivermectin	0.5	ctrl	Y	0.22290862290862293	36
+Ixazomib	0.5	trt	L	-0.6379800853485064	37
+Ixazomib	0.5	trt	R	0.020625889046941674	37
+Ixazomib	0.5	trt	Y	0.0998103366524419	37
+Ixazomib	0.5	ctrl	L	-0.6939307728781413	37
+Ixazomib	0.5	ctrl	R	-0.010194404931247035	37
+Ixazomib	0.5	ctrl	Y	-0.038643907064959696	37
+Ixazomib citrate	0.5	trt	L	-0.014461830251303934	37
+Ixazomib citrate	0.5	trt	R	0.23518255097202462	37
+Ixazomib citrate	0.5	trt	Y	0.011853959222380275	37
+Ixazomib citrate	0.5	ctrl	L	-0.05926979611190136	37
+Ixazomib citrate	0.5	ctrl	R	0.1728307254623044	37
+Ixazomib citrate	0.5	ctrl	Y	-0.0045045045045045045	37
+L-Eflornithine (monohydrochloride)	0.5	trt	L	-0.8569406028427742	36
+L-Eflornithine (monohydrochloride)	0.5	trt	R	-0.6423836811036775	36
+L-Eflornithine (monohydrochloride)	0.5	trt	Y	0.019949803760983778	36
+L-Eflornithine (monohydrochloride)	0.5	ctrl	L	-0.7346203346203347	36
+L-Eflornithine (monohydrochloride)	0.5	ctrl	R	-0.5387387387387388	36
+L-Eflornithine (monohydrochloride)	0.5	ctrl	Y	0.005405405405405406	36
+L-Thyroxine (sodium salt pentahydrate)	0.5	trt	L	-0.8651019440493123	37
+L-Thyroxine (sodium salt pentahydrate)	0.5	trt	R	-0.7569938359412044	37
+L-Thyroxine (sodium salt pentahydrate)	0.5	trt	Y	0.3696064485538169	37
+L-Thyroxine (sodium salt pentahydrate)	0.5	ctrl	L	-0.8499288762446656	37
+L-Thyroxine (sodium salt pentahydrate)	0.5	ctrl	R	-0.7363679468942625	37
+L-Thyroxine (sodium salt pentahydrate)	0.5	ctrl	Y	0.37268847795163584	37
+LB-100	0.5	trt	L	-0.7238027501185396	37
+LB-100	0.5	trt	R	-0.364153627311522	37
+LB-100	0.5	trt	Y	-0.2657657657657657	37
+LB-100	0.5	ctrl	L	-0.6877667140825034	37
+LB-100	0.5	ctrl	R	-0.3119962067330488	37
+LB-100	0.5	ctrl	Y	-0.22925557136083452	37
+LJI308	0.5	trt	L	-0.5125168940402413	36
+LJI308	0.5	trt	R	-0.31765235923940616	36
+LJI308	0.5	trt	Y	-0.01003925608617248	36
+LJI308	0.5	ctrl	L	-0.5065637065637066	36
+LJI308	0.5	ctrl	R	-0.2805662805662806	36
+LJI308	0.5	ctrl	Y	0.010038610038610039	36
+LY-2584702 (tosylate salt)	0.5	trt	L	-0.5055341055341056	36
+LY-2584702 (tosylate salt)	0.5	trt	R	-0.35366795366795367	36
+LY-2584702 (tosylate salt)	0.5	trt	Y	0.03011583011583012	36
+LY-2584702 (tosylate salt)	0.5	ctrl	L	-0.5140283140283141	36
+LY-2584702 (tosylate salt)	0.5	ctrl	R	-0.3678249678249679	36
+LY-2584702 (tosylate salt)	0.5	ctrl	Y	0.01724581724581725	36
+LY2090314	0.5	trt	L	-0.7705073494547179	37
+LY2090314	0.5	trt	R	-0.3259838786154575	37
+LY2090314	0.5	trt	Y	-0.11308677098150782	37
+LY2090314	0.5	ctrl	L	-0.7508297771455666	37
+LY2090314	0.5	ctrl	R	-0.295637743006164	37
+LY2090314	0.5	ctrl	Y	-0.14224751066856328	37
+Lactate (calcium)	0.5	trt	L	-0.35504712290453494	37
+Lactate (calcium)	0.5	trt	R	-0.05749511005298813	37
+Lactate (calcium)	0.5	trt	Y	0.23780451704390557	37
+Lactate (calcium)	0.5	ctrl	L	-0.303461356092935	37
+Lactate (calcium)	0.5	ctrl	R	0.05002370791844476	37
+Lactate (calcium)	0.5	ctrl	Y	0.13300142247510668	37
+Lapatinib ditosylate	0.5	trt	L	-0.34543114543114545	36
+Lapatinib ditosylate	0.5	trt	R	0.22084942084942086	36
+Lapatinib ditosylate	0.5	trt	Y	-0.1631917631917632	36
+Lapatinib ditosylate	0.5	ctrl	L	-0.4494208494208495	36
+Lapatinib ditosylate	0.5	ctrl	R	0.13281853281853281	36
+Lapatinib ditosylate	0.5	ctrl	Y	-0.17631917631917632	36
+Larotrectinib	0.5	trt	L	-0.8183973447131342	37
+Larotrectinib	0.5	trt	R	-0.7240398293029872	37
+Larotrectinib	0.5	trt	Y	0.12683736367946893	37
+Larotrectinib	0.5	ctrl	L	-0.7603129445234708	37
+Larotrectinib	0.5	ctrl	R	-0.6635846372688478	37
+Larotrectinib	0.5	ctrl	Y	0.1085822664770033	37
+Larotrectinib sulfate	0.5	trt	L	-0.3732303732303733	36
+Larotrectinib sulfate	0.5	trt	R	0.023938223938223938	36
+Larotrectinib sulfate	0.5	trt	Y	-0.14543114543114544	36
+Larotrectinib sulfate	0.5	ctrl	L	-0.32640453121196683	36
+Larotrectinib sulfate	0.5	ctrl	R	0.18083531796246582	36
+Larotrectinib sulfate	0.5	ctrl	Y	-0.15354913475389448	36
+Lenalidomide (hemihydrate)	0.5	trt	L	-0.8171418424644271	37
+Lenalidomide (hemihydrate)	0.5	trt	R	-0.6028095559163807	37
+Lenalidomide (hemihydrate)	0.5	trt	Y	0.5395056615487607	37
+Lenalidomide (hemihydrate)	0.5	ctrl	L	-0.8129445234708392	37
+Lenalidomide (hemihydrate)	0.5	ctrl	R	-0.6090564248458984	37
+Lenalidomide (hemihydrate)	0.5	ctrl	Y	0.468705547652916	37
+Levobupivacaine (hydrochloride)	0.5	trt	L	-0.5962541488857278	37
+Levobupivacaine (hydrochloride)	0.5	trt	R	-0.19274537695590327	37
+Levobupivacaine (hydrochloride)	0.5	trt	Y	0.2797534376481745	37
+Levobupivacaine (hydrochloride)	0.5	ctrl	L	-0.5661450924608818	37
+Levobupivacaine (hydrochloride)	0.5	ctrl	R	-0.15860597439544807	37
+Levobupivacaine (hydrochloride)	0.5	ctrl	Y	0.31033665244191555	37
+Lidocaine (hydrochloride)	0.5	trt	L	-0.8087250325391443	37
+Lidocaine (hydrochloride)	0.5	trt	R	-0.6836583498465619	37
+Lidocaine (hydrochloride)	0.5	trt	Y	0.431154052088078	37
+Lidocaine (hydrochloride)	0.5	ctrl	L	-0.7553342816500711	37
+Lidocaine (hydrochloride)	0.5	ctrl	R	-0.658605974395448	37
+Lidocaine (hydrochloride)	0.5	ctrl	Y	0.36557610241820765	37
+Ligustrazine	0.5	trt	L	-0.6512565196775724	37
+Ligustrazine	0.5	trt	R	-0.18658131816026552	37
+Ligustrazine	0.5	trt	Y	-0.12873399715504977	37
+Ligustrazine	0.5	ctrl	L	-0.5772878141299193	37
+Ligustrazine	0.5	ctrl	R	-0.1161688003793267	37
+Ligustrazine	0.5	ctrl	Y	-0.08985301090564247	37
+Lipoic acid	0.5	trt	L	-0.8447131341868183	37
+Lipoic acid	0.5	trt	R	-0.06069227121858701	37
+Lipoic acid	0.5	trt	Y	-0.27524893314367	37
+Lipoic acid	0.5	ctrl	L	-0.8217164532954006	37
+Lipoic acid	0.5	ctrl	R	-0.022048364153627306	37
+Lipoic acid	0.5	ctrl	Y	-0.2954006638217164	37
+Lonafarnib	0.5	trt	L	-0.17117117117117114	37
+Lonafarnib	0.5	trt	R	0.23873873873873871	37
+Lonafarnib	0.5	trt	Y	0.11996206733048836	37
+Lonafarnib	0.5	ctrl	L	-0.23020388809862494	37
+Lonafarnib	0.5	ctrl	R	0.19819819819819817	37
+Lonafarnib	0.5	ctrl	Y	0.0521574205784732	37
+Loperamide (hydrochloride)	0.5	trt	L	-0.595542911332385	37
+Loperamide (hydrochloride)	0.5	trt	R	0.28046467520151724	37
+Loperamide (hydrochloride)	0.5	trt	Y	-0.06282598387861545	37
+Loperamide (hydrochloride)	0.5	ctrl	L	-0.6142721669037458	37
+Loperamide (hydrochloride)	0.5	ctrl	R	0.31626363205310565	37
+Loperamide (hydrochloride)	0.5	ctrl	Y	-0.1429587482219061	37
+Lopinavir	0.5	trt	L	-0.7866287339971549	37
+Lopinavir	0.5	trt	R	0.32550972024656233	37
+Lopinavir	0.5	trt	Y	-0.1991465149359886	37
+Lopinavir	0.5	ctrl	L	-0.7849691797060218	37
+Lopinavir	0.5	ctrl	R	0.34281650071123754	37
+Lopinavir	0.5	ctrl	Y	-0.25936462778568037	37
+Lucanthone	0.5	trt	L	-0.6386913229018492	37
+Lucanthone	0.5	trt	R	-0.022759601706970126	37
+Lucanthone	0.5	trt	Y	-0.10644855381697485	37
+Lucanthone	0.5	ctrl	L	-0.6389284020862968	37
+Lucanthone	0.5	ctrl	R	-0.015647226173541962	37
+Lucanthone	0.5	ctrl	Y	-0.05595068752963489	37
+Lumateperone (tosylate)	0.5	trt	L	-0.830488383119962	37
+Lumateperone (tosylate)	0.5	trt	R	-0.25367472735893787	37
+Lumateperone (tosylate)	0.5	trt	Y	-0.09222380275011853	37
+Lumateperone (tosylate)	0.5	ctrl	L	-0.7880512091038406	37
+Lumateperone (tosylate)	0.5	ctrl	R	-0.18752963489805594	37
+Lumateperone (tosylate)	0.5	ctrl	Y	-0.11166429587482217	37
+MK-3903	0.5	trt	L	-0.5274131274131275	36
+MK-3903	0.5	trt	R	-0.30862290862290864	36
+MK-3903	0.5	trt	Y	-0.15933075933075935	36
+MK-3903	0.5	ctrl	L	-0.6198198198198198	36
+MK-3903	0.5	ctrl	R	-0.40617760617760623	36
+MK-3903	0.5	ctrl	Y	-0.16447876447876447	36
+MK-8353	0.5	trt	L	-0.22807017543859648	37
+MK-8353	0.5	trt	R	0.3840682788051209	37
+MK-8353	0.5	trt	Y	0.1688003793266951	37
+MK-8353	0.5	ctrl	L	-0.3760075865339022	37
+MK-8353	0.5	ctrl	R	0.267425320056899	37
+MK-8353	0.5	ctrl	Y	0.06069227121858701	37
+ML264	0.5	trt	L	-0.5533428165007112	37
+ML264	0.5	trt	R	-0.1427216690374585	37
+ML264	0.5	trt	Y	0.12138454243717402	37
+ML264	0.5	ctrl	L	-0.6353722143195827	37
+ML264	0.5	ctrl	R	-0.22925557136083452	37
+ML264	0.5	ctrl	Y	-0.01256519677572309	37
+Macitentan	0.5	trt	L	-0.7428131125608733	37
+Macitentan	0.5	trt	R	-0.061525695087630596	37
+Macitentan	0.5	trt	Y	-0.3637010260671496	37
+Macitentan	0.5	ctrl	L	-0.7252252252252251	37
+Macitentan	0.5	ctrl	R	-0.05523944997629207	37
+Macitentan	0.5	ctrl	Y	-0.3385490753911806	37
+Malotilate	0.5	trt	L	-0.7882882882882881	37
+Malotilate	0.5	trt	R	-0.5557136083451872	37
+Malotilate	0.5	trt	Y	-0.02892366050260787	37
+Malotilate	0.5	ctrl	L	-0.6588430535798957	37
+Malotilate	0.5	ctrl	R	-0.453058321479374	37
+Malotilate	0.5	ctrl	Y	-0.0016595542911332381	37
+Mebendazole	0.5	trt	L	-0.6493598862019914	37
+Mebendazole	0.5	trt	R	-0.3724513987671882	37
+Mebendazole	0.5	trt	Y	0.18634423897581792	37
+Mebendazole	0.5	ctrl	L	-0.5509720246562352	37
+Mebendazole	0.5	ctrl	R	-0.3288288288288288	37
+Mebendazole	0.5	ctrl	Y	0.22830725462304408	37
+Medroxyprogesterone acetate	0.5	trt	L	-0.719298245614035	37
+Medroxyprogesterone acetate	0.5	trt	R	-0.5727833096254149	37
+Medroxyprogesterone acetate	0.5	trt	Y	0.35182550972024657	37
+Medroxyprogesterone acetate	0.5	ctrl	L	-0.6780464675201516	37
+Medroxyprogesterone acetate	0.5	ctrl	R	-0.5689900426742531	37
+Medroxyprogesterone acetate	0.5	ctrl	Y	0.3136557610241821	37
+Megestrol	0.5	trt	L	-0.79208155523945	37
+Megestrol	0.5	trt	R	-0.5948316737790421	37
+Megestrol	0.5	trt	Y	0.10881934566145092	37
+Megestrol	0.5	ctrl	L	-0.7977714556661925	37
+Megestrol	0.5	ctrl	R	-0.6055002370791844	37
+Megestrol	0.5	ctrl	Y	0.05713608345187292	37
+Meloxicam	0.5	trt	L	-0.5509720246562352	37
+Meloxicam	0.5	trt	R	0.025604551920341393	37
+Meloxicam	0.5	trt	Y	0.22783309625414885	37
+Meloxicam	0.5	ctrl	L	-0.5104314841156946	37
+Meloxicam	0.5	ctrl	R	0.08036984352773825	37
+Meloxicam	0.5	ctrl	Y	0.08036984352773825	37
+Menadione	0.5	trt	L	-0.5942467352545941	36
+Menadione	0.5	trt	R	-0.35652229947048425	36
+Menadione	0.5	trt	Y	0.4096788733626539	36
+Menadione	0.5	ctrl	L	-0.7106821106821107	36
+Menadione	0.5	ctrl	R	-0.4815958815958816	36
+Menadione	0.5	ctrl	Y	0.2993564993564994	36
+Methotrexate	0.5	trt	L	-0.8795637743006162	37
+Methotrexate	0.5	trt	R	-0.3549075391180654	37
+Methotrexate	0.5	trt	Y	-0.16334755808440019	37
+Methotrexate	0.5	ctrl	L	-0.7780938833570411	37
+Methotrexate	0.5	ctrl	R	-0.21692745376955902	37
+Methotrexate	0.5	ctrl	Y	-0.18563300142247507	37
+Methyl aminolevulinate (hydrochloride)	0.5	trt	L	-0.7536747273589378	37
+Methyl aminolevulinate (hydrochloride)	0.5	trt	R	0.1391654812707444	37
+Methyl aminolevulinate (hydrochloride)	0.5	trt	Y	-0.41963015647226176	37
+Methyl aminolevulinate (hydrochloride)	0.5	ctrl	L	-0.7761972498814603	37
+Methyl aminolevulinate (hydrochloride)	0.5	ctrl	R	0.16026552868658128	37
+Methyl aminolevulinate (hydrochloride)	0.5	ctrl	Y	-0.44381223328591746	37
+Methylprednisolone succinate	0.5	trt	L	-0.586533902323376	37
+Methylprednisolone succinate	0.5	trt	R	-0.39023233760075865	37
+Methylprednisolone succinate	0.5	trt	Y	0.26220957799905165	37
+Methylprednisolone succinate	0.5	ctrl	L	-0.7008060692271217	37
+Methylprednisolone succinate	0.5	ctrl	R	-0.5239449976292081	37
+Methylprednisolone succinate	0.5	ctrl	Y	0.06851588430535797	37
+Methylthiouracil	0.5	trt	L	-0.3857506971390173	37
+Methylthiouracil	0.5	trt	R	0.38326121814703223	37
+Methylthiouracil	0.5	trt	Y	-0.007231343738623249	37
+Methylthiouracil	0.5	ctrl	L	-0.3480322427690849	37
+Methylthiouracil	0.5	ctrl	R	0.4615931721194878	37
+Methylthiouracil	0.5	ctrl	Y	-0.04717875770507349	37
+Mifepristone	0.5	trt	L	-0.6453677920174584	37
+Mifepristone	0.5	trt	R	-0.23057317330528226	37
+Mifepristone	0.5	trt	Y	0.10598067708736368	37
+Mifepristone	0.5	ctrl	L	-0.47842579421526776	37
+Mifepristone	0.5	ctrl	R	-0.05547652916073968	37
+Mifepristone	0.5	ctrl	Y	0.2041251778093883	37
+Minodronic acid	0.5	trt	L	-0.6706970128022759	37
+Minodronic acid	0.5	trt	R	0.44381223328591746	37
+Minodronic acid	0.5	trt	Y	-0.2430061640587956	37
+Minodronic acid	0.5	ctrl	L	-0.6699857752489331	37
+Minodronic acid	0.5	ctrl	R	0.46775723091512555	37
+Minodronic acid	0.5	ctrl	Y	-0.2382645803698435	37
+Mitoxantrone (dihydrochloride)	0.5	trt	L	-0.4163110478899953	37
+Mitoxantrone (dihydrochloride)	0.5	trt	R	-0.295637743006164	37
+Mitoxantrone (dihydrochloride)	0.5	trt	Y	-0.0130393551446183	37
+Mitoxantrone (dihydrochloride)	0.5	ctrl	L	-0.31057373162636315	37
+Mitoxantrone (dihydrochloride)	0.5	ctrl	R	-0.1837363679468942	37
+Mitoxantrone (dihydrochloride)	0.5	ctrl	Y	-0.05523944997629207	37
+Monocrotaline	0.5	trt	L	-0.4611190137505926	37
+Monocrotaline	0.5	trt	R	-0.12802275960170695	37
+Monocrotaline	0.5	trt	Y	-0.0995732574679943	37
+Monocrotaline	0.5	ctrl	L	-0.4542437174016121	37
+Monocrotaline	0.5	ctrl	R	-0.14248458985301088	37
+Monocrotaline	0.5	ctrl	Y	-0.0692271218587008	37
+Mozavaptan	0.5	trt	L	-0.4136954597277328	36
+Mozavaptan	0.5	trt	R	-0.12498391144854654	36
+Mozavaptan	0.5	trt	Y	0.04505084346755025	36
+Mozavaptan	0.5	ctrl	L	-0.6378378378378379	36
+Mozavaptan	0.5	ctrl	R	-0.33590733590733596	36
+Mozavaptan	0.5	ctrl	Y	-0.058687258687258693	36
+NG25	0.5	trt	L	-0.5061640587956376	37
+NG25	0.5	trt	R	0.0647226173541963	37
+NG25	0.5	trt	Y	0.20151730678046467	37
+NG25	0.5	ctrl	L	-0.5758653390232337	37
+NG25	0.5	ctrl	R	0.006875296348980559	37
+NG25	0.5	ctrl	Y	0.12399241346609766	37
+NVP-BHG712	0.5	trt	L	-0.48133848133848134	36
+NVP-BHG712	0.5	trt	R	-0.20334620334620335	36
+NVP-BHG712	0.5	trt	Y	-0.051480051480051484	36
+NVP-BHG712	0.5	ctrl	L	-0.5163449163449163	36
+NVP-BHG712	0.5	ctrl	R	-0.22574002574002577	36
+NVP-BHG712	0.5	ctrl	Y	-0.013642213642213644	36
+Nafamostat (mesylate)	0.5	trt	L	-0.8047421514762961	37
+Nafamostat (mesylate)	0.5	trt	R	-0.5716656827369916	37
+Nafamostat (mesylate)	0.5	trt	Y	0.29187907733274027	37
+Nafamostat (mesylate)	0.5	ctrl	L	-0.7178757705073493	37
+Nafamostat (mesylate)	0.5	ctrl	R	-0.4599336178283546	37
+Nafamostat (mesylate)	0.5	ctrl	Y	0.22309151256519677	37
+Naproxen	0.5	trt	L	-0.49952584163110475	37
+Naproxen	0.5	trt	R	0.1346609767662399	37
+Naproxen	0.5	trt	Y	-0.018492176386913226	37
+Naproxen	0.5	ctrl	L	-0.5367472735893788	37
+Naproxen	0.5	ctrl	R	0.04030346135609294	37
+Naproxen	0.5	ctrl	Y	0.021100047415836886	37
+Neratinib	0.5	trt	L	-0.7849691797060218	37
+Neratinib	0.5	trt	R	0.02773826458036984	37
+Neratinib	0.5	trt	Y	-0.2197724039829303	37
+Neratinib	0.5	ctrl	L	-0.7382645803698435	37
+Neratinib	0.5	ctrl	R	0.09317211948790896	37
+Neratinib	0.5	ctrl	Y	-0.3084400189663347	37
+Neratinib (maleate)	0.5	trt	L	-0.7871495479419405	37
+Neratinib (maleate)	0.5	trt	R	-0.5973564114577468	37
+Neratinib (maleate)	0.5	trt	Y	0.18362871231356415	37
+Neratinib (maleate)	0.5	ctrl	L	-0.7633949739212896	37
+Neratinib (maleate)	0.5	ctrl	R	-0.5836889521100046	37
+Neratinib (maleate)	0.5	ctrl	Y	0.09791370317686107	37
+Nevirapine	0.5	trt	L	-0.6545756282598387	37
+Nevirapine	0.5	trt	R	-0.32456140350877194	37
+Nevirapine	0.5	trt	Y	-0.04077761972498814	37
+Nevirapine	0.5	ctrl	L	-0.6190137505926979	37
+Nevirapine	0.5	ctrl	R	-0.3015647226173541	37
+Nevirapine	0.5	ctrl	Y	-0.04125177809388335	37
+Niclosamide (olamine)	0.5	trt	L	-0.601979729585719	37
+Niclosamide (olamine)	0.5	trt	R	-0.0932961888901065	37
+Niclosamide (olamine)	0.5	trt	Y	-0.3325232653580035	37
+Niclosamide (olamine)	0.5	ctrl	L	-0.5339023233760075	37
+Niclosamide (olamine)	0.5	ctrl	R	-0.030109056424845897	37
+Niclosamide (olamine)	0.5	ctrl	Y	-0.2633949739212897	37
+Nimesulide	0.5	trt	L	-0.677809388335704	37
+Nimesulide	0.5	trt	R	0.008534850640113797	37
+Nimesulide	0.5	trt	Y	0.16287339971550496	37
+Nimesulide	0.5	ctrl	L	-0.6094481665616741	37
+Nimesulide	0.5	ctrl	R	0.11072254183400188	37
+Nimesulide	0.5	ctrl	Y	0.18042795360958339	37
+Norepinephrine (hydrochloride)	0.5	trt	L	-0.8444760550023707	37
+Norepinephrine (hydrochloride)	0.5	trt	R	-0.435040303461356	37
+Norepinephrine (hydrochloride)	0.5	trt	Y	0.13489805595068752	37
+Norepinephrine (hydrochloride)	0.5	ctrl	L	-0.8371266002844949	37
+Norepinephrine (hydrochloride)	0.5	ctrl	R	-0.47060218112849683	37
+Norepinephrine (hydrochloride)	0.5	ctrl	Y	0.05737316263632052	37
+OTS514	0.5	trt	L	-0.6012684498737233	37
+OTS514	0.5	trt	R	-0.19074150943352144	37
+OTS514	0.5	trt	Y	0.255112323369135	37
+OTS514	0.5	ctrl	L	-0.529397818871503	37
+OTS514	0.5	ctrl	R	-0.14153627311522046	37
+OTS514	0.5	ctrl	Y	0.2200094831673779	37
+Olanzapine	0.5	trt	L	-0.8200568990042674	37
+Olanzapine	0.5	trt	R	-0.6273115220483642	37
+Olanzapine	0.5	trt	Y	0.20791844476055002	37
+Olanzapine	0.5	ctrl	L	-0.7607871028923661	37
+Olanzapine	0.5	ctrl	R	-0.5571360834518728	37
+Olanzapine	0.5	ctrl	Y	0.17614983404457088	37
+Oleic acid	0.5	trt	L	-0.5905642484589853	37
+Oleic acid	0.5	trt	R	0.1477003319108582	37
+Oleic acid	0.5	trt	Y	-0.2918444760550023	37
+Oleic acid	0.5	ctrl	L	-0.5979137031768611	37
+Oleic acid	0.5	ctrl	R	0.1477003319108582	37
+Oleic acid	0.5	ctrl	Y	-0.3089141773352299	37
+Omeprazole	0.5	trt	L	-0.692921492921493	36
+Omeprazole	0.5	trt	R	-0.5184041184041185	36
+Omeprazole	0.5	trt	Y	0.11917631917631917	36
+Omeprazole	0.5	ctrl	L	-0.6697554697554698	36
+Omeprazole	0.5	ctrl	R	-0.4839124839124839	36
+Omeprazole	0.5	ctrl	Y	0.16628056628056628	36
+Omeprazole (sodium)	0.5	trt	L	-0.7086296823138928	37
+Omeprazole (sodium)	0.5	trt	R	0.2038880986249407	37
+Omeprazole (sodium)	0.5	trt	Y	-0.2683736367946894	37
+Omeprazole (sodium)	0.5	ctrl	L	-0.6986723565670933	37
+Omeprazole (sodium)	0.5	ctrl	R	0.21408250355618777	37
+Omeprazole (sodium)	0.5	ctrl	Y	-0.27430061640587955	37
+Orlistat	0.5	trt	L	-0.649596965386439	37
+Orlistat	0.5	trt	R	-0.17970602181128495	37
+Orlistat	0.5	trt	Y	0.49122807017543857	37
+Orlistat	0.5	ctrl	L	-0.5614035087719298	37
+Orlistat	0.5	ctrl	R	-0.15528686581318157	37
+Orlistat	0.5	ctrl	Y	0.5097202465623518	37
+Ornidazole	0.5	trt	L	-0.6761498340445709	37
+Ornidazole	0.5	trt	R	0.16146049462303055	37
+Ornidazole	0.5	trt	Y	-0.3745851114272166	37
+Ornidazole	0.5	ctrl	L	-0.641100113745484	37
+Ornidazole	0.5	ctrl	R	0.30752815649081217	37
+Ornidazole	0.5	ctrl	Y	-0.42570090762944407	37
+Osimertinib (mesylate)	0.5	trt	L	-0.8284037712376928	37
+Osimertinib (mesylate)	0.5	trt	R	0.186592377780213	37
+Osimertinib (mesylate)	0.5	trt	Y	-0.30845830176881467	37
+Osimertinib (mesylate)	0.5	ctrl	L	-0.7887624466571834	37
+Osimertinib (mesylate)	0.5	ctrl	R	0.24561403508771928	37
+Osimertinib (mesylate)	0.5	ctrl	Y	-0.3679468942626837	37
+Ouabain (Octahydrate)	0.5	trt	L	-0.27207207207207207	36
+Ouabain (Octahydrate)	0.5	trt	R	-0.1922779922779923	36
+Ouabain (Octahydrate)	0.5	trt	Y	0.05070785070785071	36
+Ouabain (Octahydrate)	0.5	ctrl	L	-0.026512226512226515	36
+Ouabain (Octahydrate)	0.5	ctrl	R	0.06048906048906049	36
+Ouabain (Octahydrate)	0.5	ctrl	Y	0.032175032175032175	36
+Oxaliplatin	0.5	trt	L	-0.4989627179650042	37
+Oxaliplatin	0.5	trt	R	0.2855788043662853	37
+Oxaliplatin	0.5	trt	Y	-0.24076818251055443	37
+Oxaliplatin	0.5	ctrl	L	-0.5343764817449027	37
+Oxaliplatin	0.5	ctrl	R	0.26458036984352773	37
+Oxaliplatin	0.5	ctrl	Y	-0.22759601706970123	37
+Oxaprozin	0.5	trt	L	-0.8025485972005023	36
+Oxaprozin	0.5	trt	R	-0.6484747125414805	36
+Oxaprozin	0.5	trt	Y	0.07658643389483542	36
+Oxaprozin	0.5	ctrl	L	-0.7433719433719433	36
+Oxaprozin	0.5	ctrl	R	-0.5634491634491634	36
+Oxaprozin	0.5	ctrl	Y	0.1052767052767053	36
+PF-06260933	0.5	trt	L	-0.4796962491431389	36
+PF-06260933	0.5	trt	R	-0.22717034605249264	36
+PF-06260933	0.5	trt	Y	-0.11866915527501318	36
+PF-06260933	0.5	ctrl	L	-0.5472329472329472	36
+PF-06260933	0.5	ctrl	R	-0.29729729729729737	36
+PF-06260933	0.5	ctrl	Y	-0.09987129987129988	36
+PH-797804	0.5	trt	L	-0.7766714082503556	37
+PH-797804	0.5	trt	R	-0.6538643907064958	37
+PH-797804	0.5	trt	Y	0.19653864390706494	37
+PH-797804	0.5	ctrl	L	-0.7975343764817449	37
+PH-797804	0.5	ctrl	R	-0.7034139402560453	37
+PH-797804	0.5	ctrl	Y	0.12399241346609766	37
+Paclitaxel	0.5	trt	L	-0.19511616880037932	37
+Paclitaxel	0.5	trt	R	0.45282124229492643	37
+Paclitaxel	0.5	trt	Y	0.21597913703176858	37
+Paclitaxel	0.5	ctrl	L	-0.3041725936462778	37
+Paclitaxel	0.5	ctrl	R	0.37008060692271216	37
+Paclitaxel	0.5	ctrl	Y	0.12754860123281175	37
+Palmatine (chloride)	0.5	trt	L	-0.8651019440493123	37
+Palmatine (chloride)	0.5	trt	R	-0.7377904220009482	37
+Palmatine (chloride)	0.5	trt	Y	0.5357989568515883	37
+Palmatine (chloride)	0.5	ctrl	L	-0.8354670459933617	37
+Palmatine (chloride)	0.5	ctrl	R	-0.7159791370317685	37
+Palmatine (chloride)	0.5	ctrl	Y	0.4890943575154101	37
+Panobinostat	0.5	trt	L	0.07705073494547177	37
+Panobinostat	0.5	trt	R	0.18349928876244664	37
+Panobinostat	0.5	trt	Y	0.04433380749170222	37
+Panobinostat	0.5	ctrl	L	0.23020388809862494	37
+Panobinostat	0.5	ctrl	R	0.3416311047889995	37
+Panobinostat	0.5	ctrl	Y	0.05263157894736842	37
+Pasireotide (acetate)	0.5	trt	L	-0.7631578947368419	37
+Pasireotide (acetate)	0.5	trt	R	-0.4312470365101943	37
+Pasireotide (acetate)	0.5	trt	Y	0.21479374110953056	37
+Pasireotide (acetate)	0.5	ctrl	L	-0.7534376481744901	37
+Pasireotide (acetate)	0.5	ctrl	R	-0.41275486012328116	37
+Pasireotide (acetate)	0.5	ctrl	Y	0.17946894262683732	37
+Pemetrexed	0.5	trt	L	-0.5575289575289576	36
+Pemetrexed	0.5	trt	R	-0.23166023166023167	36
+Pemetrexed	0.5	trt	Y	0.05302445302445303	36
+Pemetrexed	0.5	ctrl	L	-0.7320463320463321	36
+Pemetrexed	0.5	ctrl	R	-0.3722007722007722	36
+Pemetrexed	0.5	ctrl	Y	-0.16370656370656372	36
+Pemigatinib	0.5	trt	L	-0.46575828027676763	11
+Pemigatinib	0.5	trt	R	-0.5251196297238065	11
+Pemigatinib	0.5	trt	Y		0
+Pemigatinib	0.5	ctrl	L	-0.8181818181818182	11
+Pemigatinib	0.5	ctrl	R	-0.7000000000000001	11
+Pemigatinib	0.5	ctrl	Y		0
+Penfluridol	0.5	trt	L	-0.6514800514800515	36
+Penfluridol	0.5	trt	R	-0.42574002574002573	36
+Penfluridol	0.5	trt	Y	0.10141570141570141	36
+Penfluridol	0.5	ctrl	L	-0.7027027027027027	36
+Penfluridol	0.5	ctrl	R	-0.4507078507078507	36
+Penfluridol	0.5	ctrl	Y	-0.05122265122265123	36
+Pentagastrin	0.5	trt	L	-0.8392603129445235	37
+Pentagastrin	0.5	trt	R	-0.7145566619250828	37
+Pentagastrin	0.5	trt	Y	0.4449976292081555	37
+Pentagastrin	0.5	ctrl	L	-0.8470839260312945	37
+Pentagastrin	0.5	ctrl	R	-0.7152678994784257	37
+Pentagastrin	0.5	ctrl	Y	0.3715030820293978	37
+Pentamidine (isethionate)	0.5	trt	L	-0.7368421052631579	37
+Pentamidine (isethionate)	0.5	trt	R	-0.16856330014224752	37
+Pentamidine (isethionate)	0.5	trt	Y	0.20957799905168323	37
+Pentamidine (isethionate)	0.5	ctrl	L	-0.7110004741583689	37
+Pentamidine (isethionate)	0.5	ctrl	R	-0.15433854907539118	37
+Pentamidine (isethionate)	0.5	ctrl	Y	0.13987671882408725	37
+Pentoxifylline	0.5	trt	L	-0.8574476928108518	37
+Pentoxifylline	0.5	trt	R	-0.6951573718571595	37
+Pentoxifylline	0.5	trt	Y	0.15458479074040518	37
+Pentoxifylline	0.5	ctrl	L	-0.698909435751541	37
+Pentoxifylline	0.5	ctrl	R	-0.5139876718824087	37
+Pentoxifylline	0.5	ctrl	Y	0.1299193930772878	37
+Peretinoin	0.5	trt	L	-0.31531531531531537	36
+Peretinoin	0.5	trt	R	-0.08468468468468471	36
+Peretinoin	0.5	trt	Y	-0.06743886743886744	36
+Peretinoin	0.5	ctrl	L	-0.28442728442728443	36
+Peretinoin	0.5	ctrl	R	-0.035263835263835266	36
+Peretinoin	0.5	ctrl	Y	-0.16422136422136424	36
+Perindopril (erbumine)	0.5	trt	L	-0.6853959222380275	37
+Perindopril (erbumine)	0.5	trt	R	0.22962480035595464	37
+Perindopril (erbumine)	0.5	trt	Y	-0.40872451398767184	37
+Perindopril (erbumine)	0.5	ctrl	L	-0.6932195353247984	37
+Perindopril (erbumine)	0.5	ctrl	R	0.2559421496997967	37
+Perindopril (erbumine)	0.5	ctrl	Y	-0.47439544807965855	37
+Pexidartinib (hydrochloride)	0.5	trt	L	-0.6170351501562952	37
+Pexidartinib (hydrochloride)	0.5	trt	R	-0.07029814486891127	37
+Pexidartinib (hydrochloride)	0.5	trt	Y	0.0062829707892956095	37
+Pexidartinib (hydrochloride)	0.5	ctrl	L	-0.621384542437174	37
+Pexidartinib (hydrochloride)	0.5	ctrl	R	-0.07467994310099572	37
+Pexidartinib (hydrochloride)	0.5	ctrl	Y	-0.06567093409198671	37
+Phenylephrine (hydrochloride)	0.5	trt	L	-0.7152678994784257	37
+Phenylephrine (hydrochloride)	0.5	trt	R	0.1692745376955903	37
+Phenylephrine (hydrochloride)	0.5	trt	Y	0.18278805120910382	37
+Phenylephrine (hydrochloride)	0.5	ctrl	L	-0.7254623044096729	37
+Phenylephrine (hydrochloride)	0.5	ctrl	R	0.18658131816026552	37
+Phenylephrine (hydrochloride)	0.5	ctrl	Y	0.04243717401612138	37
+Phenytoin (sodium)	0.5	trt	L	-0.680782603142495	36
+Phenytoin (sodium)	0.5	trt	R	-0.43351783085345497	36
+Phenytoin (sodium)	0.5	trt	Y	-0.07864590102478057	36
+Phenytoin (sodium)	0.5	ctrl	L	-0.7397683397683398	36
+Phenytoin (sodium)	0.5	ctrl	R	-0.5045045045045046	36
+Phenytoin (sodium)	0.5	ctrl	Y	-0.08082368082368084	36
+Pimitespib	0.5	trt	L	-0.49786628733997146	37
+Pimitespib	0.5	trt	R	-0.18681839734471314	37
+Pimitespib	0.5	trt	Y	0.12802275960170695	37
+Pimitespib	0.5	ctrl	L	-0.4841156946420104	37
+Pimitespib	0.5	ctrl	R	-0.16192508297771455	37
+Pimitespib	0.5	ctrl	Y	0.07871028923660502	37
+Pimozide	0.5	trt	L	-0.8274663766410625	36
+Pimozide	0.5	trt	R	-0.66761052973047	36
+Pimozide	0.5	trt	Y	0.13501512351788375	36
+Pimozide	0.5	ctrl	L	-0.6113256113256114	36
+Pimozide	0.5	ctrl	R	-0.425997425997426	36
+Pimozide	0.5	ctrl	Y	-0.0064350064350064354	36
+Pioglitazone	0.5	trt	L	-0.623938223938224	36
+Pioglitazone	0.5	trt	R	-0.2836550836550837	36
+Pioglitazone	0.5	trt	Y	0.3003861003861004	36
+Pioglitazone	0.5	ctrl	L	-0.694980694980695	36
+Pioglitazone	0.5	ctrl	R	-0.29317889317889323	36
+Pioglitazone	0.5	ctrl	Y	0.225997425997426	36
+Piroxicam	0.5	trt	L	-0.6514935988620199	37
+Piroxicam	0.5	trt	R	-0.15528686581318157	37
+Piroxicam	0.5	trt	Y	-0.04243717401612138	37
+Piroxicam	0.5	ctrl	L	-0.6619250829777146	37
+Piroxicam	0.5	ctrl	R	-0.14035087719298245	37
+Piroxicam	0.5	ctrl	Y	-0.08748221906116642	37
+Pitavastatin (Calcium)	0.5	trt	L	-0.36809300461442074	35
+Pitavastatin (Calcium)	0.5	trt	R	-0.21332026104557184	35
+Pitavastatin (Calcium)	0.5	trt	Y	-0.07535541723080606	35
+Pitavastatin (Calcium)	0.5	ctrl	L	-0.43333333333333335	35
+Pitavastatin (Calcium)	0.5	ctrl	R	-0.27787114845938377	35
+Pitavastatin (Calcium)	0.5	ctrl	Y	-0.1173669467787115	35
+Plicamycin	0.5	trt	L	-0.6052631578947367	37
+Plicamycin	0.5	trt	R	0.24171655545988202	37
+Plicamycin	0.5	trt	Y	-0.09506875296348978	37
+Plicamycin	0.5	ctrl	L	-0.6199988156229441	37
+Plicamycin	0.5	ctrl	R	0.2461173681090694	37
+Plicamycin	0.5	ctrl	Y	-0.028688281717161087	37
+Ponatinib	0.5	trt	L	-0.4535324798482693	37
+Ponatinib	0.5	trt	R	0.11593172119487906	37
+Ponatinib	0.5	trt	Y	0.04291133238501659	37
+Ponatinib	0.5	ctrl	L	-0.4556661925082977	37
+Ponatinib	0.5	ctrl	R	0.10976766239924134	37
+Ponatinib	0.5	ctrl	Y	0.016595542911332382	37
+Posaconazole	0.5	trt	L	-0.651967757230915	37
+Posaconazole	0.5	trt	R	-0.4523470839260313	37
+Posaconazole	0.5	trt	Y	-0.038643907064959696	37
+Posaconazole	0.5	ctrl	L	-0.6173541963015647	37
+Posaconazole	0.5	ctrl	R	-0.4658605974395448	37
+Posaconazole	0.5	ctrl	Y	-0.055002370791844474	37
+Pralsetinib	0.5	trt	L	-0.4489060489060489	36
+Pralsetinib	0.5	trt	R	0.042728442728442735	36
+Pralsetinib	0.5	trt	Y	-0.3184041184041184	36
+Pralsetinib	0.5	ctrl	L	-0.5410553410553411	36
+Pralsetinib	0.5	ctrl	R	-0.05070785070785071	36
+Pralsetinib	0.5	ctrl	Y	-0.3482625482625483	36
+Pravastatin (sodium)	0.5	trt	L	-0.6412991939307728	37
+Pravastatin (sodium)	0.5	trt	R	0.0948316737790422	37
+Pravastatin (sodium)	0.5	trt	Y	-0.3781412991939307	37
+Pravastatin (sodium)	0.5	ctrl	L	-0.6894262683736366	37
+Pravastatin (sodium)	0.5	ctrl	R	0.01944049312470365	37
+Pravastatin (sodium)	0.5	ctrl	Y	-0.2927927927927928	37
+Procainamide (hydrochloride)	0.5	trt	L	-0.42574002574002573	36
+Procainamide (hydrochloride)	0.5	trt	R	0.025997425997425997	36
+Procainamide (hydrochloride)	0.5	trt	Y	0.012612612612612614	36
+Procainamide (hydrochloride)	0.5	ctrl	L	-0.6097812097812099	36
+Procainamide (hydrochloride)	0.5	ctrl	R	-0.12329472329472331	36
+Procainamide (hydrochloride)	0.5	ctrl	Y	-0.047876447876447875	36
+Proglumide	0.5	trt	L	-0.727121858700806	37
+Proglumide	0.5	trt	R	-0.30962541488857276	37
+Proglumide	0.5	trt	Y	0.43598862019914647	37
+Proglumide	0.5	ctrl	L	-0.7342342342342342	37
+Proglumide	0.5	ctrl	R	-0.284257942152679	37
+Proglumide	0.5	ctrl	Y	0.3627311522048364	37
+Pyridoxine	0.5	trt	L	-0.7805623563018864	34
+Pyridoxine	0.5	trt	R	-0.6392114989057931	34
+Pyridoxine	0.5	trt	Y	-0.11094132158871761	34
+Pyridoxine	0.5	ctrl	L	-0.762261268143621	34
+Pyridoxine	0.5	ctrl	R	-0.6235294117647058	34
+Pyridoxine	0.5	ctrl	Y	-0.13002291825821238	34
+Pyridoxine (hydrochloride)	0.5	trt	L	-0.7017543859649121	37
+Pyridoxine (hydrochloride)	0.5	trt	R	0.26268373636794684	37
+Pyridoxine (hydrochloride)	0.5	trt	Y	-0.2652916073968705	37
+Pyridoxine (hydrochloride)	0.5	ctrl	L	-0.7157420578473209	37
+Pyridoxine (hydrochloride)	0.5	ctrl	R	0.26695116168800376	37
+Pyridoxine (hydrochloride)	0.5	ctrl	Y	-0.3447131341868183	37
+Quinestrol	0.5	trt	L	-0.8518255097202465	37
+Quinestrol	0.5	trt	R	-0.12114746325272638	37
+Quinestrol	0.5	trt	Y	-0.20839260312944521	37
+Quinestrol	0.5	ctrl	L	-0.8086770981507824	37
+Quinestrol	0.5	ctrl	R	-0.08297771455666192	37
+Quinestrol	0.5	ctrl	Y	-0.25225225225225223	37
+Quinidine (15% dihydroquinidine)	0.5	trt	L	-0.40445708866761493	37
+Quinidine (15% dihydroquinidine)	0.5	trt	R	-0.00521574205784732	37
+Quinidine (15% dihydroquinidine)	0.5	trt	Y	-0.14935988620199145	37
+Quinidine (15% dihydroquinidine)	0.5	ctrl	L	-0.44381223328591746	37
+Quinidine (15% dihydroquinidine)	0.5	ctrl	R	-0.059032716927453766	37
+Quinidine (15% dihydroquinidine)	0.5	ctrl	Y	-0.10597439544807966	37
+RMC-6236	0.5	trt	L	-0.11782835467045992	37
+RMC-6236	0.5	trt	R	0.3748221906116643	37
+RMC-6236	0.5	trt	Y	0.04148885727833096	37
+RMC-6236	0.5	ctrl	L	-0.15339023233760074	37
+RMC-6236	0.5	ctrl	R	0.3705547652916074	37
+RMC-6236	0.5	ctrl	Y	0.024182076813655758	37
+Radotinib	0.5	trt	L	-0.6829165941899581	35
+Radotinib	0.5	trt	R	-0.4250192711327863	35
+Radotinib	0.5	trt	Y	0.5113119115473533	35
+Radotinib	0.5	ctrl	L	-0.7131652661064426	35
+Radotinib	0.5	ctrl	R	-0.41036414565826335	35
+Radotinib	0.5	ctrl	Y	0.45518207282913176	35
+Ralimetinib dimesylate	0.5	trt	L	-0.4996138996138996	36
+Ralimetinib dimesylate	0.5	trt	R	-0.24118404118404121	36
+Ralimetinib dimesylate	0.5	trt	Y	0.024710424710424714	36
+Ralimetinib dimesylate	0.5	ctrl	L	-0.5649935649935651	36
+Ralimetinib dimesylate	0.5	ctrl	R	-0.3173745173745174	36
+Ralimetinib dimesylate	0.5	ctrl	Y	-0.0005148005148005149	36
+Raltitrexed	0.5	trt	L	-0.7670527670527671	36
+Raltitrexed	0.5	trt	R	-0.5626769626769628	36
+Raltitrexed	0.5	trt	Y	0.5649935649935651	36
+Raltitrexed	0.5	ctrl	L	-0.7886743886743889	36
+Raltitrexed	0.5	ctrl	R	-0.4960102960102961	36
+Raltitrexed	0.5	ctrl	Y	0.4885456885456886	36
+Ranolazine	0.5	trt	L	-0.8215280673550676	37
+Ranolazine	0.5	trt	R	-0.21539920611604005	37
+Ranolazine	0.5	trt	Y	-0.19358662828150433	37
+Ranolazine	0.5	ctrl	L	-0.7814129919393077	37
+Ranolazine	0.5	ctrl	R	-0.19890943575154096	37
+Ranolazine	0.5	ctrl	Y	-0.26789947842579415	37
+Rapamycin	0.5	trt	L	-0.8172119487908962	37
+Rapamycin	0.5	trt	R	-0.727121858700806	37
+Rapamycin	0.5	trt	Y	0.39046941678520625	37
+Rapamycin	0.5	ctrl	L	-0.7958748221906116	37
+Rapamycin	0.5	ctrl	R	-0.6903745851114271	37
+Rapamycin	0.5	ctrl	Y	0.24585111427216685	37
+Regorafenib	0.5	trt	L	-0.35324798482693215	37
+Regorafenib	0.5	trt	R	0.0953058321479374	37
+Regorafenib	0.5	trt	Y	0.10692271218587007	37
+Regorafenib	0.5	ctrl	L	-0.4312470365101943	37
+Regorafenib	0.5	ctrl	R	0.015410146989094355	37
+Regorafenib	0.5	ctrl	Y	0.05310573731626362	37
+Relugolix	0.5	trt	L	-0.839497392128971	37
+Relugolix	0.5	trt	R	0.10739687055476528	37
+Relugolix	0.5	trt	Y	-0.4189189189189189	37
+Relugolix	0.5	ctrl	L	-0.8233760075865337	37
+Relugolix	0.5	ctrl	R	0.13987671882408725	37
+Relugolix	0.5	ctrl	Y	-0.4355144618302512	37
+Resveratrol	0.5	trt	L	-0.8651532230241389	37
+Resveratrol	0.5	trt	R	-0.7373599681022395	37
+Resveratrol	0.5	trt	Y	0.19157133576418311	37
+Resveratrol	0.5	ctrl	L	-0.7961119013750592	37
+Resveratrol	0.5	ctrl	R	-0.65742057847321	37
+Resveratrol	0.5	ctrl	Y	0.17946894262683732	37
+Retinoic acid	0.5	trt	L	-0.7058684104139462	37
+Retinoic acid	0.5	trt	R	-0.4271487878269144	37
+Retinoic acid	0.5	trt	Y	0.14309425115378455	37
+Retinoic acid	0.5	ctrl	L	-0.7302038880986249	37
+Retinoic acid	0.5	ctrl	R	-0.4490279753437647	37
+Retinoic acid	0.5	ctrl	Y	0.14556661925082975	37
+Ribociclib	0.5	trt	L	-0.6552868658131815	37
+Ribociclib	0.5	trt	R	0.05808440018966335	37
+Ribociclib	0.5	trt	Y	-0.12612612612612611	37
+Ribociclib	0.5	ctrl	L	-0.6169166035376293	37
+Ribociclib	0.5	ctrl	R	0.0880801376688045	37
+Ribociclib	0.5	ctrl	Y	-0.17485626253228348	37
+Rifaximin	0.5	trt	L	-0.8345187292555712	37
+Rifaximin	0.5	trt	R	-0.43266951161688	37
+Rifaximin	0.5	trt	Y	-0.10312944523470836	37
+Rifaximin	0.5	ctrl	L	-0.7593646277856804	37
+Rifaximin	0.5	ctrl	R	-0.389995258416311	37
+Rifaximin	0.5	ctrl	Y	-0.09032716927453768	37
+Riluzole hydrochloride	0.5	trt	L	-0.8321479374110952	37
+Riluzole hydrochloride	0.5	trt	R	-0.5609293504030345	37
+Riluzole hydrochloride	0.5	trt	Y	0.47439544807965855	37
+Riluzole hydrochloride	0.5	ctrl	L	-0.8314366998577524	37
+Riluzole hydrochloride	0.5	ctrl	R	-0.5531057373162637	37
+Riluzole hydrochloride	0.5	ctrl	Y	0.4509246088193456	37
+Rimonabant	0.5	trt	L	-0.8615457562825983	37
+Rimonabant	0.5	trt	R	-0.5881934566145092	37
+Rimonabant	0.5	trt	Y	0.0388809862494073	37
+Rimonabant	0.5	ctrl	L	-0.799193930772878	37
+Rimonabant	0.5	ctrl	R	-0.48174490279753435	37
+Rimonabant	0.5	ctrl	Y	0.06685633001422475	37
+Rimonabant (Hydrochloride)	0.5	trt	L	-0.6154836231291898	36
+Rimonabant (Hydrochloride)	0.5	trt	R	0.16732093476954132	36
+Rimonabant (Hydrochloride)	0.5	trt	Y	-0.30928631250092914	36
+Rimonabant (Hydrochloride)	0.5	ctrl	L	-0.5898706492683139	36
+Rimonabant (Hydrochloride)	0.5	ctrl	R	0.26719866198582143	36
+Rimonabant (Hydrochloride)	0.5	ctrl	Y	-0.3432653331002821	36
+Ritonavir	0.5	trt	L	-0.7581792318634424	37
+Ritonavir	0.5	trt	R	-0.530583214793741	37
+Ritonavir	0.5	trt	Y	0.5142247510668563	37
+Ritonavir	0.5	ctrl	L	-0.6948790896159316	37
+Ritonavir	0.5	ctrl	R	-0.4547178757705073	37
+Ritonavir	0.5	ctrl	Y	0.4950213371266003	37
+Ropivacaine (hydrochloride monohydrate)	0.5	trt	L	-0.7899159663865547	35
+Ropivacaine (hydrochloride monohydrate)	0.5	trt	R	-0.6008403361344539	35
+Ropivacaine (hydrochloride monohydrate)	0.5	trt	Y	0.36526610644257707	35
+Ropivacaine (hydrochloride monohydrate)	0.5	ctrl	L	-0.7308123249299721	35
+Ropivacaine (hydrochloride monohydrate)	0.5	ctrl	R	-0.5142857142857143	35
+Ropivacaine (hydrochloride monohydrate)	0.5	ctrl	Y	0.4246498599439776	35
+Rosiglitazone	0.5	trt	L	-0.557610241820768	37
+Rosiglitazone	0.5	trt	R	-0.037932669511616876	37
+Rosiglitazone	0.5	trt	Y	0.027027027027027025	37
+Rosiglitazone	0.5	ctrl	L	-0.5429113323850165	37
+Rosiglitazone	0.5	ctrl	R	-0.07539118065433853	37
+Rosiglitazone	0.5	ctrl	Y	0.061877667140825036	37
+Roxadustat	0.5	trt	L	-0.631917631917632	36
+Roxadustat	0.5	trt	R	-0.42419562419562423	36
+Roxadustat	0.5	trt	Y	-0.17374517374517376	36
+Roxadustat	0.5	ctrl	L	-0.5129987129987131	36
+Roxadustat	0.5	ctrl	R	-0.33564993564993567	36
+Roxadustat	0.5	ctrl	Y	-0.21184041184041183	36
+Rucaparib (phosphate)	0.5	trt	L	-0.6763869132290184	37
+Rucaparib (phosphate)	0.5	trt	R	-0.24751066856330015	37
+Rucaparib (phosphate)	0.5	trt	Y	-0.0260787102892366	37
+Rucaparib (phosphate)	0.5	ctrl	L	-0.7024656235182551	37
+Rucaparib (phosphate)	0.5	ctrl	R	-0.34329065908013273	37
+Rucaparib (phosphate)	0.5	ctrl	Y	-0.055002370791844474	37
+Rutin (trihydrate)	0.5	trt	L	-0.7652916073968704	37
+Rutin (trihydrate)	0.5	trt	R	-0.12754860123281175	37
+Rutin (trihydrate)	0.5	trt	Y	0.2603129445234708	37
+Rutin (trihydrate)	0.5	ctrl	L	-0.7761972498814603	37
+Rutin (trihydrate)	0.5	ctrl	R	-0.21526789947842578	37
+Rutin (trihydrate)	0.5	ctrl	Y	0.14414414414414414	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	trt	L	-0.7709815078236131	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	trt	R	-0.25936462778568037	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	trt	Y	-0.1477003319108582	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	ctrl	L	-0.7406353722143194	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	ctrl	R	-0.1996206733048838	37
+S-Adenosyl-L-methionine (disulfate tosylate)	0.5	ctrl	Y	-0.1517306780464675	37
+SBI-0640756	0.5	trt	L		1
+SBI-0640756	0.5	trt	R		1
+SBI-0640756	0.5	trt	Y		0
+SBI-0640756	0.5	ctrl	L		1
+SBI-0640756	0.5	ctrl	R		1
+SBI-0640756	0.5	ctrl	Y		0
+Sacubitril/Valsartan	0.5	trt	L	-0.4141773352299668	37
+Sacubitril/Valsartan	0.5	trt	R	0.14461830251303934	37
+Sacubitril/Valsartan	0.5	trt	Y	-0.1647700331910858	37
+Sacubitril/Valsartan	0.5	ctrl	L	-0.39781887150308193	37
+Sacubitril/Valsartan	0.5	ctrl	R	0.17520151730678044	37
+Sacubitril/Valsartan	0.5	ctrl	Y	-0.07112375533428164	37
+Salicylic acid	0.5	trt	L	-0.7688477951635845	37
+Salicylic acid	0.5	trt	R	-0.43053579895685157	37
+Salicylic acid	0.5	trt	Y	-0.022285443338074917	37
+Salicylic acid	0.5	ctrl	L	-0.7211948790896159	37
+Salicylic acid	0.5	ctrl	R	-0.3636794689426268	37
+Salicylic acid	0.5	ctrl	Y	-0.05026078710289236	37
+Sapanisertib	0.5	trt	L	-0.5545282124229491	37
+Sapanisertib	0.5	trt	R	-0.4172593646277856	37
+Sapanisertib	0.5	trt	Y	-0.017069701280227594	37
+Sapanisertib	0.5	ctrl	L	-0.5561877667140824	37
+Sapanisertib	0.5	ctrl	R	-0.4198672356567093	37
+Sapanisertib	0.5	ctrl	Y	-0.0644855381697487	37
+Saquinavir	0.5	trt	L	-0.8572783309625414	37
+Saquinavir	0.5	trt	R	-0.7425320056899003	37
+Saquinavir	0.5	trt	Y	0.5064011379800852	37
+Saquinavir	0.5	ctrl	L	-0.7814129919393077	37
+Saquinavir	0.5	ctrl	R	-0.6846846846846846	37
+Saquinavir	0.5	ctrl	Y	0.4919393077287814	37
+Selinexor	0.5	trt	L	-0.6059743954480796	37
+Selinexor	0.5	trt	R	-0.3971076339497392	37
+Selinexor	0.5	trt	Y	-0.021337126600284494	37
+Selinexor	0.5	ctrl	L	-0.5718349928876244	37
+Selinexor	0.5	ctrl	R	-0.3525367472735893	37
+Selinexor	0.5	ctrl	Y	0.02252252252252252	37
+Sildenafil	0.5	trt	L	-0.6254826254826256	36
+Sildenafil	0.5	trt	R	-0.15341055341055343	36
+Sildenafil	0.5	trt	Y	0.22110682110682112	36
+Sildenafil	0.5	ctrl	L	-0.6803088803088804	36
+Sildenafil	0.5	ctrl	R	-0.21338481338481338	36
+Sildenafil	0.5	ctrl	Y	0.1341055341055341	36
+Silodosin	0.5	trt	L	-0.7124010568841626	36
+Silodosin	0.5	trt	R	-0.3246026134529102	36
+Silodosin	0.5	trt	Y	-0.07619537952582191	36
+Silodosin	0.5	ctrl	L	-0.7817245817245818	36
+Silodosin	0.5	ctrl	R	-0.32921492921492923	36
+Silodosin	0.5	ctrl	Y	-0.10553410553410554	36
+Simotinib	0.5	trt	L	-0.7114543114543116	36
+Simotinib	0.5	trt	R	-0.40180180180180186	36
+Simotinib	0.5	trt	Y	0.13745173745173747	36
+Simotinib	0.5	ctrl	L	-0.6893178893178893	36
+Simotinib	0.5	ctrl	R	-0.312998712998713	36
+Simotinib	0.5	ctrl	Y	0.1655083655083655	36
+Sinomenine	0.5	trt	L	-0.8107403250564654	37
+Sinomenine	0.5	trt	R	-0.29008357587559164	37
+Sinomenine	0.5	trt	Y	-0.04623318127972241	37
+Sinomenine	0.5	ctrl	L	-0.7702702702702702	37
+Sinomenine	0.5	ctrl	R	-0.2339971550497866	37
+Sinomenine	0.5	ctrl	Y	-0.07918444760550022	37
+Sivelestat (sodium tetrahydrate)	0.5	trt	L	-0.5966921950704567	36
+Sivelestat (sodium tetrahydrate)	0.5	trt	R	-0.38844198548805825	36
+Sivelestat (sodium tetrahydrate)	0.5	trt	Y	0.12253040761584874	36
+Sivelestat (sodium tetrahydrate)	0.5	ctrl	L	-0.47593307593307593	36
+Sivelestat (sodium tetrahydrate)	0.5	ctrl	R	-0.31943371943371945	36
+Sivelestat (sodium tetrahydrate)	0.5	ctrl	Y	0.024710424710424714	36
+Sodium Salicylate	0.5	trt	L	-0.7996680891417732	37
+Sodium Salicylate	0.5	trt	R	-0.6602655286865812	37
+Sodium Salicylate	0.5	trt	Y	0.11047889995258414	37
+Sodium Salicylate	0.5	ctrl	L	-0.7622095779990515	37
+Sodium Salicylate	0.5	ctrl	R	-0.612375533428165	37
+Sodium Salicylate	0.5	ctrl	Y	0.13394973921289707	37
+Sonidegib	0.5	trt	L	-0.5091704753448504	36
+Sonidegib	0.5	trt	R	-0.36270030321582114	36
+Sonidegib	0.5	trt	Y	0.08443271785293778	36
+Sonidegib	0.5	ctrl	L	-0.49266409266409267	36
+Sonidegib	0.5	ctrl	R	-0.3464607464607465	36
+Sonidegib	0.5	ctrl	Y	0.049163449163449176	36
+Sulfatinib	0.5	trt	L	-0.5320463320463321	36
+Sulfatinib	0.5	trt	R	-0.047361647361647365	36
+Sulfatinib	0.5	trt	Y	-0.36293436293436293	36
+Sulfatinib	0.5	ctrl	L	-0.696010296010296	36
+Sulfatinib	0.5	ctrl	R	-0.1371943371943372	36
+Sulfatinib	0.5	ctrl	Y	-0.36731016731016736	36
+Sulfisoxazole	0.5	trt	L	-0.8314366998577524	37
+Sulfisoxazole	0.5	trt	R	-0.6384542437174016	37
+Sulfisoxazole	0.5	trt	Y	0.09174964438122332	37
+Sulfisoxazole	0.5	ctrl	L	-0.8060692271218587	37
+Sulfisoxazole	0.5	ctrl	R	-0.5867709815078236	37
+Sulfisoxazole	0.5	ctrl	Y	0.08416311047889995	37
+Sunitinib	0.5	trt	L	-0.7837837837837837	37
+Sunitinib	0.5	trt	R	-0.36510194404931245	37
+Sunitinib	0.5	trt	Y	0.3444760550023708	37
+Sunitinib	0.5	ctrl	L	-0.7162162162162161	37
+Sunitinib	0.5	ctrl	R	-0.34732100521574205	37
+Sunitinib	0.5	ctrl	Y	0.2662399241346609	37
+TAK-733	0.5	trt	L	-0.4862290862290863	36
+TAK-733	0.5	trt	R	-0.2344916344916345	36
+TAK-733	0.5	trt	Y	-0.031660231660231665	36
+TAK-733	0.5	ctrl	L	-0.5755469755469755	36
+TAK-733	0.5	ctrl	R	-0.2803088803088803	36
+TAK-733	0.5	ctrl	Y	0.07335907335907337	36
+TAK-901	0.5	trt	L	-0.4731321201637184	36
+TAK-901	0.5	trt	R	-0.26938670497896156	36
+TAK-901	0.5	trt	Y	-0.058304910346617105	36
+TAK-901	0.5	ctrl	L	-0.4877734877734877	36
+TAK-901	0.5	ctrl	R	-0.2810810810810811	36
+TAK-901	0.5	ctrl	Y	-0.048133848133848134	36
+Tadalafil	0.5	trt	L	-0.42247510668563293	37
+Tadalafil	0.5	trt	R	0.2614983404457088	37
+Tadalafil	0.5	trt	Y	-0.17425320056899002	37
+Tadalafil	0.5	ctrl	L	-0.42223802750118533	37
+Tadalafil	0.5	ctrl	R	0.23897581792318634	37
+Tadalafil	0.5	ctrl	Y	-0.12778568041725935	37
+Talc	0.5	trt	L	-0.8010905642484588	37
+Talc	0.5	trt	R	-0.35893788525367465	37
+Talc	0.5	trt	Y	0.3691322901849218	37
+Talc	0.5	ctrl	L	-0.7885253674727358	37
+Talc	0.5	ctrl	R	-0.37837837837837834	37
+Talc	0.5	ctrl	Y	0.3691322901849218	37
+Tazarotene	0.5	trt	L	-0.6277856804172594	37
+Tazarotene	0.5	trt	R	-0.4027975343764817	37
+Tazarotene	0.5	trt	Y	0.06899004267425318	37
+Tazarotene	0.5	ctrl	L	-0.6047889995258416	37
+Tazarotene	0.5	ctrl	R	-0.3745851114272166	37
+Tazarotene	0.5	ctrl	Y	0.05452821242294926	37
+Temsirolimus	0.5	trt	L	-0.8607464607464609	36
+Temsirolimus	0.5	trt	R	-0.7732303732303732	36
+Temsirolimus	0.5	trt	Y	0.24581724581724582	36
+Temsirolimus	0.5	ctrl	L	-0.8517374517374519	36
+Temsirolimus	0.5	ctrl	R	-0.7564993564993566	36
+Temsirolimus	0.5	ctrl	Y	0.15135135135135136	36
+Temuterkib	0.5	trt	L	-0.5372289090215889	36
+Temuterkib	0.5	trt	R	-0.13218353846793765	36
+Temuterkib	0.5	trt	Y	-0.05495849165122627	36
+Temuterkib	0.5	ctrl	L	-0.6586872586872587	36
+Temuterkib	0.5	ctrl	R	-0.2630630630630631	36
+Temuterkib	0.5	ctrl	Y	-0.18223938223938224	36
+Terfenadine	0.5	trt	L	-0.6714082503556187	37
+Terfenadine	0.5	trt	R	-0.30606922712185863	37
+Terfenadine	0.5	trt	Y	0.31816026552868654	37
+Terfenadine	0.5	ctrl	L	-0.5801327643432906	37
+Terfenadine	0.5	ctrl	R	-0.20625889046941673	37
+Terfenadine	0.5	ctrl	Y	0.259601706970128	37
+Tetracycline (hydrochloride)	0.5	trt	L	-0.49999999999999994	37
+Tetracycline (hydrochloride)	0.5	trt	R	-0.18942626837363677	37
+Tetracycline (hydrochloride)	0.5	trt	Y	-0.10478899952584161	37
+Tetracycline (hydrochloride)	0.5	ctrl	L	-0.47060218112849683	37
+Tetracycline (hydrochloride)	0.5	ctrl	R	-0.23138928402086295	37
+Tetracycline (hydrochloride)	0.5	ctrl	Y	-0.04172593646277856	37
+Thymol	0.5	trt	L	-0.8302521008403362	35
+Thymol	0.5	trt	R	-0.6896358543417367	35
+Thymol	0.5	trt	Y	0.4593837535014006	35
+Thymol	0.5	ctrl	L	-0.7703081232492998	35
+Thymol	0.5	ctrl	R	-0.6456582633053223	35
+Thymol	0.5	ctrl	Y	0.44789915966386556	35
+Thymopentin	0.5	trt	L	-0.4744192042773303	36
+Thymopentin	0.5	trt	R	-0.12664907677940668	36
+Thymopentin	0.5	trt	Y	-0.10077868609580835	36
+Thymopentin	0.5	ctrl	L	-0.5238095238095238	36
+Thymopentin	0.5	ctrl	R	-0.2115830115830116	36
+Thymopentin	0.5	ctrl	Y	-0.12586872586872588	36
+Tirabrutinib	0.5	trt	L	-0.5002370791844476	37
+Tirabrutinib	0.5	trt	R	-0.011853959222380275	37
+Tirabrutinib	0.5	trt	Y	-0.20056899004267423	37
+Tirabrutinib	0.5	ctrl	L	-0.47202465623518247	37
+Tirabrutinib	0.5	ctrl	R	0.030583214793741105	37
+Tirabrutinib	0.5	ctrl	Y	-0.25201517306780463	37
+Tirabrutinib (hydrochloride)	0.5	trt	L	-0.3120147003287933	37
+Tirabrutinib (hydrochloride)	0.5	trt	R	0.12103609765793995	37
+Tirabrutinib (hydrochloride)	0.5	trt	Y	-0.0654377335036071	37
+Tirabrutinib (hydrochloride)	0.5	ctrl	L	-0.17970602181128495	37
+Tirabrutinib (hydrochloride)	0.5	ctrl	R	0.2825983878615457	37
+Tirabrutinib (hydrochloride)	0.5	ctrl	Y	-0.1607396870554765	37
+Tofacitinib	0.5	trt	L	-0.5841631104788999	37
+Tofacitinib	0.5	trt	R	-0.1557610241820768	37
+Tofacitinib	0.5	trt	Y	-0.03247984826932195	37
+Tofacitinib	0.5	ctrl	L	-0.5369843527738264	37
+Tofacitinib	0.5	ctrl	R	-0.10715979137031767	37
+Tofacitinib	0.5	ctrl	Y	-0.022285443338074917	37
+Tofacitinib (citrate)	0.5	trt	L	-0.5495495495495495	37
+Tofacitinib (citrate)	0.5	trt	R	-0.277619724988146	37
+Tofacitinib (citrate)	0.5	trt	Y	0.08724513987671882	37
+Tofacitinib (citrate)	0.5	ctrl	L	-0.5267899478425794	37
+Tofacitinib (citrate)	0.5	ctrl	R	-0.2562825983878615	37
+Tofacitinib (citrate)	0.5	ctrl	Y	0.08558558558558557	37
+Tolcapone	0.5	trt	L	-0.8039355144618302	37
+Tolcapone	0.5	trt	R	-0.505452821242295	37
+Tolcapone	0.5	trt	Y	0.013276434329065905	37
+Tolcapone	0.5	ctrl	L	-0.7994310099573256	37
+Tolcapone	0.5	ctrl	R	-0.5163584637268848	37
+Tolcapone	0.5	ctrl	Y	-0.030583214793741105	37
+Tolmetin	0.5	trt	L	-0.5894137880071278	37
+Tolmetin	0.5	trt	R	0.41100112691486573	37
+Tolmetin	0.5	trt	Y	-0.5088020873142785	37
+Tolmetin	0.5	ctrl	L	-0.6756756756756755	37
+Tolmetin	0.5	ctrl	R	0.43053579895685157	37
+Tolmetin	0.5	ctrl	Y	-0.5071123755334281	37
+Tomivosertib	0.5	trt	L	-0.4993183578210021	37
+Tomivosertib	0.5	trt	R	-0.12151028413260379	37
+Tomivosertib	0.5	trt	Y	-0.07444727652221968	37
+Tomivosertib	0.5	ctrl	L	-0.5170697012802276	37
+Tomivosertib	0.5	ctrl	R	-0.13276434329065906	37
+Tomivosertib	0.5	ctrl	Y	-0.09886201991465147	37
+Topotecan (hydrochloride)	0.5	trt	L	0.03268983268983269	36
+Topotecan (hydrochloride)	0.5	trt	R	0.23346203346203348	36
+Topotecan (hydrochloride)	0.5	trt	Y	0.010553410553410554	36
+Topotecan (hydrochloride)	0.5	ctrl	L	0.07953667953667955	36
+Topotecan (hydrochloride)	0.5	ctrl	R	0.26203346203346206	36
+Topotecan (hydrochloride)	0.5	ctrl	Y	0.023166023166023165	36
+Torkinib	0.5	trt	L	-0.5772034862845344	37
+Torkinib	0.5	trt	R	-0.19963250583346806	37
+Torkinib	0.5	trt	Y	-0.11427894039398051	37
+Torkinib	0.5	ctrl	L	-0.5502607871028923	37
+Torkinib	0.5	ctrl	R	-0.17472735893788524	37
+Torkinib	0.5	ctrl	Y	-0.1389284020862968	37
+Trametinib	0.5	trt	L	-0.28615457562825986	37
+Trametinib	0.5	trt	R	-0.017543859649122806	37
+Trametinib	0.5	trt	Y	0.038406827880512084	37
+Trametinib	0.5	ctrl	L	-0.21763869132290184	37
+Trametinib	0.5	ctrl	R	0.060929350403034606	37
+Trametinib	0.5	ctrl	Y	0.0604551920341394	37
+Trametinib (DMSO_TF solvate)	0.5	trt	L	-0.10976766239924134	37
+Trametinib (DMSO_TF solvate)	0.5	trt	R	0.19677572309151253	37
+Trametinib (DMSO_TF solvate)	0.5	trt	Y	-0.07562825983878615	37
+Trametinib (DMSO_TF solvate)	0.5	ctrl	L	-0.0820293978188715	37
+Trametinib (DMSO_TF solvate)	0.5	ctrl	R	0.22143195827406353	37
+Trametinib (DMSO_TF solvate)	0.5	ctrl	Y	-0.10834518729255568	37
+Tranilast	0.5	trt	L	-0.7093409198672356	37
+Tranilast	0.5	trt	R	-0.3141299193930772	37
+Tranilast	0.5	trt	Y	0.16263632053105734	37
+Tranilast	0.5	ctrl	L	-0.5611664295874822	37
+Tranilast	0.5	ctrl	R	-0.15789473684210525	37
+Tranilast	0.5	ctrl	Y	0.21858700806069223	37
+Triamcinolone	0.5	trt	L	-0.36083451872925554	37
+Triamcinolone	0.5	trt	R	-0.103366524419156	37
+Triamcinolone	0.5	trt	Y	0.20531057373162634	37
+Triamcinolone	0.5	ctrl	L	-0.41536273115220473	37
+Triamcinolone	0.5	ctrl	R	-0.164058795637743	37
+Triamcinolone	0.5	ctrl	Y	0.17425320056899002	37
+Triclosan	0.5	trt	L	-0.8473210052157419	37
+Triclosan	0.5	trt	R	-0.6868183973447131	37
+Triclosan	0.5	trt	Y	-0.005926979611190137	37
+Triclosan	0.5	ctrl	L	-0.8048838311996207	37
+Triclosan	0.5	ctrl	R	-0.6289710763394973	37
+Triclosan	0.5	ctrl	Y	0.026789947842579417	37
+Trifluridine	0.5	trt	L	-0.7449027975343764	37
+Trifluridine	0.5	trt	R	-0.24348032242769083	37
+Trifluridine	0.5	trt	Y	0.40422000948316733	37
+Trifluridine	0.5	ctrl	L	-0.6816026552868657	37
+Trifluridine	0.5	ctrl	R	-0.17567567567567566	37
+Trifluridine	0.5	ctrl	Y	0.4120436225699384	37
+Trimetrexate	0.5	trt	L	-0.8245614035087717	37
+Trimetrexate	0.5	trt	R	-0.635135135135135	37
+Trimetrexate	0.5	trt	Y	0.26766239924134655	37
+Trimetrexate	0.5	ctrl	L	-0.7923186344238975	37
+Trimetrexate	0.5	ctrl	R	-0.6171171171171171	37
+Trimetrexate	0.5	ctrl	Y	0.24751066856330015	37
+Tubulin inhibitor 6	0.5	trt	L	-0.4594594594594594	37
+Tubulin inhibitor 6	0.5	trt	R	0.18444760550023706	37
+Tubulin inhibitor 6	0.5	trt	Y	-0.07278330962541488	37
+Tubulin inhibitor 6	0.5	ctrl	L	-0.4713134186818397	37
+Tubulin inhibitor 6	0.5	ctrl	R	0.18681839734471314	37
+Tubulin inhibitor 6	0.5	ctrl	Y	-0.09506875296348978	37
+Tucatinib	0.5	trt	L	-0.37174016121384534	37
+Tucatinib	0.5	trt	R	0.29706021811284966	37
+Tucatinib	0.5	trt	Y	0.4710763394973921	37
+Tucatinib	0.5	ctrl	L	-0.4952584163110478	37
+Tucatinib	0.5	ctrl	R	0.225936462778568	37
+Tucatinib	0.5	ctrl	Y	0.28093883357041244	37
+Tucidinostat	0.5	trt	L	-0.5678046467520151	37
+Tucidinostat	0.5	trt	R	-0.35348506401137975	37
+Tucidinostat	0.5	trt	Y	0.09459459459459459	37
+Tucidinostat	0.5	ctrl	L	-0.4824561403508771	37
+Tucidinostat	0.5	ctrl	R	-0.2586533902323376	37
+Tucidinostat	0.5	ctrl	Y	0.09649122807017542	37
+ULK-101	0.5	trt	L	-0.667536009707992	37
+ULK-101	0.5	trt	R	-0.4612648932292305	37
+ULK-101	0.5	trt	Y	0.07136506443690485	37
+ULK-101	0.5	ctrl	L	-0.6559981033665243	37
+ULK-101	0.5	ctrl	R	-0.4589853010905642	37
+ULK-101	0.5	ctrl	Y	0.04243717401612138	37
+Uridine	0.5	trt	L	-0.7202465623518254	37
+Uridine	0.5	trt	R	0.4094357515410147	37
+Uridine	0.5	trt	Y	-0.33594120436225694	37
+Uridine	0.5	ctrl	L	-0.7792792792792793	37
+Uridine	0.5	ctrl	R	0.37292555713608344	37
+Uridine	0.5	ctrl	Y	-0.4449976292081555	37
+Valdecoxib	0.5	trt	L	-0.7855855855855857	36
+Valdecoxib	0.5	trt	R	-0.5016731016731016	36
+Valdecoxib	0.5	trt	Y	0.1341055341055341	36
+Valdecoxib	0.5	ctrl	L	-0.7505791505791507	36
+Valdecoxib	0.5	ctrl	R	-0.4839124839124839	36
+Valdecoxib	0.5	ctrl	Y	0.02496782496782497	36
+Vandetanib	0.5	trt	L	-0.8219535324798483	37
+Vandetanib	0.5	trt	R	-0.6538643907064958	37
+Vandetanib	0.5	trt	Y	0.22641062114746321	37
+Vandetanib	0.5	ctrl	L	-0.6920341394025604	37
+Vandetanib	0.5	ctrl	R	-0.4952584163110478	37
+Vandetanib	0.5	ctrl	Y	0.3143669985775248	37
+Vemurafenib	0.5	trt	L	-0.30772878141299187	37
+Vemurafenib	0.5	trt	R	0.38809862494073016	37
+Vemurafenib	0.5	trt	Y	0.030583214793741105	37
+Vemurafenib	0.5	ctrl	L	-0.3994784257942152	37
+Vemurafenib	0.5	ctrl	R	0.3015647226173541	37
+Vemurafenib	0.5	ctrl	Y	-0.027975343764817445	37
+Verapamil	0.5	trt	L	-0.6827981222710898	36
+Verapamil	0.5	trt	R	-0.38303623221088845	36
+Verapamil	0.5	trt	Y	0.05663170099892168	36
+Verapamil	0.5	ctrl	L	-0.629086229086229	36
+Verapamil	0.5	ctrl	R	-0.322007722007722	36
+Verapamil	0.5	ctrl	Y	0.029858429858429857	36
+Verteporfin	0.5	trt	L	-0.4850640113798008	37
+Verteporfin	0.5	trt	R	-0.2560455192034139	37
+Verteporfin	0.5	trt	Y	0.10241820768136557	37
+Verteporfin	0.5	ctrl	L	-0.46491228070175433	37
+Verteporfin	0.5	ctrl	R	-0.23565670934091984	37
+Verteporfin	0.5	ctrl	Y	0.08582266477003318	37
+Vilanterol	0.5	trt	L	-0.8072546230440967	37
+Vilanterol	0.5	trt	R	-0.5625889046941678	37
+Vilanterol	0.5	trt	Y	0.4594594594594594	37
+Vilanterol	0.5	ctrl	L	-0.7875770507349454	37
+Vilanterol	0.5	ctrl	R	-0.5578473210052157	37
+Vilanterol	0.5	ctrl	Y	0.3997155049786628	37
+Vinblastine (sulfate)	0.5	trt	L	-0.2733590733590734	36
+Vinblastine (sulfate)	0.5	trt	R	-0.1510939510939511	36
+Vinblastine (sulfate)	0.5	trt	Y	0.18584298584298584	36
+Vinblastine (sulfate)	0.5	ctrl	L	-0.3464607464607465	36
+Vinblastine (sulfate)	0.5	ctrl	R	-0.218018018018018	36
+Vinblastine (sulfate)	0.5	ctrl	Y	0.17606177606177606	36
+Vismodegib	0.5	trt	L	-0.8262548262548264	36
+Vismodegib	0.5	trt	R	-0.3305019305019305	36
+Vismodegib	0.5	trt	Y	-0.18996138996138998	36
+Vismodegib	0.5	ctrl	L	-0.8033462033462033	36
+Vismodegib	0.5	ctrl	R	-0.32406692406692406	36
+Vismodegib	0.5	ctrl	Y	-0.17812097812097816	36
+Vitamin K4	0.5	trt	L	-0.6789164850999236	37
+Vitamin K4	0.5	trt	R	-0.3343014646379928	37
+Vitamin K4	0.5	trt	Y	0.2226305498546633	37
+Vitamin K4	0.5	ctrl	L	-0.6550497866287339	37
+Vitamin K4	0.5	ctrl	R	-0.31460407776197247	37
+Vitamin K4	0.5	ctrl	Y	0.23376007586533898	37
+Volasertib	0.5	trt	L	-0.22854433380749167	37
+Volasertib	0.5	trt	R	0.23328591749644378	37
+Volasertib	0.5	trt	Y	0.2892366050260787	37
+Volasertib	0.5	ctrl	L	-0.37766714082503555	37
+Volasertib	0.5	ctrl	R	0.10739687055476528	37
+Volasertib	0.5	ctrl	Y	0.1688003793266951	37
+Voriconazole	0.5	trt	L	-0.7751763394566791	37
+Voriconazole	0.5	trt	R	-0.16359433375901775	37
+Voriconazole	0.5	trt	Y	-0.27787327415299834	37
+Voriconazole	0.5	ctrl	L	-0.754148885727833	37
+Voriconazole	0.5	ctrl	R	-0.13726884779516357	37
+Voriconazole	0.5	ctrl	Y	-0.3108108108108108	37
+Vortioxetine	0.5	trt	L	-0.49762920815552386	37
+Vortioxetine	0.5	trt	R	0.21692745376955902	37
+Vortioxetine	0.5	trt	Y	0.09246088193456614	37
+Vortioxetine	0.5	ctrl	L	-0.5130393551446183	37
+Vortioxetine	0.5	ctrl	R	0.2550972024656235	37
+Vortioxetine	0.5	ctrl	Y	-0.03508771929824561	37
+XRK3F2	0.5	trt	L	-0.5792207792207792	34
+XRK3F2	0.5	trt	R	-0.44965622612681433	34
+XRK3F2	0.5	trt	Y	0.041100076394194045	34
+XRK3F2	0.5	ctrl	L	-0.4881588999236058	34
+XRK3F2	0.5	ctrl	R	-0.36317799847211607	34
+XRK3F2	0.5	ctrl	Y	0.021543162719633305	34
+Zileuton	0.5	trt	L	-0.7418207681365575	37
+Zileuton	0.5	trt	R	0.11237553342816499	37
+Zileuton	0.5	trt	Y	-0.3195827406353722	37
+Zileuton	0.5	ctrl	L	-0.74158368895211	37
+Zileuton	0.5	ctrl	R	0.11498340445708866	37
+Zileuton	0.5	ctrl	Y	-0.3914177335229966	37
+c-Kit-IN-1	0.5	trt	L	-0.1770913770913771	36
+c-Kit-IN-1	0.5	trt	R	0.46537966537966546	36
+c-Kit-IN-1	0.5	trt	Y	-0.1958815958815959	36
+c-Kit-IN-1	0.5	ctrl	L	-0.3256113256113256	36
+c-Kit-IN-1	0.5	ctrl	R	0.3433719433719434	36
+c-Kit-IN-1	0.5	ctrl	Y	-0.19099099099099098	36
+crizotinib	0.5	trt	L	-0.5109056424845898	37
+crizotinib	0.5	trt	R	0.008297771455666191	37
+crizotinib	0.5	trt	Y	-0.10715979137031767	37
+crizotinib	0.5	ctrl	L	-0.5256045519203414	37
+crizotinib	0.5	ctrl	R	-0.02726410621147463	37
+crizotinib	0.5	ctrl	Y	-0.08013276434329064	37
+olaparib	0.5	trt	L	-0.5165955429113324	37
+olaparib	0.5	trt	R	0.006164058795637743	37
+olaparib	0.5	trt	Y	-0.11119013750592696	37
+olaparib	0.5	ctrl	L	-0.5945945945945945	37
+olaparib	0.5	ctrl	R	-0.07586533902323375	37
+olaparib	0.5	ctrl	Y	-0.17449027975343764	37
+palbociclib	0.5	trt	L	-0.390990990990991	36
+palbociclib	0.5	trt	R	0.10296010296010297	36
+palbociclib	0.5	trt	Y	-0.1608751608751609	36
+palbociclib	0.5	ctrl	L	-0.47464607464607467	36
+palbociclib	0.5	ctrl	R	0.03371943371943372	36
+palbociclib	0.5	ctrl	Y	-0.1758043758043758	36
+venetoclax	0.5	trt	L	-0.17710864828693662	37
+venetoclax	0.5	trt	R	0.3450892069365947	37
+venetoclax	0.5	trt	Y	0.3817201121043748	37
+venetoclax	0.5	ctrl	L	-0.3288288288288288	37
+venetoclax	0.5	ctrl	R	0.20578473210052156	37
+venetoclax	0.5	ctrl	Y	0.252963489805595	37
+vincristine	0.5	trt	L	-0.49617092579737065	36
+vincristine	0.5	trt	R	-0.34107729010714194	36
+vincristine	0.5	trt	Y	0.03745414770610502	36
+vincristine	0.5	ctrl	L	-0.442985842985843	36
+vincristine	0.5	ctrl	R	-0.2918918918918919	36
+vincristine	0.5	ctrl	Y	-0.05637065637065637	36
+γ-Oryzanol	0.5	trt	L	-0.8234234234234235	36
+γ-Oryzanol	0.5	trt	R	-0.34671814671814677	36
+γ-Oryzanol	0.5	trt	Y	-0.010296010296010296	36
+γ-Oryzanol	0.5	ctrl	L	-0.7953667953667953	36
+γ-Oryzanol	0.5	ctrl	R	-0.2990990990990991	36
+γ-Oryzanol	0.5	ctrl	Y	0.04375804375804376	36

@@ -91,7 +91,7 @@ def build_report():
         )
         if h1["first_unmet_stage"] == "cohort":
             decision += (
-                " 실자료 반응 추출, 양성 대조, H1 순열검정과 세 농도 비교는 미실행이며 T와 p는 결측이다."
+                " 사전등록 절차에서는 실자료 반응 추출, 양성 대조, H1 순열검정과 세 농도 비교를 실행하지 않아 T와 p가 결측이다."
             )
     else:
         raise ValueError(f"알 수 없는 H1 판정 {h1['status']}")
@@ -133,6 +133,8 @@ def build_report():
 CRISPRi 브리지 연구에서 다룬 질문을 약물 처리로 옮겼다. 같은 약물을 0.5 µM로 처리했을 때, 표적 유전자에 더 의존하는 암세포주에서 전사체 반응이 더 큰가?
 
 {decision} [판정표](results/tables/h1.tsv) · [사전등록 원본](https://github.com/jam-sudo/TahoeProject/tree/preregistration-original)
+
+0.5 µM 실자료로 수행한 후속 탐색 검정의 약물별 상관과 단측 p값은 [탐색 보고서](results/exploratory/README.md)에 정리했다.
 
 ## 코호트
 

@@ -27,7 +27,7 @@ def draw_figures(tables, points, folder):
         panel.hist(values, bins=30, range=(-1.000001, 1.000001), color="#357583")
         panel.axvline(float(h1["T"]), ls="--", color="#9d411d", label=f"Observed T = {float(h1['T']):.3f}")
         panel.set(xlabel=xlabel, ylabel=ylabel)
-        panel.legend(frameon=False)
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="outside upper center", frameon=False)
     fig.savefig(folder / FIGURES[0], dpi=160)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(5.6, 4.3), layout="constrained")
@@ -140,7 +140,7 @@ CRISPRi 브리지 연구에서 다룬 질문을 약물 처리로 옮겼다. 같�
 | --- | ---: |
 {flow}
 
-Tahoe-100M 처리 키를 DepMap 24Q4 Public v1과 모델 ID로 연결했다. 최종 패널은 {len(panel)}개 세포주, {len(set(r["lineage"] for r in panel))}개 계통이다. 적격 모화합물이 가리키는 고유 표적은 {h1["cohort_targets"]}개다. 각 처리의 ChEMBL 37 표적·작용, 대표 제형, 첫 제외 사유를 표에 보관했다. [처리별 판정](config/drug_targets.tsv) · [모델 패널](config/panel.tsv) · [작용 근거](results/tables/mechanism_evidence.tsv)
+Tahoe-100M 처리 키를 DepMap 24Q4 Public v1과 모델 ID로 연결했다. 최종 패널은 {len(panel)}개 세포주, {len(set(r["lineage"] for r in panel))}개 계통이다. 적격 모화합물이 가리키는 고유 표적은 {h1["cohort_targets"]}개다. ChEMBL 37에서 같은 사람 단백질 하나에 대한 억제·길항 작용이 확인되고 Tahoe 표적과 일치하는 약물만 채택했다. 같은 모화합물의 제형은 한 번만 셌다. [처리별 판정](config/drug_targets.tsv) · [모델 패널](config/panel.tsv) · [작용 근거](results/tables/mechanism_evidence.tsv)
 
 ## 분석과 해석
 
@@ -162,7 +162,7 @@ make reproduce
 
 `make reproduce`는 사전등록 문서와 고정 설정표를 Git 원본과 대조하고, 빈 임시 디렉터리에서 판정표부터 보고서까지 재생성해 저장된 결과와 비교한다. 코호트 선정 단계에서 보류된 실행은 DE 반응값을 내려받을 필요가 없다. `make report`는 현재 설정으로 결과표와 이 문서를 갱신한다.
 
-코호트 자체를 다시 구축하려면 `make manifest`와 `make targets`를 차례로 실행한다. Tahoe DE 키 전수 확인은 캐시가 없을 때 약 88.9 GB를 읽는다. 원본 파일의 버전·체크섬과 화학 자료 조회 기록은 별도 표에 있다. [Tahoe·DepMap 입력](config/sources.tsv) · [ChEMBL·PubChem 조회](config/chemistry_sources.tsv) · [DE 방법 근거](config/de_methods.tsv)
+코호트 자체를 다시 구축하려면 `make manifest`와 `make targets`를 차례로 실행한다. Tahoe DE 키 전수 확인은 캐시가 없을 때 약 88.9 GB를 읽는다. 원본 파일의 버전·체크섬과 화학 자료 조회 기록은 별도 표에 있다. 화학 큐레이션을 다시 수행하려면 보관한 조회 응답이나 체크섬이 일치하는 ChEMBL 37·PubChem 자료가 필요하다. [Tahoe·DepMap 입력](config/sources.tsv) · [ChEMBL·PubChem 조회](config/chemistry_sources.tsv) · [DE 방법 근거](config/de_methods.tsv)
 """
     figs = Path("results/figures")
     figs.mkdir(parents=True, exist_ok=True)

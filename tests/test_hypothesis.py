@@ -51,11 +51,14 @@ def test_registered_pipeline_and_two_independent_stopping_rules(tmp_path):
     env = dict(os.environ, UV_PROJECT_ENVIRONMENT=str(Path(sys.executable).parents[1]))
 
     def run():
-        subprocess.run(["make", "h1"], cwd=tmp_path, env=env, check=True, capture_output=True)
+        subprocess.run(["make", "report"], cwd=tmp_path, env=env, check=True, capture_output=True)
         return read_tsv(tmp_path / "results/tables/h1.tsv")[0]
 
     r = run()
     assert r["status"] == "supported" and float(r["T"]) == pytest.approx(1) and float(r["p"]) == 0.0001
+    figures = tmp_path / "results/figures"
+    assert all((figures / name).read_bytes().startswith(b"\x89PNG") for name in ("hypothesis.png", "example.png"))
+    assert "H1 지지" in (tmp_path / "README.md").read_text()
     tables = tmp_path / "results/tables"
     rho = [float(row["rho"]) for row in read_tsv(tables / "drug_rho.tsv")]
     null = [float(row["T"]) for row in read_tsv(tables / "h1_null.tsv")]
@@ -79,6 +82,8 @@ def test_registered_pipeline_and_two_independent_stopping_rules(tmp_path):
         and r["p"] == ""
         and read_tsv(tables / "h1_null.tsv") == []
     )
+    assert not list(figures.glob("*.png"))
+    assert "H1 판정 보류" in (tmp_path / "README.md").read_text()
     drugs[-1]["decision"] = "excluded"
     save()
     r = run()

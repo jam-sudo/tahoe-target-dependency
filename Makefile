@@ -42,3 +42,7 @@ controls: profiles
 .PHONY: h1
 h1: controls
 	uv run --locked python scripts/05_hypothesis.py
+
+.PHONY: report
+report: h1
+	uv run --locked python scripts/06_report.py

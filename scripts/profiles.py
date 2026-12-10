@@ -53,9 +53,15 @@ def fixed_genes(con, references, denominator, gene_metadata):
 
 def extract_profiles(con, projections, models, gene_metadata, working, derived, tables):
     references, counts, qc, parts = [], Counter(), [], []
+    paths_by_model = {}
+    for model, path in con.execute(
+        "SELECT DISTINCT model, filename FROM read_parquet(?, filename=true) ORDER BY model, filename",
+        [projections],
+    ).fetchall():
+        paths_by_model.setdefault(model, []).append(path)
     primary_conditions = 0
     for i, model in enumerate(models):
-        group_model(con, projections, model)
+        group_model(con, paths_by_model.get(model, projections[:1]), model)
         primary_conditions += con.execute("""SELECT count(*) FROM conditions
             WHERE selected AND dose=0.5 AND decision='usable'""").fetchone()[0]
         for decision, n in con.execute(
@@ -98,7 +104,7 @@ def extract_profiles(con, projections, models, gene_metadata, working, derived, 
     con.execute("CREATE TEMP TABLE fixed(gene VARCHAR PRIMARY KEY, idx INTEGER)")
     con.executemany("INSERT INTO fixed VALUES (?,?)", [(r[0], i) for i, r in enumerate(genes)])
     for i, model in enumerate(models):
-        group_model(con, projections, model)
+        group_model(con, paths_by_model.get(model, projections[:1]), model)
         con.execute(
             """CREATE OR REPLACE TEMP TABLE vectors AS
             SELECT drug,dose,plate,model,list(e.lfc::DOUBLE ORDER BY idx) AS lfc,

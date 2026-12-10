@@ -14,13 +14,13 @@ def correlation(x, y, ranks=False):
     return float(np.corrcoef(x, y)[0, 1])
 
 
-def adjust_responses(rows, parents):
+def adjust_responses(rows, parents, metric="R"):
     by_drug, backgrounds = defaultdict(list), defaultdict(lambda: defaultdict(list))
     for r in rows:
         by_drug[r["drug"], r["dose"]].append(r)
         r.update(e=None, Y=None, background_parents=None)
     for (drug, dose), group in by_drug.items():
-        y = np.array([r["R"] for r in group])
+        y = np.array([r[metric] for r in group])
         if len(group) < 20 or np.ptp(y) == 0:
             continue
         design = np.array([[1.0, np.log(r["trt"]), np.log(r["ctrl"])] for r in group])

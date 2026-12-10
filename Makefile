@@ -50,3 +50,7 @@ report: h1
 .PHONY: reproduce
 reproduce:
 	uv run --locked python scripts/reproduce.py
+
+.PHONY: explore
+explore:
+	OPENBLAS_NUM_THREADS=1 uv run --locked python -u scripts/explore.py

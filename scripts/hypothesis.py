@@ -69,7 +69,7 @@ def response_values(rows, models):
         i = indexes[r["model"]]
         if i in values[key]:
             raise ValueError("중복 약물·농도·모델 반응")
-        y = float(r["Y"]) if r["Y"] else None
+        y = float(r["Y"]) if r["Y"] not in ("", None) else None
         if y is not None and not np.isfinite(y):
             raise ValueError("유한하지 않은 저장 반응")
         values[key][i] = y

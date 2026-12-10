@@ -38,3 +38,7 @@ profiles: gate
 .PHONY: controls
 controls: profiles
 	uv run --locked python scripts/04_controls.py
+
+.PHONY: h1
+h1: controls
+	uv run --locked python scripts/05_hypothesis.py

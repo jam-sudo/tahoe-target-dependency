@@ -1,0 +1,112 @@
+from collections import defaultdict
+from itertools import combinations
+from pathlib import Path
+
+import duckdb
+import numpy as np
+
+from inputs import read_tsv, write_tsv
+from permutations import permutations, permutation_result
+
+
+PAIR_FIELDS = ("drug_a", "drug_b", "models", "median_pearson")
+CONTROL_FIELDS = (
+    "same_pairs",
+    "other_pairs",
+    "same_classes",
+    "difference",
+    "permutation",
+    "attempted",
+    "valid",
+    "exceedances",
+    "p",
+    "reason",
+    "status",
+)
+
+
+def pair_scores(path, drugs):
+    drug_rows = {r["drug"]: r for r in drugs}
+    with duckdb.connect() as con:
+        rows = con.execute(
+            """SELECT drug,plate,model,lfc FROM read_parquet(?) WHERE selected AND dose=0.5
+                              ORDER BY drug,model""",
+            [str(path)],
+        )
+        profiles = defaultdict(dict)
+        plates = {}
+        while batch := rows.fetchmany(64):
+            for drug, plate, model, vector in batch:
+                if drug_rows[drug]["moa_fine"].strip().lower() in {"", "unclear", "unknown", "na"}:
+                    continue
+                if model in profiles[drug] or plates.setdefault(drug, plate) != plate:
+                    raise ValueError("중복 프로파일 또는 주 plate 불일치")
+                v = np.asarray(vector, dtype=float)
+                centered = v - v.mean()
+                norm = np.linalg.norm(centered)
+                profiles[drug][model] = centered / norm if norm and np.ptp(v) > 0 else None
+    chosen = {}
+    for name in sorted(profiles):
+        row = drug_rows[name]
+        p = row["parent_chembl_id"]
+        key = (bool(p), p or name)
+        priority = (not (p and p == row["molecule_chembl_id"]), name)
+        if key not in chosen or priority < chosen[key]:
+            chosen[key] = priority
+    scores = []
+    for a, b in combinations(sorted(name for _, name in chosen.values()), 2):
+        if plates[a] == plates[b]:
+            continue
+        values = [
+            np.dot(profiles[a][m], profiles[b][m])
+            for m in sorted(profiles[a].keys() & profiles[b].keys())
+            if profiles[a][m] is not None and profiles[b][m] is not None
+        ]
+        if len(values) >= 20:
+            scores.append((a, b, len(values), float(np.median(values))))
+    return scores, plates
+
+
+def control_test(scores, plates, labels):
+    drugs = sorted({name for a, b, _, _ in scores for name in (a, b)})
+    ids = {name: i for i, name in enumerate(drugs)}
+    left = np.array([ids[a] for a, _, _, _ in scores], dtype=int)
+    right = np.array([ids[b] for _, b, _, _ in scores], dtype=int)
+    values = np.array([v for _, _, _, v in scores])
+    label = np.array([labels[d] for d in drugs])
+
+    def compare(assign):
+        same = assign[left] == assign[right]
+        n = int(same.sum())
+        k = len(set(assign[left[same]]))
+        delta = (
+            float(np.median(values[same]) - np.median(values[~same])) if k >= 2 and n < len(values) else None
+        )
+        return n, k, delta
+
+    n, k, delta = compare(label)
+    result = dict(same_pairs=n, other_pairs=len(scores) - n, same_classes=k, difference=delta)
+    if delta is None:
+        return dict(result, reason="insufficient_moa_pairs", status="indeterminate")
+    exact, draws = permutations(label, np.array([plates[d] for d in drugs]))
+    stats = permutation_result(delta, [compare(p)[2] for p in draws], exact)
+    status = "indeterminate" if stats["reason"] else ("pass" if delta > 0 and stats["p"] <= 0.05 else "fail")
+    return dict(result, **stats, status=status)
+
+
+def build_controls(
+    config=Path("config"), derived=Path("data/derived/profiles"), tables=Path("results/tables")
+):
+    (qc,) = read_tsv(tables / "qc.tsv")
+    scores = []
+    if qc["status"] == "profiles_ready":
+        drugs = read_tsv(config / "drug_targets.tsv")
+        scores, plates = pair_scores(derived / "vectors.parquet", drugs)
+        result = control_test(scores, plates, {r["drug"]: r["moa_fine"] for r in drugs})
+    elif qc["status"] in {"insufficient_genes", "held_at_first_gate"}:
+        result = dict(reason=qc["status"], status="not_run")
+    else:
+        raise ValueError("알 수 없는 프로파일 상태")
+    write_tsv(tables / "control_pairs.tsv", PAIR_FIELDS, scores)
+    write_tsv(tables / "positive_control.tsv", CONTROL_FIELDS, [[result.get(k) for k in CONTROL_FIELDS]])
+    return result

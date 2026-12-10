@@ -34,3 +34,7 @@ gate:
 .PHONY: profiles
 profiles: gate
 	uv run --locked python scripts/03_profiles.py
+
+.PHONY: controls
+controls: profiles
+	uv run --locked python scripts/04_controls.py

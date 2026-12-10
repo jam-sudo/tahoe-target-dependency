@@ -46,3 +46,7 @@ h1: controls
 .PHONY: report
 report: h1
 	uv run --locked python scripts/06_report.py
+
+.PHONY: reproduce
+reproduce:
+	uv run --locked python scripts/reproduce.py

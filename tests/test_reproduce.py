@@ -1,8 +1,11 @@
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
+from PIL import Image
 
-from reproduce import compare_table, frozen_inputs, replay
+from reproduce import compare_figure, compare_table, frozen_inputs, replay
 
 
 def test_compare_table_matches_keys_and_preserves_missing_values(tmp_path):
@@ -15,16 +18,55 @@ def test_compare_table_matches_keys_and_preserves_missing_values(tmp_path):
         "A\t20\t0.5\nB\t19\t0\n",
         "A\t20\t0.5\nA\t20\t0.5\n",
         "A\t20\t0.5\nB\t20\t\n",
+        "A\t20\tnan\nB\t19\t\n",
     ):
         b.write_text("drug\tmodels\trho\n" + text)
         with pytest.raises(ValueError):
             compare_table(a, b)
 
 
+def test_compact_input_change_stops_replay(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    table = root / "results/exploratory/inputs/dependencies.tsv"
+    read = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda path: read(path) + (b"\n" if path == table else b""))
+    with pytest.raises(ValueError, match="탐색 분석 입력 불일치"):
+        frozen_inputs(root, tmp_path)
+
+
+def test_figure_comparison_checks_pixels_and_resolution(tmp_path):
+    a, b = tmp_path / "saved.png", tmp_path / "new.png"
+    fig = Image.new("RGBA", (40, 20), "white")
+    fig.save(a, dpi=(600, 600), compress_level=0)
+    fig.save(b, dpi=(600, 600), compress_level=9)
+    assert a.read_bytes() != b.read_bytes()
+    compare_figure(a, b)
+    fig.save(b, dpi=(300, 300))
+    with pytest.raises(ValueError, match="그림 불일치"):
+        compare_figure(a, b)
+    fig.putpixel((1, 1), (0, 0, 0, 255))
+    fig.save(b, dpi=(600, 600))
+    with pytest.raises(ValueError, match="그림 불일치"):
+        compare_figure(a, b)
+
+
+def test_report_links_reach_local_outputs_and_sections():
+    root = Path(__file__).resolve().parents[1]
+    for page in (root / "README.md", root / "results/exploratory/README.md"):
+        for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            url = urlsplit(link)
+            if url.scheme:
+                continue
+            target = page.parent / url.path if url.path else page
+            assert target.exists(), link
+            if url.fragment:
+                titles = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.MULTILINE)
+                assert url.fragment in {s.lower().replace(" ", "-") for s in titles}, link
+
+
 def test_frozen_cohort_replays_without_local_data(tmp_path):
     root = Path(__file__).resolve().parents[1]
     frozen_inputs(root, tmp_path)
-    # No expression inputs are needed for the registered stopping decision.
     with pytest.MonkeyPatch.context() as patch:
         original = Path.is_dir
         patch.setattr(Path, "is_dir", lambda path: False if path == root / "data/raw" else original(path))

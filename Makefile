@@ -47,11 +47,13 @@ h1: controls
 report: h1
 	uv run --locked python scripts/06_report.py
 
-.PHONY: reproduce
+.PHONY: reproduce reproduce-full explore
 reproduce:
-	uv run --locked python scripts/reproduce.py
+	OPENBLAS_NUM_THREADS=1 uv run --locked python -u scripts/reproduce.py
 
-.PHONY: explore
-explore:
+reproduce-full:
+	OPENBLAS_NUM_THREADS=1 uv run --locked python -u scripts/reproduce.py --full
+
+explore: h1
 	OPENBLAS_NUM_THREADS=1 uv run --locked python -u scripts/explore.py
-	uv run --locked python scripts/exploratory_figure.py
+	uv run --locked python scripts/06_report.py

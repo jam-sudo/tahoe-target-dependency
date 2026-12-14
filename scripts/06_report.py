@@ -128,43 +128,32 @@ def build_report():
     method_notes = " ".join(r["finding"] for r in methods if r["status"] == "confirmed" and r.get("finding"))
     if method_notes:
         method_notes += f" [배포팀 답변]({methods[0]['source']})\n\n"
-    text = f"""# Tahoe 약물 반응과 표적 의존성
+    folder = Path("results/exploratory")
+    if (
+        h1["first_unmet_stage"] == "cohort"
+        and set(h1["reason"].split("|")) == {"unconfirmed_de_method", "insufficient_parents"}
+        and h1["unconfirmed_methods"] == "unshrunk_coefficient_and_se"
+        and (folder / "summary.tsv").exists()
+    ):
+        from exploratory_figure import draw
+        from portfolio import report
 
-CRISPRi 브리지 연구에서 다룬 질문을 약물 처리로 옮겼다. 같은 약물을 0.5 µM로 처리했을 때, 표적 유전자에 더 의존하는 암세포주에서 전사체 반응이 더 큰가?
+        text = report(folder, h1, flow, drugs, panel)
+        draw(folder)
+    else:
+        text = f"""# 약물 표적 의존성과 전사체 반응
 
-{decision} [판정표](results/tables/h1.tsv) · [사전등록 원본](https://github.com/jam-sudo/TahoeProject/tree/preregistration-original)
+같은 약물을 0.5 µM로 처리했을 때, 표적 유전자에 더 의존하는 암세포주에서 전사체 반응이 더 큰지 살폈다.
 
-0.5 µM 실자료로 수행한 후속 탐색 검정의 약물별 상관과 단측 p값은 [탐색 보고서](results/exploratory/README.md)에 정리했다.
-
-## 코호트
+{decision} [판정표](results/tables/h1.tsv) · [사전등록](PREREGISTRATION.md)
 
 | 선정 단계 | 수 |
 | --- | ---: |
 {flow}
 
-Tahoe-100M 처리 키를 DepMap 24Q4 Public v1과 모델 ID로 연결했다. 최종 패널은 {len(panel)}개 세포주, {len(set(r["lineage"] for r in panel))}개 계통이다. 적격 모화합물이 가리키는 고유 표적은 {h1["cohort_targets"]}개다. ChEMBL 37에서 같은 사람 단백질 하나에 대한 억제·길항 작용이 확인되고 Tahoe 표적과 일치하는 약물만 채택했다. 같은 모화합물의 제형은 한 번만 셌다. [처리별 판정](config/drug_targets.tsv) · [모델 패널](config/panel.tsv) · [작용 근거](results/tables/mechanism_evidence.tsv)
+패널은 {len(panel)}개 세포주, {len({r["lineage"] for r in panel})}개 계통이다. 적격 모화합물의 고유 표적은 {h1["cohort_targets"]}개다.
 
-## 분석과 해석
-
-표적 의존성 X는 DepMap Chronos gene effect의 부호를 뒤집은 값이다. 등록한 반응 Y는 고정 유전자들의 log2 변화량에서 추정 오차의 기여를 제곱합 단위로 빼고, 처리·대조 세포 수와 같은 세포주의 다른 약물에 대한 평균 반응을 보정한 값이다. H1의 단위는 한 약물 안의 세포주 비교다. [분석 기준](PREREGISTRATION.md)
-
-{method_notes}{analysis}여러 세포주가 같은 well에서 약물에 노출되므로 well 환경을 공유한다. 살아남아 측정된 세포의 구성과 약물의 다른 표적에 대한 작용도 전사체 변화를 바꿀 수 있다. 따라서 이 설계에서 세포주별 상관을 약물 감수성이나 표적의 인과 효과로 해석할 수 없다. [공유 well 효과 분석](https://arxiv.org/abs/2611.01604)
-
-Tahoe 원 논문과 Shen의 분석은 약물에 따른 전사체 반응과 농도별 패턴을 다뤘다. FORGE는 유전자 의존성과 약물 감수성(IC₅₀)을 함께 모델링했다. 여기서 다룬 비교는 동일 약물 내 표적 의존성과 전사체 반응 크기의 연관성이다. [Tahoe-100M](https://www.sciencedirect.com/science/article/pii/S0092867426010081) · [Shen](https://doi.org/10.21203/rs.3.rs-10448056/v2) · [FORGE](https://www.nature.com/articles/s41467-026-73977-2)
-
-## 재현
-
-Python 3.12, uv, Git, Make를 사용한다. 전체 Git 이력과 `preregistration-original` 태그가 있는 체크아웃에서 실행한다. 태그가 없으면 `git fetch origin tag preregistration-original`로 가져온다.
-
-```sh
-uv sync --locked --group curation
-make test
-make reproduce
-```
-
-`make reproduce`는 사전등록 문서와 고정 설정표를 Git 원본과 대조하고, 빈 임시 디렉터리에서 판정표부터 보고서까지 재생성해 저장된 결과와 비교한다. 코호트 선정 단계에서 보류된 실행은 DE 반응값을 내려받을 필요가 없다. `make report`는 현재 설정으로 결과표와 이 문서를 갱신한다.
-
-코호트 자체를 다시 구축하려면 `make manifest`와 `make targets`를 차례로 실행한다. Tahoe DE 키 전수 확인은 캐시가 없을 때 약 88.9 GB를 읽는다. 원본 파일의 버전·체크섬과 화학 자료 조회 기록은 별도 표에 있다. 화학 큐레이션을 다시 수행하려면 보관한 조회 응답이나 체크섬이 일치하는 ChEMBL 37·PubChem 자료가 필요하다. [Tahoe·DepMap 입력](config/sources.tsv) · [ChEMBL·PubChem 조회](config/chemistry_sources.tsv) · [DE 방법 근거](config/de_methods.tsv)
+{method_notes}{analysis}분석 단위는 한 약물 안의 세포주 비교다. 같은 well의 세포주들이 환경을 공유하므로 이 결과로 약물 감수성이나 표적의 인과 효과를 판단할 수 없다.
 """
     figs = Path("results/figures")
     figs.mkdir(parents=True, exist_ok=True)

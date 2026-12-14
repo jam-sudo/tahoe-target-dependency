@@ -1,12 +1,43 @@
-# Tahoe 약물 반응과 표적 의존성
+# 약물 표적 의존성과 전사체 반응
 
-CRISPRi 브리지 연구에서 다룬 질문을 약물 처리로 옮겼다. 같은 약물을 0.5 µM로 처리했을 때, 표적 유전자에 더 의존하는 암세포주에서 전사체 반응이 더 큰가?
+**같은 약물을 같은 농도로 처리하면, 표적 유전자에 더 의존하는 암세포주에서 전사체가 더 크게 변할까?**
 
-**H1 판정 보류.** 최초 중단 단계는 코호트 선정이다. 적격 모화합물 26개가 사전등록 하한 30개에 미달했다. 공개 DE 표의 계수와 표준오차도 등록 기준을 충족하는지 확인할 수 없었다. 배포팀은 분산 축소를 설명했지만, log2FoldChange가 미축소 계수이고 lfcSE가 그 계수의 표준오차인지 명시하지 않았다. 사전등록 절차에서는 실자료 반응 추출, 양성 대조, H1 순열검정과 세 농도 비교를 실행하지 않아 T와 p가 결측이다. [판정표](results/tables/h1.tsv) · [사전등록 원본](https://github.com/jam-sudo/TahoeProject/tree/preregistration-original)
+나는 CRISPRi 연구에서 다룬 질문을 약물 처리 자료로 옮겼다. [Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M)에서 약물 처리군과 DMSO 대조군의 유전자별 발현 차이를, [DepMap 24Q4](https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248/1)에서 Chronos 유전자 효과 점수를 가져왔다. 두 자료를 세포주 ID로 연결한 뒤, 약물마다 표적 의존성과 반응 크기의 순위가 얼마나 일치하는지 계산했다.
 
-0.5 µM 실자료로 수행한 후속 탐색 검정의 약물별 상관과 단측 p값은 [탐색 보고서](results/exploratory/README.md)에 정리했다.
+**사전등록한 가설의 판정은 보류했다.** 적격 모화합물이 26개로 사전에 정한 하한 30개에 못 미쳤다. 공개된 log₂ 변화량이 미축소 계수인지, 표준오차가 그 계수에 대응하는지도 확인할 수 없었다. 나는 코호트 선정 단계에서 확증 분석을 멈추고 [H1 판정표](results/tables/h1.tsv)의 통계량과 p값을 비워 뒀다.
 
-## 코호트
+**후속 탐색에서 일관된 양의 관계를 확인하지 못했다.** 0.5 µM에서 약물 25개, 표적 17개, 세포주 37개가 남았다. 약물·세포주 조합 916개에서 구한 **약물별 Spearman ρ의 중앙값은 0.031**이었다. 같은 암 계통 안에서 의존성 점수를 세포주 단위로 섞어 검정했다(단측 **p = 0.268**).
+
+[사전등록](PREREGISTRATION.md) · [탐색 보고서](results/exploratory/README.md) · [약물별 상관](results/exploratory/drug_rho_L.tsv) · [재현 방법](#재현)
+
+![약물별 표적 의존성과 전사체 반응의 순위상관, 계통 내 순열분포와 표본 구성에 따른 변동](results/exploratory/association.png)
+
+*왼쪽은 약물별 상관이다. 빨간 점은 발현 변화 벡터의 길이(L), 마름모는 표준오차를 반영한 길이(R)로 계산했다. 오른쪽 위는 계통 내 순열분포다. 아래의 점과 선은 표적과 세포주를 다시 뽑았을 때 추정치의 중앙값과 가운데 95%를 나타낸다.*
+
+## 같은 표적에서도 방향이 갈렸다
+
+*EGFR*을 표적으로 하는 약물 5개에서 ρ는 Simotinib의 −0.320부터 Almonertinib (hydrochloride)의 0.242까지였다. 나는 약물이 많은 표적에 결과가 좌우되는지 확인하려고 표적별 중앙값을 먼저 구했다. 표적마다 한 표를 주면 전체 중앙값은 0.048이었다.
+
+| 내가 확인한 질문 | 결과 |
+| --- | --- |
+| 세포 수와 다른 약물에 대한 반응을 보정하면? | 의존성과 L의 상관 중앙값은 −0.086에서 0.031로 바뀌었다. |
+| 다른 plate에서 같은 처리를 반복하면? | 20개 처리에서 발현 패턴의 상관 중앙값은 0.018, 세포 수 보정 후 반응 크기의 순위상관 중앙값은 0.523이었다. |
+| 같은 작용기전의 약물은 발현 패턴이 더 비슷했나? | 유사도 중앙값은 같은 기전 0.211, 다른 기전 0.219였다. 양성 대조는 통과하지 못했다(단측 p = 0.362). |
+| 표적과 세포주를 함께 다시 뽑으면? | 10,000회 복원추출했을 때 ρ 중앙값의 가운데 95%가 −0.103∼0.160 범위에 들었다. |
+| 작은 신호도 검출할 수 있나? | 모든 약물에서 계통 내 의존성이 1표준편차 높을 때 보정한 L이 0.10표준편차 커진다고 가정하면 모의 검출률은 64.55%였다. |
+
+반복 측정이 있는 제형은 표적 분석에 쓴 25개 중 3개뿐이었다. 양성 대조도 통과하지 못해, 작은 상관이 실제로 약한 관계를 반영하는지 측정의 한계에서 비롯됐는지 구분하기 어렵다. 나는 이 결과로 약물 감수성이나 표적의 인과 효과를 판단하지 않았다.
+
+[반복 측정](results/exploratory/README.md#반복-측정) · [양성 대조](results/exploratory/README.md#양성-대조) · [보정과 표본 구성](results/exploratory/README.md#보정과-표본-구성) · [모의 검정력](results/exploratory/README.md#모의-검정력)
+
+## 분석 설계
+
+1. **세포주를 고정했다.** DuckDB로 차등발현 파일 1,026개의 처리 키를 전수 확인했다. DepMap 모델 ID와 계통이 확인된 38개 세포주, 11개 계통을 기준으로 의존성의 변이를 계산했다.
+2. **제형과 표적을 대조했다.** PubChem과 ChEMBL 37에서 화합물 구조와 염을 확인했다. 사람 단백질 하나를 억제하거나 길항하고 그 표적이 Tahoe의 단일 표적과 일치하는 약물만 남겼다. 같은 모화합물의 여러 제형은 한 번만 셌다.
+3. **약물 안에서 비교했다.** Chronos gene effect의 부호를 뒤집어 의존성을 정의했다. 유전자 1,000개를 고정해 log₂ 변화량 벡터의 길이(L)를 구했다. 처리·대조 세포 수와 같은 세포주의 다른 약물에 대한 평균 반응을 보정한 뒤 약물별 순위상관을 구했다.
+
+<details>
+<summary>처리명 379개에서 모화합물 26개를 선정한 과정</summary>
 
 | 선정 단계 | 수 |
 | --- | ---: |
@@ -17,21 +48,15 @@ CRISPRi 브리지 연구에서 다룬 질문을 약물 처리로 옮겼다. 같�
 | 작용과 표적이 일치하는 적격 제형 | 28 |
 | 중복 제형을 합친 모화합물 | 26 |
 
-Tahoe-100M 처리 키를 DepMap 24Q4 Public v1과 모델 ID로 연결했다. 최종 패널은 38개 세포주, 11개 계통이다. 적격 모화합물이 가리키는 고유 표적은 17개다. ChEMBL 37에서 같은 사람 단백질 하나에 대한 억제·길항 작용이 확인되고 Tahoe 표적과 일치하는 약물만 채택했다. 같은 모화합물의 제형은 한 번만 셌다. [처리별 판정](config/drug_targets.tsv) · [모델 패널](config/panel.tsv) · [작용 근거](results/tables/mechanism_evidence.tsv)
+[처리별 판정](config/drug_targets.tsv) · [표적 근거](results/tables/mechanism_evidence.tsv) · [세포주 패널](config/panel.tsv) · [배포팀의 분석 방법 답변](https://huggingface.co/datasets/tahoebio/Tahoe-100M/discussions/7#6b15ac60f45ac76aa002939c)
 
-## 분석과 해석
+</details>
 
-표적 의존성 X는 DepMap Chronos gene effect의 부호를 뒤집은 값이다. 등록한 반응 Y는 고정 유전자들의 log2 변화량에서 추정 오차의 기여를 제곱합 단위로 빼고, 처리·대조 세포 수와 같은 세포주의 다른 약물에 대한 평균 반응을 보정한 값이다. H1의 단위는 한 약물 안의 세포주 비교다. [분석 기준](PREREGISTRATION.md)
-
-동일 세포주·plate의 DMSO 두 well을 합쳐 같은 plate의 약물·농도와 비교했다. 처리·대조의 합산 카운트에서 각각 3개의 다항 가상 반복을 뽑았다. 표준오차의 범위는 관측 카운트의 재표집이며 well 간 변동은 추정하지 않는다. [배포팀 답변](https://huggingface.co/datasets/tahoebio/Tahoe-100M/discussions/7#6b15ac60f45ac76aa002939c)
-
-여러 세포주가 같은 well에서 약물에 노출되므로 well 환경을 공유한다. 살아남아 측정된 세포의 구성과 약물의 다른 표적에 대한 작용도 전사체 변화를 바꿀 수 있다. 따라서 이 설계에서 세포주별 상관을 약물 감수성이나 표적의 인과 효과로 해석할 수 없다. [공유 well 효과 분석](https://arxiv.org/abs/2611.01604)
-
-Tahoe 원 논문과 Shen의 분석은 약물에 따른 전사체 반응과 농도별 패턴을 다뤘다. FORGE는 유전자 의존성과 약물 감수성(IC₅₀)을 함께 모델링했다. 여기서 다룬 비교는 동일 약물 내 표적 의존성과 전사체 반응 크기의 연관성이다. [Tahoe-100M](https://www.sciencedirect.com/science/article/pii/S0092867426010081) · [Shen](https://doi.org/10.21203/rs.3.rs-10448056/v2) · [FORGE](https://www.nature.com/articles/s41467-026-73977-2)
+[세포주 매칭](scripts/panel.py) · [반응 크기 보정](scripts/responses.py) · [순열검정](scripts/hypothesis.py) · [반복 측정](scripts/repeatability.py) · [복원추출과 모의실험](scripts/resampling.py)
 
 ## 재현
 
-Python 3.12, uv, Git, Make를 사용한다. 전체 Git 이력과 `preregistration-original` 태그가 있는 체크아웃에서 실행한다. 태그가 없으면 `git fetch origin tag preregistration-original`로 가져온다.
+Python 3.12, uv, Git, Make를 사용했다. 전체 이력과 [사전등록 원본](https://github.com/jam-sudo/TahoeProject/blob/preregistration-original/PREREGISTRATION.md)이 있는 저장소에서 실행한다. 태그가 빠졌다면 `git fetch origin tag preregistration-original`로 가져온다.
 
 ```sh
 uv sync --locked --group curation
@@ -39,6 +64,6 @@ make test
 make reproduce
 ```
 
-`make reproduce`는 사전등록 문서와 고정 설정표를 Git 원본과 대조하고, 빈 임시 디렉터리에서 판정표부터 보고서까지 재생성해 저장된 결과와 비교한다. 코호트 선정 단계에서 보류된 실행은 DE 반응값을 내려받을 필요가 없다. `make report`는 현재 설정으로 결과표와 이 문서를 갱신한다.
+`make reproduce`는 고정한 코호트와 [분석 입력표](results/exploratory/inputs)로 사전등록 판정, 탐색 결과, 그림과 두 보고서를 임시 폴더에서 재생성해 저장본과 비교한다. 원자료를 다시 내려받을 필요는 없다.
 
-코호트 자체를 다시 구축하려면 `make manifest`와 `make targets`를 차례로 실행한다. Tahoe DE 키 전수 확인은 캐시가 없을 때 약 88.9 GB를 읽는다. 원본 파일의 버전·체크섬과 화학 자료 조회 기록은 별도 표에 있다. 화학 큐레이션을 다시 수행하려면 보관한 조회 응답이나 체크섬이 일치하는 ChEMBL 37·PubChem 자료가 필요하다. [Tahoe·DepMap 입력](config/sources.tsv) · [ChEMBL·PubChem 조회](config/chemistry_sources.tsv) · [DE 방법 근거](config/de_methods.tsv)
+[원자료부터 재현하는 방법](results/exploratory/README.md#재현) · [입력과 체크섬](config/sources.tsv) · [첫 탐색 설계](results/exploratory/METHOD.md) · [후속 점검 기준](results/exploratory/FOLLOWUP.md)

@@ -285,6 +285,7 @@ dependencies = [
     { name = "duckdb" },
     { name = "matplotlib" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "scipy" },
 ]
 
@@ -301,6 +302,7 @@ requires-dist = [
     { name = "duckdb" },
     { name = "matplotlib" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "scipy" },
 ]
 

@@ -26,6 +26,16 @@ def distinct_orders(values):
         yield order.copy()
 
 
+def random_orders(values, strata, size, seed):
+    rng = np.random.Generator(np.random.PCG64(seed))
+    blocks = [np.flatnonzero(strata == key) for key in sorted(set(strata))]
+    for _ in range(size):
+        perm = values.copy()
+        for b in blocks:
+            perm[b] = rng.permutation(values[b])
+        yield perm
+
+
 def permutations(values, strata):
     blocks = [np.flatnonzero(strata == key) for key in sorted(set(strata))]
     n = prod(factorial(len(b)) // prod(factorial(k) for k in Counter(values[b]).values()) for b in blocks)
@@ -39,12 +49,7 @@ def permutations(values, strata):
                     perm[b] = order
                 yield perm
         else:
-            rng = np.random.Generator(np.random.PCG64(SEED))
-            for _ in range(MAX_EXACT - 1):
-                perm = values.copy()
-                for b in blocks:
-                    perm[b] = rng.permutation(values[b])
-                yield perm
+            yield from random_orders(values, strata, MAX_EXACT - 1, SEED)
 
     return exact, draws()
 

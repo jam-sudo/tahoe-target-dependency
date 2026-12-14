@@ -9,7 +9,7 @@ from inputs import download, temporary_path, verify, write_tsv
 from plates import DOSES
 
 
-def selected_plates(rows):
+def selected_plates(rows, *, all_repeats=False):
     selected = set()
     repeat_wells = {}
     for row in rows:
@@ -17,11 +17,11 @@ def selected_plates(rows):
         plate = int(row["plate"])
         if row["decision"] == "selected":
             selected.add((*key, plate))
-        if plate in (6, 14) and int(row["n_wells"]) == 1:
+        if (all_repeats or plate in (6, 14)) and int(row["n_wells"]) == 1:
             repeat_wells.setdefault(key, set()).add(plate)
     if len({(drug, dose) for drug, dose, _ in selected}) != len(selected):
         raise ValueError("약물·농도별 주 plate 중복")
-    repeated = {(*key, p) for key, wells in repeat_wells.items() if wells == {6, 14} for p in wells}
+    repeated = {(*key, p) for key, wells in repeat_wells.items() if len(wells) > 1 for p in wells}
     return [(*key, key in selected, key in repeated) for key in sorted(selected | repeated)]
 
 
@@ -57,9 +57,9 @@ def projection_profile(con, directory, enabled):
             con.execute("PRAGMA disable_profiling")
 
 
-def project_shards(con, shards, plates, models, directory):
+def project_shards(con, shards, plates, models, directory, *, all_repeats=False):
     model_ids = sorted(models)
-    plate_rows = selected_plates(plates)
+    plate_rows = selected_plates(plates, all_repeats=all_repeats)
     if len(model_ids) != len(set(model_ids)) or not model_ids or not plate_rows:
         raise ValueError("모델·plate 설정 오류")
     if not shards or len({r["path"] for r in shards}) != len(shards):

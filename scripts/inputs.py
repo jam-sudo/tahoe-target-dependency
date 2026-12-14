@@ -13,6 +13,17 @@ def read_tsv(path):
         return list(csv.DictReader(file, delimiter="\t"))
 
 
+def index_rows(rows, *fields):
+    indexed = {}
+    for row in rows:
+        values = tuple(row[f] for f in fields)
+        key = values[0] if len(fields) == 1 else values
+        if any(v in ("", None) for v in values) or key in indexed:
+            raise ValueError(f"키 누락 또는 중복: {fields} {key}")
+        indexed[key] = row
+    return indexed
+
+
 def sources():
     return read_tsv("config/sources.tsv")
 

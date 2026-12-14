@@ -20,6 +20,16 @@ def test_repeat_qc_needs_two_single_wells():
     assert selected_plates([plate(6), plate(14, "replicate_plate", 2)]) == [("X", 0.05, 6, True, False)]
 
 
+def test_extra_plates_are_only_used_for_the_follow_up():
+    rows = [plate(2), plate(8, "higher_plate"), plate(13, "higher_plate"), plate(11, "multiple_wells", 2)]
+    assert selected_plates(rows) == [("X", 0.05, 2, True, False)]
+    assert selected_plates(rows, all_repeats=True) == [
+        ("X", 0.05, 2, True, True),
+        ("X", 0.05, 8, False, True),
+        ("X", 0.05, 13, False, True),
+    ]
+
+
 def test_resume_verified_projection_after_interruption(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     shards = []

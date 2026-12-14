@@ -6,6 +6,11 @@ from scipy.stats import rankdata
 from inputs import write_tsv
 
 
+def median(values):
+    valid = [x for x in values if x is not None]
+    return float(np.median(valid)) if valid else None
+
+
 def correlation(x, y, ranks=False):
     if len(x) < 2 or np.ptp(x) == 0 or np.ptp(y) == 0:
         return None
@@ -14,18 +19,23 @@ def correlation(x, y, ranks=False):
     return float(np.corrcoef(x, y)[0, 1])
 
 
-def adjust_responses(rows, parents, metric="R"):
+def cell_residuals(group, metric, counts=("trt", "ctrl")):
+    y = np.array([r[metric] for r in group])
+    if len(group) < 20 or np.ptp(y) == 0:
+        return None
+    design = np.array([[1.0, *(np.log(r[c]) for c in counts)] for r in group])
+    residuals = y - design @ np.linalg.lstsq(design, y, rcond=None)[0]
+    return residuals if np.ptp(residuals) > 1e-12 else None
+
+
+def adjust_responses(rows, parents, metric="R", counts=("trt", "ctrl")):
     by_drug, backgrounds = defaultdict(list), defaultdict(lambda: defaultdict(list))
     for r in rows:
         by_drug[r["drug"], r["dose"]].append(r)
         r.update(e=None, Y=None, background_parents=None)
     for (drug, dose), group in by_drug.items():
-        y = np.array([r[metric] for r in group])
-        if len(group) < 20 or np.ptp(y) == 0:
-            continue
-        design = np.array([[1.0, np.log(r["trt"]), np.log(r["ctrl"])] for r in group])
-        residuals = y - design @ np.linalg.lstsq(design, y, rcond=None)[0]
-        if np.ptp(residuals) <= 1e-12:
+        residuals = cell_residuals(group, metric, counts)
+        if residuals is None:
             continue
         parent = parents[drug] or drug
         for r, residual in zip(group, residuals, strict=True):

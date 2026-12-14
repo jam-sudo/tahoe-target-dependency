@@ -5,7 +5,7 @@ from pathlib import Path
 import duckdb
 import numpy as np
 
-from inputs import read_tsv, write_tsv
+from inputs import index_rows, read_tsv, write_tsv
 from permutations import permutations, permutation_result
 
 
@@ -26,7 +26,7 @@ CONTROL_FIELDS = (
 
 
 def pair_scores(path, drugs):
-    drug_rows = {r["drug"]: r for r in drugs}
+    drug_rows = index_rows(drugs, "drug")
     with duckdb.connect() as con:
         rows = con.execute(
             """SELECT drug,plate,model,lfc FROM read_parquet(?) WHERE selected AND dose=0.5
@@ -110,3 +110,37 @@ def build_controls(
     write_tsv(tables / "control_pairs.tsv", PAIR_FIELDS, scores)
     write_tsv(tables / "positive_control.tsv", CONTROL_FIELDS, [[result.get(k) for k in CONTROL_FIELDS]])
     return result
+
+
+def control_breakdown(pairs, plates, labels):
+    rows = [
+        (min(plates[a], plates[b]), max(plates[a], plates[b]), labels[a], labels[b], value)
+        for a, b, _, value in pairs
+    ]
+    plate_pairs = sorted({(p, q) for p, q, *_ in rows})
+    classes = sorted({m for _, _, a, b, _ in rows for m in (a, b)})
+
+    def describe(scope, level, group):
+        same, other = [], []
+        for _, _, a, b, value in group:
+            (same if a == b else other).append(value)
+        x = float(np.median(same)) if same else None
+        y = float(np.median(other)) if other else None
+        if not same and not other:
+            status = "no_pairs"
+        elif not same:
+            status = "no_same_pairs"
+        elif not other:
+            status = "no_other_pairs"
+        else:
+            status = "computed"
+        return scope, level, len(same), len(other), x, y, x - y if same and other else None, status
+
+    yield describe("all", "all", rows)
+    for p, q in plate_pairs:
+        yield describe("plate_pair", f"{p}-{q}", (r for r in rows if r[:2] == (p, q)))
+    for m in classes:
+        yield describe("moa", m, (r for r in rows if m in r[2:4]))
+        yield describe("without_moa", m, (r for r in rows if m not in r[2:4]))
+    for p in sorted({v for pair in plate_pairs for v in pair}):
+        yield describe("without_plate", p, (r for r in rows if p not in r[:2]))

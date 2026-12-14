@@ -1,18 +1,22 @@
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 import duckdb
 
-from controls import CONTROL_FIELDS, control_test, pair_scores
-from hypothesis import RHO_FIELDS, dependency_scores, hypothesis_test, primary_pairs, response_values
-from inputs import read_tsv, source_file, write_tsv
+from associations import evaluate
+from controls import PAIR_FIELDS, pair_scores
+from hypothesis import dependency_scores
+from inputs import index_rows, read_tsv, source_file, write_tsv
 from panel import KEY_QUERY, shard_keys
 from plates import dose_um, plate_number
-from profile_shards import project_shards
+from profile_shards import project_shards, selected_plates
 from profiles import de_shards, extract_profiles
-from responses import adjust_responses, build_responses
+from repeatability import comparisons, repeat_scores
+from resampling import estimate
+from responses import magnitudes
 
 DERIVED = Path("data/derived/exploratory")
 OUT = Path("results/exploratory")
@@ -21,7 +25,7 @@ OUT = Path("results/exploratory")
 def collect(batch):
     i, shards, plates, models = batch
     cache = Path("data/derived/key_inventory") / sha256(KEY_QUERY.encode()).hexdigest()
-    chosen = {(r["drug"], int(r["plate"])) for r in plates}
+    chosen = {(d, p) for d, _, p, _, _ in selected_plates(plates, all_repeats=True)}
     needed = []
     for row in shards:
         if (cache / (row["checksum"] + ".json")).is_file():
@@ -37,20 +41,13 @@ def collect(batch):
     if not needed:
         return [], []
     with duckdb.connect(config={"threads": 2, "memory_limit": "2GB"}) as con:
-        return project_shards(con, needed, plates, models, DERIVED / f"shards-{i}")
+        return project_shards(con, needed, plates, models, DERIVED / f"shards-{i}", all_repeats=True)
 
 
-def explore():
-    inputs = read_tsv("config/sources.tsv")
-    drugs = read_tsv("config/drug_targets.tsv")
-    panel = sorted(read_tsv("config/panel.tsv"), key=lambda r: r["model_id"])
-    models = [r["model_id"] for r in panel]
-    plates = [
-        r for r in read_tsv("config/plates.tsv") if float(r["dose_um"]) == 0.5 and r["decision"] == "selected"
-    ]
+def extract(inputs, models):
+    plates = [r for r in read_tsv("config/plates.tsv") if float(r["dose_um"]) == 0.5]
     shards = de_shards(inputs)
     DERIVED.mkdir(parents=True, exist_ok=True)
-    OUT.mkdir(parents=True, exist_ok=True)
     n_workers = min(3, len(shards))
     with ThreadPoolExecutor(max_workers=n_workers) as pool:
         batches = list(
@@ -68,85 +65,110 @@ def explore():
             config={"threads": 4, "memory_limit": "8GB", "preserve_insertion_order": "false"},
         ) as con,
     ):
-        status, n_genes, counts = extract_profiles(
-            con, paths, models, source_file(gene_source), Path(temp), DERIVED, OUT
+        status, n_genes, _ = extract_profiles(
+            con, paths, models, source_file(gene_source), Path(temp), DERIVED, DERIVED
         )
-        write_tsv(OUT / "condition_qc.tsv", ("decision", "conditions"), sorted(counts.items()))
         if status != "profiles_ready":
             raise ValueError(f"{status}: {n_genes} genes")
-        parents = {r["drug"]: r["parent_chembl_id"] for r in drugs}
-        build_responses(con, DERIVED, OUT, parents)
-    evaluate(drugs, panel, inputs)
 
 
-def evaluate(drugs, panel, inputs):
-    pairs, plates = pair_scores(DERIVED / "vectors.parquet", drugs)
-    control = control_test(pairs, plates, {r["drug"]: r["moa_fine"] for r in drugs})
-    write_tsv(OUT / "positive_control.tsv", CONTROL_FIELDS, [[control.get(k) for k in CONTROL_FIELDS]])
-    models = [r["model_id"] for r in panel]
+def save_profiles(derived, folder, parents, models, plates):
+    combos = comparisons(plates)
+    primary = {(d, a) for d, a, _ in combos}
+    secondary = {b for _, _, b in combos}
+    qc = index_rows(read_tsv(derived / "condition_qc.tsv"), "drug", "plate", "model")
+    full = {key for key, row in qc.items() if row["decision"] == "complete"}
+    genes = read_tsv(derived / "genes.tsv")
+    index_rows(genes, "gene")
+    profiles = {}
+    with duckdb.connect() as con:
+        query = con.execute(
+            """SELECT drug,plate,model,lfc,se FROM read_parquet(?)
+               WHERE dose=0.5 ORDER BY model,drug,plate""",
+            [str(derived / "vectors.parquet")],
+        )
+        while batch := query.fetchmany(64):
+            for drug, plate, model, lfc, se in batch:
+                key = (drug, str(plate), model)
+                if key not in full or len(lfc) != len(genes) or len(se) != len(genes):
+                    raise ValueError(f"조건 중복 또는 벡터 길이 불일치: {key}")
+                full.remove(key)
+                L, R, _ = magnitudes(lfc, se)
+                qc[key].update(L=L, R=R)
+                if (drug, plate) in primary or plate in secondary:
+                    profiles[drug, plate, model] = lfc
+    if full:
+        raise ValueError(f"완전 관측 벡터 {len(full)}개 누락")
+    columns = ("drug", "plate", "model", "trt", "ctrl", "L", "R", "decision")
+    write_tsv(
+        folder / "conditions.tsv",
+        columns,
+        ([r.get(k) for k in columns] for r in qc.values() if r["selected"] == "True"),
+    )
+    fields = ("decision", "trt", "ctrl", "L")
+
+    def pairs():
+        for d, a, b, m, same, baseline, n in repeat_scores(combos, models, profiles, parents):
+            values = []
+            for plate in (a, b):
+                r = qc.get((d, str(plate), m), {"decision": "missing_condition"})
+                values.extend(r.get(k) for k in fields)
+            yield d, a, b, m, *values, same, baseline, n
+
+    write_tsv(
+        folder / "repeat_pairs.tsv",
+        (
+            "drug",
+            "plate_a",
+            "plate_b",
+            "model",
+            *(f"{k}_{s}" for s in ("a", "b") for k in fields),
+            "pearson",
+            "other_pearson",
+            "other_parents",
+        ),
+        pairs(),
+    )
+    for name in ("genes.tsv", "gene_qc.tsv"):
+        copyfile(derived / name, folder / name)
+
+
+def save_inputs(derived, folder, inputs, drugs, models):
+    folder.mkdir(parents=True, exist_ok=True)
+    drug_map = index_rows(drugs, "drug")
+    parents = {d: r["parent_chembl_id"] for d, r in drug_map.items()}
+    save_profiles(derived, folder, parents, models, read_tsv("config/plates.tsv"))
+    pairs, _ = pair_scores(derived / "vectors.parquet", drugs)
+    write_tsv(folder / "control_pairs.tsv", PAIR_FIELDS, pairs)
     eligible = [r for r in drugs if r["decision"] == "eligible"]
     (effect,) = [r for r in inputs if r["path"] == "CRISPRGeneEffect.csv"]
     scores = dependency_scores(source_file(effect), models, eligible)
-    responses = [
-        dict(
-            drug=r["drug"],
-            dose=float(r["dose"]),
-            model=r["model"],
-            trt=int(r["trt"]),
-            ctrl=int(r["ctrl"]),
-            L=float(r["L"]),
-            R=float(r["R"]),
-        )
-        for r in read_tsv(DERIVED / "responses.tsv")
-    ]
-    parents = {r["drug"]: r["parent_chembl_id"] for r in drugs}
-    summaries = []
-    for metric in ("L", "R"):
-        adjust_responses(responses, parents, metric)
-        values = response_values(responses, models)
-        pairs, rows = primary_pairs(eligible, values, scores)
-        write_tsv(OUT / f"drug_rho_{metric}.tsv", RHO_FIELDS, rows)
-        points = [
-            (name, models[i], scores[e][i], value)
-            for name, e, mask, y in pairs
-            for i, value in zip(mask, y, strict=True)
-        ]
-        write_tsv(OUT / f"points_{metric}.tsv", ("drug", "model", "dependency", "adjusted_response"), points)
-        if pairs:
-            stats, null = hypothesis_test(pairs, scores, [r["lineage"] for r in panel])
-        else:
-            stats, null = dict(T=None, attempted=0, exceedances=None, p=None, reason="no_evaluable_drugs"), []
-        write_tsv(OUT / f"null_{metric}.tsv", ("draw", "median_rho"), enumerate(null, 1))
-        summaries.append(
-            (
-                metric,
-                len(pairs),
-                len({e for _, e, _, _ in pairs}),
-                len(points),
-                stats["T"],
-                stats["attempted"],
-                stats["exceedances"],
-                stats["p"],
-                stats["reason"] or "computed",
-            )
-        )
     write_tsv(
-        OUT / "summary.tsv",
-        (
-            "metric",
-            "drugs",
-            "targets",
-            "drug_models",
-            "median_rho",
-            "permutations",
-            "exceedances",
-            "one_sided_p",
-            "decision",
-        ),
-        summaries,
+        folder / "dependencies.tsv",
+        ("entrez", "model", "dependency"),
+        ((e, model, value) for e in sorted(scores) for model, value in zip(models, scores[e], strict=True)),
     )
-    print(summaries, flush=True)
+
+
+def explore(folder=OUT):
+    inputs = read_tsv("config/sources.tsv")
+    drugs = read_tsv("config/drug_targets.tsv")
+    models = sorted(index_rows(read_tsv("config/panel.tsv"), "model_id"))
+    extract(inputs, models)
+    save_inputs(DERIVED, folder / "inputs", inputs, drugs, models)
+    evaluate(folder)
+
+
+def rebuild():
+    OUT.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=OUT) as temp:
+        folder = Path(temp)
+        explore(folder)
+        estimate(folder)
+        (OUT / "inputs").mkdir(exist_ok=True)
+        for table in sorted(folder.rglob("*.tsv")):
+            table.replace(OUT / table.relative_to(folder))
 
 
 if __name__ == "__main__":
-    explore()
+    rebuild()

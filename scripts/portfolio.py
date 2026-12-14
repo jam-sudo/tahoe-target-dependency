@@ -1,23 +1,27 @@
 from collections import Counter
+from pathlib import Path
 
-from inputs import index_rows, read_tsv, temporary_path
+from inputs import Row, index_rows, read_tsv, temporary_path
 
 
-def number(value, decimals=3):
+def number(value: str | float, decimals: int = 3) -> str:
     return f"{float(value):.{decimals}f}".replace("-", "−")
 
 
-def interval(row):
-    return f"{number(row['q025'])}∼{number(row['q975'])}"
+def interval(row: Row) -> str:
+    return f"{number(row['q025'])} to {number(row['q975'])}"
 
 
-def coverage(folder, conditions, labels, panel):
+def coverage(
+    folder: Path, conditions: list[Row], labels: dict[str, Row], panel: list[Row]
+) -> tuple[str, str]:
+    """Account for each treatment and model once, including missing combinations."""
     absent = read_tsv(folder / "missing_conditions.tsv")
     pairs = index_rows(conditions + absent, "drug", "model")
     drugs = {d for d, _ in pairs}
     models = index_rows(panel, "model_id")
     if pairs.keys() != {(d, m) for d in drugs for m in models}:
-        raise ValueError("조건표의 세포주가 고정 패널과 다름")
+        raise ValueError("Condition keys do not cover the fixed panel")
     targets = {d for d, row in labels.items() if row["decision"] == "eligible"}
     counts = Counter(r["drug"] for r in conditions if r["decision"] == "complete")
     rows = [
@@ -27,7 +31,7 @@ def coverage(folder, conditions, labels, panel):
     ]
     adjusted = {d: int(r["n_models"]) for d, r in index_rows(rows, "drug").items()}
     if adjusted.keys() != counts.keys() or any(not 0 <= n <= counts[d] for d, n in adjusted.items()):
-        raise ValueError("약물별 보정 전후 관측 수 불일치")
+        raise ValueError("Inconsistent model counts before and after adjustment")
 
     def row(title, group):
         total = len(group) * len(panel)
@@ -36,15 +40,19 @@ def coverage(folder, conditions, labels, panel):
         complete = sum(counts[d] for d in group)
         fitted = sum(adjusted.get(d, 0) for d in group)
         if missing + low + complete != total:
-            raise ValueError(f"조건별 제외 수와 집계가 맞지 않음: {title}")
-        return f"| {title} {len(group)}개 | {total:,} | {missing:,} | {low:,} | {complete:,} | {fitted:,} |"
+            raise ValueError(f"Condition counts do not add up: {title}")
+        return f"| {title} | {total:,} | {missing:,} | {low:,} | {complete:,} | {fitted:,} |"
 
-    rows = [row("전체 처리명", drugs), row("적격 모화합물", targets)]
-    short = [f"{d}({counts[d]}개)" for d in sorted(drugs) if counts[d] < 20]
+    rows = [
+        row(f"All {len(drugs)} treatments", drugs),
+        row(f"{len(targets)} eligible parent{'s' if len(targets) != 1 else ''}", targets),
+    ]
+    short = [f"{d} ({counts[d]})" for d in sorted(drugs) if counts[d] < 20]
     return "\n".join(rows), ", ".join(short)
 
 
-def report(folder, h1, flow, drugs, panel):
+def report(folder: Path, h1: Row, flow: str, drugs: list[Row], panel: list[Row]) -> str:
+    """Write the exploratory report and return the project overview from the same tables."""
     summary = index_rows(read_tsv(folder / "summary.tsv"), "metric")
     main = summary["L"]
     (control,) = read_tsv(folder / "positive_control.tsv")
@@ -61,19 +69,22 @@ def report(folder, h1, flow, drugs, panel):
     labels = index_rows(drugs, "drug")
     conditions = read_tsv(folder / "inputs/conditions.tsv")
     de = index_rows(read_tsv("config/de_methods.tsv"), "criterion")
-    counts = Counter(r["decision"] for r in conditions)
     sample_rows, too_few = coverage(folder, conditions, labels, panel)
     n_lineages = len({r["lineage"] for r in panel})
     n_genes = int(genes["selected"])
-    n_files = sum("pseudobulk_differential_expression" in r["path"] for r in read_tsv("config/sources.tsv"))
+    de_files = [
+        r for r in read_tsv("config/sources.tsv") if "pseudobulk_differential_expression" in r["path"]
+    ]
+    n_files = len(de_files)
+    de_bytes = sum(int(r["bytes"]) for r in de_files)
     base = influence["L", "drug_weighted", "all"]
     rho = {
         m: {r["drug"]: float(r["rho"]) for r in read_tsv(folder / f"drug_rho_{m}.tsv") if r["rho"]}
         for m in ("L", "R")
     }
     egfr = {d: r for d, r in rho["L"].items() if labels[d]["tahoe_targets"] == "EGFR"}
-    first = min(egfr, key=egfr.get)
-    last = max(egfr, key=egfr.get)
+    first = min(egfr, key=lambda drug: egfr[drug])
+    last = max(egfr, key=lambda drug: egfr[drug])
     ctrl = breakdown["all", "all"]
     dna = breakdown["moa", "DNA synthesis/repair inhibitor"]
     omit_dna = breakdown["without_moa", "DNA synthesis/repair inhibitor"]
@@ -84,70 +95,75 @@ def report(folder, h1, flow, drugs, panel):
     raw, full = adjustments["L", "raw"], adjustments["L", "full"]
     source = de["unshrunk_coefficient_and_se"]["source"]
 
-    text = f"""# 약물 표적 의존성과 전사체 반응
+    text = f"""# Drug target dependency and response in Tahoe-100M
 
-**같은 약물을 같은 농도로 처리하면, 표적 유전자에 더 의존하는 암세포주에서 전사체가 더 크게 변할까?**
+[![CI](https://github.com/jam-sudo/tahoe-target-dependency/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/jam-sudo/tahoe-target-dependency/actions/workflows/ci.yml) · [Preregistration](PREREGISTRATION.en.md) · [Exploratory analysis](results/exploratory/README.md) · [Reproduce the results](#reproduce-the-results)
 
-나는 CRISPRi 연구에서 다룬 질문을 약물 처리 자료로 옮겼다. [Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M)에서 약물 처리군과 DMSO 대조군의 유전자별 발현 차이를, [DepMap 24Q4](https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248/1)에서 Chronos 유전자 효과 점수를 가져왔다. 두 자료를 세포주 ID로 연결한 뒤, 약물마다 표적 의존성과 반응 크기의 순위가 얼마나 일치하는지 계산했다.
+**At the same dose of the same drug, do cancer cell lines that depend more on its target show a larger transcriptional response?**
 
-**사전등록한 가설의 판정은 보류했다.** 적격 모화합물이 {h1["cohort_parents"]}개로 사전에 정한 하한 {h1["minimum_parents"]}개에 못 미쳤다. 공개된 log₂ 변화량이 미축소 계수인지, 표준오차가 그 계수에 대응하는지도 확인할 수 없었다. 나는 코호트 선정 단계에서 확증 분석을 멈추고 [H1 판정표](results/tables/h1.tsv)의 통계량과 p값을 비워 뒀다.
+I matched [Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M) drug profiles to [DepMap](https://doi.org/10.25452/figshare.plus.27993248.v1) dependency scores. In [ALIVE](https://jam-sudo.github.io/#alive), I asked when I could trust a predicted CRISPRi response. Here I checked how strongly response size tracked cell count and whether the same treatment gave similar profiles on different plates.
 
-**후속 탐색에서 일관된 양의 관계를 확인하지 못했다.** 0.5 µM에서 약물 {main["drugs"]}개, 표적 {main["targets"]}개, 세포주 {base["models"]}개가 남았다. 약물·세포주 조합 {int(main["drug_models"]):,}개에서 구한 **약물별 Spearman ρ의 중앙값은 {number(main["median_rho"])}**이었다. 같은 암 계통 안에서 의존성 점수를 세포주 단위로 섞어 검정했다(단측 **p = {number(main["one_sided_p"])}**).
+- **[H1 · On hold.](results/tables/h1.tsv)** I preregistered a minimum of {h1["minimum_parents"]} parent compounds. Only {h1["cohort_parents"]} qualified. I also couldn't verify that the published log₂ fold changes were unshrunk estimates with matching standard errors. I stopped at cohort selection, so the test statistic and p-value are blank.
+- **Exploratory analysis · 0.5 µM.** I found little evidence of a consistent positive association. Across {main["drugs"]} drugs, {main["targets"]} targets and {base["models"]} cell lines, the median within-drug Spearman correlation was **ρ = {number(main["median_rho"])}** (one-sided permutation **p = {number(main["one_sided_p"])}**).
 
-[사전등록](PREREGISTRATION.md) · [탐색 보고서](results/exploratory/README.md) · [약물별 상관](results/exploratory/drug_rho_L.tsv) · [재현 방법](#재현)
+![Drug-level correlations, the permutation distribution and the sensitivity of the median to resampling](results/exploratory/association.png)
 
-![약물별 표적 의존성과 전사체 반응의 순위상관, 계통 내 순열분포와 표본 구성에 따른 변동](results/exploratory/association.png)
+*Each row compares two ways of measuring response size. I used the length of the log₂ fold-change vector (L) as my main exploratory measure and adjusted for standard errors in a sensitivity analysis (R). The right panels show the permutation null and the effect of resampling targets and cell lines.*
 
-*왼쪽은 약물별 상관이다. 빨간 점은 발현 변화 벡터의 길이(L), 마름모는 표준오차를 반영한 길이(R)로 계산했다. 오른쪽 위는 계통 내 순열분포다. 아래의 점과 선은 표적과 세포주를 다시 뽑았을 때 추정치의 중앙값과 가운데 95%를 나타낸다.*
+## What the measurements could tell me
 
-## 같은 표적에서도 방향이 갈렸다
-
-*EGFR*을 표적으로 하는 약물 {len(egfr)}개에서 ρ는 {first}의 {number(egfr[first])}부터 {last}의 {number(egfr[last])}까지였다. 나는 약물이 많은 표적에 결과가 좌우되는지 확인하려고 표적별 중앙값을 먼저 구했다. 표적마다 한 표를 주면 전체 중앙값은 {number(influence["L", "target_weighted", "all"]["median_rho"])}이었다.
-
-| 내가 확인한 질문 | 결과 |
+| Check | What I found |
 | --- | --- |
-| 세포 수와 다른 약물에 대한 반응을 보정하면? | 의존성과 L의 상관 중앙값은 {number(raw["median_rho"])}에서 {number(full["median_rho"])}로 바뀌었다. |
-| 다른 plate에서 같은 처리를 반복하면? | {same["drugs"]}개 처리에서 발현 패턴의 상관 중앙값은 {number(same["median_pearson"])}, 세포 수 보정 후 반응 크기의 순위상관 중앙값은 {number(same["median_rho_residual"])}이었다. |
-| 같은 작용기전의 약물은 발현 패턴이 더 비슷했나? | 유사도 중앙값은 같은 기전 {number(ctrl["same_median"])}, 다른 기전 {number(ctrl["other_median"])}였다. 양성 대조는 통과하지 못했다(단측 p = {number(control["p"])}). |
-| 표적과 세포주를 함께 다시 뽑으면? | {int(uncertainty["L", "crossed"]["valid"]):,}회 복원추출했을 때 ρ 중앙값의 가운데 95%가 {interval(uncertainty["L", "crossed"])} 범위에 들었다. |
-| 작은 신호도 검출할 수 있나? | 모든 약물에서 계통 내 의존성이 1표준편차 높을 때 보정한 L이 0.10표준편차 커진다고 가정하면 모의 검출률은 {rates[0.10]:.2%}였다. |
+| [Cell counts](results/exploratory/README.md#cell-counts-and-sample-composition) | After I adjusted for cell counts and responses to other drugs, the median correlation of response size with treated cell count shifted from {number(raw["median_trt_rho"])} to {number(full["median_trt_rho"])}. The correlation with target dependency shifted from {number(raw["median_rho"])} to {number(full["median_rho"])}. |
+| [Repeat wells](results/exploratory/README.md#repeat-wells) | Across {same["drugs"]} repeated treatments, cell lines tended to keep their rank by count-adjusted response size (median ρ = {number(same["median_rho_residual"])}). Gene expression patterns showed little agreement across plates (median r = {number(same["median_pearson"])}). |
+| [Positive control](results/exploratory/README.md#positive-control) | Drugs with the same mechanism had a median profile correlation of {number(ctrl["same_median"])}, compared with {number(ctrl["other_median"])} for different mechanisms. The control failed (one-sided p = {number(control["p"])}). |
+| [Sampling uncertainty](results/exploratory/uncertainty.tsv) | When I resampled targets and cell lines together, the middle 95% of the {int(uncertainty["L", "crossed"]["valid"]):,} estimates ranged from {interval(uncertainty["L", "crossed"])}. |
 
-반복 측정이 있는 제형은 표적 분석에 쓴 {main["drugs"]}개 중 {tested["drugs"]}개뿐이었다. 양성 대조도 통과하지 못해, 작은 상관이 실제로 약한 관계를 반영하는지 측정의 한계에서 비롯됐는지 구분하기 어렵다. 나는 이 결과로 약물 감수성이나 표적의 인과 효과를 판단하지 않았다.
+Even among the {len(egfr)} drugs targeting *EGFR*, ρ ranged from {number(egfr[first])} for {first} to {number(egfr[last])} for {last}. Giving each target equal weight moved the overall median to {number(influence["L", "target_weighted", "all"]["median_rho"])}.
 
-[반복 측정](results/exploratory/README.md#반복-측정) · [양성 대조](results/exploratory/README.md#양성-대조) · [보정과 표본 구성](results/exploratory/README.md#보정과-표본-구성) · [모의 검정력](results/exploratory/README.md#모의-검정력)
+Only {tested["drugs"]} of the {main["drugs"]} drugs in the dependency analysis had repeat wells. With so few repeats and a failed positive control, I can't distinguish a weak association from a signal obscured by measurement noise. I'd prioritize independent wells at the same dose before drawing conclusions about target biology.
 
-## 분석 설계
+## How I made the comparison
 
-1. **세포주를 고정했다.** DuckDB로 차등발현 파일 {n_files:,}개의 처리 키를 전수 확인했다. DepMap 모델 ID와 계통이 확인된 {len(panel)}개 세포주, {n_lineages}개 계통을 기준으로 의존성의 변이를 계산했다.
-2. **제형과 표적을 대조했다.** PubChem과 ChEMBL 37에서 화합물 구조와 염을 확인했다. 사람 단백질 하나를 억제하거나 길항하고 그 표적이 Tahoe의 단일 표적과 일치하는 약물만 남겼다. 같은 모화합물의 여러 제형은 한 번만 셌다.
-3. **약물 안에서 비교했다.** Chronos gene effect의 부호를 뒤집어 의존성을 정의했다. 유전자 {n_genes:,}개를 고정해 log₂ 변화량 벡터의 길이(L)를 구했다. 처리·대조 세포 수와 같은 세포주의 다른 약물에 대한 평균 반응을 보정한 뒤 약물별 순위상관을 구했다.
+In [my CRISPRi analysis](https://github.com/jam-sudo/perturbseq-de-depmap), I compared knockdowns within one cell line. Here I held the drug fixed and compared cell lines.
+
+1. **Match cell lines.** I scanned {n_files:,} differential expression files with DuckDB and matched {len(panel)} models across {n_lineages} lineages to DepMap 24Q4 by model ID.
+2. **Resolve drug targets.** I checked structures and salt forms against PubChem and ChEMBL 37. I kept inhibitors and antagonists with one matching human protein target and counted each parent compound once.
+3. **Compare ranks.** I used negative Chronos gene effect as dependency and measured expression changes over {n_genes:,} fixed genes. For each drug, I ranked cell lines by dependency and adjusted response. I tested the median correlation by shuffling whole DepMap rows within lineage, sharing each shuffle across drugs.
 
 <details>
-<summary>처리명 {len(drugs)}개에서 모화합물 {h1["cohort_parents"]}개를 선정한 과정</summary>
+<summary>How I went from {len(drugs)} treatment names to {int(main["drug_models"]):,} drug–cell line observations</summary>
 
-| 선정 단계 | 수 |
+| Selection step | Count |
 | --- | ---: |
 {flow}
+| Drugs with enough usable profiles for exploration | {main["drugs"]} |
+| Drug–cell line observations | {int(main["drug_models"]):,} |
 
-[처리별 판정](config/drug_targets.tsv) · [표적 근거](results/tables/mechanism_evidence.tsv) · [세포주 패널](config/panel.tsv) · [배포팀의 분석 방법 답변]({source})
+[Drug decisions](config/drug_targets.tsv) · [Target evidence](results/tables/mechanism_evidence.tsv) · [Cell lines](config/panel.tsv) · [Exclusions](results/exploratory/README.md#sample-selection) · [Release team clarification]({source})
 
 </details>
 
-[세포주 매칭](scripts/panel.py) · [반응 크기 보정](scripts/responses.py) · [순열검정](scripts/hypothesis.py) · [반복 측정](scripts/repeatability.py) · [복원추출과 모의실험](scripts/resampling.py)
+[Per-drug results](results/exploratory/drug_rho_L.tsv) · [Power simulations](results/exploratory/README.md#simulated-power) · [Exploratory protocol](results/exploratory/METHOD.en.md) · [Follow-up checks](results/exploratory/FOLLOWUP.en.md)
 
-## 재현
+## Reproduce the results
 
-Python 3.12, uv, Git, Make를 사용했다. 전체 이력과 [사전등록 원본](https://github.com/jam-sudo/TahoeProject/blob/preregistration-original/PREREGISTRATION.md)이 있는 저장소에서 실행한다. 태그가 빠졌다면 `git fetch origin tag preregistration-original`로 가져온다.
+I used Python 3.12, [uv](https://docs.astral.sh/uv/), Git and Make. A full clone includes the history and [original registration](https://github.com/jam-sudo/tahoe-target-dependency/blob/preregistration-original/PREREGISTRATION.md) needed for verification.
 
 ```sh
+git clone https://github.com/jam-sudo/tahoe-target-dependency.git
+cd tahoe-target-dependency
 uv sync --locked --group curation
+make lint
 make test
 make reproduce
 ```
 
-`make reproduce`는 고정한 코호트와 [분석 입력표](results/exploratory/inputs)로 사전등록 판정, 탐색 결과, 그림과 두 보고서를 임시 폴더에서 재생성해 저장본과 비교한다. 원자료를 다시 내려받을 필요는 없다.
+`make reproduce` checks the frozen inputs against Git, then rebuilds the decisions, exploratory tables, figures and both reports in a temporary directory. It compares them with the committed results without downloading the raw data.
 
-[원자료부터 재현하는 방법](results/exploratory/README.md#재현) · [입력과 체크섬](config/sources.tsv) · [첫 탐색 설계](results/exploratory/METHOD.md) · [후속 점검 기준](results/exploratory/FOLLOWUP.md)
+[Full rebuild](results/exploratory/README.md#reproduction) · [Source files and checksums](config/sources.tsv) · [Code guide](scripts/README.md) · [Tests](tests)
+
+I release the code under the [MIT License](LICENSE). [Data sources and terms](results/exploratory/README.md#data-sources-and-terms) apply separately.
 """
 
     def association_row(m, title):
@@ -177,7 +193,7 @@ make reproduce
 
     def span(group, field="difference"):
         values = [float(r[field]) for r in group if r[field]]
-        return f"{number(min(values))}∼{number(max(values))}"
+        return f"{number(min(values))} to {number(max(values))}"
 
     differences = [r for (k, _), r in breakdown.items() if k == "plate_pair"]
     target_drops = [r for (m, k, _), r in influence.items() if m == "L" and k == "without_target"]
@@ -197,147 +213,158 @@ make reproduce
     model_excluded = {r["model_id"] for r in panel} - {r["model"] for r in points}
     power_rows = "\n".join(
         f"| {float(r['beta']):.2f} | {number(r['median_rho'])} | {int(r['detected']):,} | "
-        f"{float(r['rate']):.2%} | {float(r['mc_low']):.1%}∼{float(r['mc_high']):.1%} |"
+        f"{float(r['rate']):.2%} | {float(r['mc_low']):.1%} to {float(r['mc_high']):.1%} |"
         for r in power
     )
-    detail = f"""# 표적 의존성과 전사체 반응의 탐색 분석
+    detail = f"""# Target dependency and response at 0.5 µM
 
-[프로젝트 개요](../../README.md) · [첫 탐색 설계](METHOD.md) · [결과를 본 뒤 정한 점검 기준](FOLLOWUP.md) · [사전등록 판정](../tables/h1.tsv)
+[Project overview](../../README.md) · [Exploratory protocol](METHOD.en.md) · [Follow-up plan](FOLLOWUP.en.md) · [Preregistered decision](../tables/h1.tsv)
 
-사전등록 분석은 코호트 단계에서 멈췄다. H1 검정과 세 농도 비교는 실행하지 않았다. 나는 0.5 µM 후속 탐색에서만 모화합물 {h1["minimum_parents"]}개 하한과 미축소 계수·표준오차 확인 조건을 풀었다. 표준오차가 어떤 계수에 대응하는지 불확실해, 표준오차를 쓰지 않는 반응 크기 L을 주 지표로 정했다. 표준오차를 반영하는 등록식 R은 민감도 분석에만 썼다.
+I stopped the preregistered analysis at cohort selection. I ran neither the confirmatory test nor the three-dose comparison. For this **separate exploratory analysis**, I relaxed two requirements at 0.5 µM only. I allowed fewer than {h1["minimum_parents"]} parent compounds and used the released differential expression estimates despite uncertainty about coefficient shrinkage.
 
-0.5 µM에서 표적에 더 의존하는 세포주일수록 반응이 크다는 일관된 증거는 얻지 못했다. 약물별 상관 중앙값은 L에서 {number(main["median_rho"], 4)}, R에서 {number(summary["R"]["median_rho"], 4)}이었다. 양성 대조도 통과하지 못했다. 이 결과를 본 뒤 반복 측정과 양성 대조를 점검하고, 보정 방법과 표본 구성에 따른 변동, 가정한 신호 크기별 검정력을 살폈다.
+I chose response magnitude **L** because its formula does not use the reported standard errors. I retained the preregistered **R** as a sensitivity analysis. The median within-drug correlation was {number(main["median_rho"], 4)} for L and {number(summary["R"]["median_rho"], 4)} for R. The positive control failed. After seeing these results, I planned the repeatability, adjustment, resampling and power checks below.
 
-## 분석에 남은 표본
+## Sample selection
 
-주 plate를 정한 각 처리명과 세포주 {len(panel)}개를 짝지었다. 원자료에 조합이 없는 경우와 처리군이나 대조군의 세포 수가 50개 미만인 경우를 구분했다. 둘째 행은 첫째 행에서 표적 선정 기준을 통과한 제형만 남긴 결과다.
+I paired each primary treatment with all {len(panel)} cell lines in the fixed panel. I counted missing combinations separately from observations with fewer than 50 treated or control cells. The second row restricts the first to one formulation per eligible parent compound.
 
-| 범위 | 가능한 조합 | 미관측 | 세포 수 미달 | 벡터 완성 | L 보정 완료 |
+| Sample | Possible | Missing | Too few cells | Complete profiles | Adjusted L |
 | --- | ---: | ---: | ---: | ---: | ---: |
 {sample_rows}
 
-- **유전자 선정**에 쓴 {counts["complete"]:,}개 조건 중 95% 이상에서 평균 발현량(`baseMean`)이 10 이상이고 유한한 계수와 양의 유한한 표준오차를 갖는 유전자는 {n_qualify:,}개였다. 발현량 중앙값이 큰 순으로 {n_genes:,}개를 고정했다.
-- **세포 수 회귀**에 필요한 세포주 20개를 확보하지 못한 처리는 {too_few}였다. 이 중 적격 모화합물인 Encorafenib은 관측한 {n_treatment}개 세포주 모두에서 처리군의 세포 수가 50개 미만이었다.
-- **최종 표본**은 약물 {main["drugs"]}개, 표적 {main["targets"]}개, 고유 세포주 {base["models"]}개, 약물·세포주 조합 {int(main["drug_models"]):,}개다. 세포주 {", ".join(sorted(model_excluded))}에서는 세포 수 기준을 통과한 관측이 없었다.
+- **Genes.** I found {n_qualify:,} genes with a finite `baseMean` ≥ 10, a finite log₂ fold change and a positive finite standard error in at least 95% of {int(genes["primary_conditions"]):,} conditions. I kept the {n_genes:,} genes with the highest median expression.
+- **Treatments.** I required 20 cell lines per regression. The treatments below that threshold were {too_few}, with usable cell line counts in parentheses. For Encorafenib, the one eligible parent I lost at this step, all {n_treatment} observed cell lines had fewer than 50 treated cells.
+- **Final sample.** I retained {int(main["drug_models"]):,} observations across {main["drugs"]} drugs, {main["targets"]} targets and {base["models"]} cell lines. No observations for {", ".join(sorted(model_excluded))} passed the cell count threshold.
 
-[미관측 조합](missing_conditions.tsv) · [조건별 세포 수와 제외 사유](inputs/conditions.tsv) · [고정 유전자와 순서](inputs/genes.tsv) · [유전자 선정](gene_qc.tsv) · [반응 보정](response_qc.tsv) · [의존성 점수](inputs/dependencies.tsv)
+[Missing combinations](missing_conditions.tsv) · [Counts and exclusion reasons](inputs/conditions.tsv) · [Gene order](inputs/genes.tsv) · [Gene selection](gene_qc.tsv) · [Response QC](response_qc.tsv) · [Dependencies](inputs/dependencies.tsv)
 
-## 약물 안에서의 순위상관
+## Within-drug associations
 
-약물마다 {min(n_models.values())}∼{max(n_models.values())}개 세포주에서 **X = −Chronos gene effect**와 보정한 반응의 Spearman ρ를 구했다. ρ가 양수이면 표적에 더 의존하는 세포주에서 반응이 큰 경향이 있다. 각 약물에 한 표를 주고 ρ의 중앙값을 검정했다.
+I defined dependency as **X = −Chronos gene effect**. For each drug, I calculated Spearman ρ between X and the adjusted response across {min(n_models.values())} to {max(n_models.values())} cell lines. A positive ρ means that cell lines more dependent on the target tended to show larger responses. I gave each drug equal weight in the median.
 
-| 반응 크기 | 양의 ρ | ρ 중앙값 | 관측값 이상인 순열 | 단측 p |
+| Response | Positive ρ | Median ρ | Permutations ≥ observed | One-sided p |
 | --- | ---: | ---: | ---: | ---: |
-{association_row("L", "L · 주 탐색")}
-{association_row("R", "R · 민감도")}
+{association_row("L", "L · primary exploration")}
+{association_row("R", "R · sensitivity")}
 
-각 유전자 g의 log₂ 변화량을 b, 표준오차를 s로 두었다.
+For gene *g*, I used the published log₂ fold change *b* and standard error *s*.
 
 $$
 L = \\sqrt{{\\sum_g b_g^2}}, \\qquad R = \\sqrt{{\\max(0, \\sum_g b_g^2 - \\sum_g s_g^2)}}
 $$
 
-R이 0으로 절단된 조건은 {int(responses["complete_conditions"]):,}개 중 {responses["clipped"]}개였다. 각 약물에서 L과 R을 각각 처리·대조 세포 수의 자연로그에 회귀했다. 그 잔차에서 같은 세포주의 다른 모화합물에 대한 평균 잔차를 뺐다. 이때 해당 모화합물의 제형은 모두 제외하고 다른 모화합물의 여러 제형은 먼저 평균을 냈다. 회귀에는 세포주 20개 이상, 배경 보정에는 다른 모화합물 20개 이상이 필요하다.
+The correction set R to zero in {responses["clipped"]} of {int(responses["complete_conditions"]):,} complete profiles. For each drug, I regressed L and R separately on the natural logs of the treated and control cell counts. I then subtracted the cell line's mean residual across other parent compounds. I excluded every formulation of the focal parent and averaged the formulations of each remaining parent first. I required at least 20 models per regression and 20 other parents per background estimate.
 
-{n_lineages}개 계통 안에서 패널 {len(panel)}개 모델의 DepMap 행을 {int(main["permutations"]):,}회 섞었다. 각 회차에 모든 약물에 같은 순열을 적용했다. 약물마다 원래 관측된 세포주만 남기고 순위를 다시 매겼다. 단측 p는 관측값 이상인 횟수와 순열 수에 각각 1을 더한 뒤 나눈 값이다.
+I shuffled whole DepMap rows within {n_lineages} lineages across the {len(panel)}-model panel {int(main["permutations"]):,} times. I used the same shuffle for all drugs in a draw, kept each drug's observed cell lines fixed and recomputed their ranks. I added one to both the upper-tail count and the number of permutations when calculating the one-sided p-value.
 
-[검정 요약](summary.tsv) · [L 관측값](points_L.tsv) · [R 관측값](points_R.tsv) · [약물별 L](drug_rho_L.tsv) · [약물별 R](drug_rho_R.tsv) · [L 순열분포](null_L.tsv) · [R 순열분포](null_R.tsv)
+[Summary](summary.tsv) · [L observations](points_L.tsv) · [R observations](points_R.tsv) · [L correlations](drug_rho_L.tsv) · [R correlations](drug_rho_R.tsv) · [L null](null_L.tsv) · [R null](null_R.tsv)
 
-## 반복 측정
+## Repeat wells
 
-사전등록에서 지정한 plate 6과 14 사이에는 0.5 µM 반복이 없었다. 나는 같은 처리명이 다른 plate에도 단일 well로 있는 경우를 찾아, 선정한 주 plate와 나머지 plate를 하나씩 비교했다. 추가 well은 반복 확인에만 썼다. 처리명·plate 쌍·세포주 조합 {n_repeats}개 중 {n_repeats - int(same["valid_pairs"])}개는 한쪽 이상에서 세포 수 기준에 미달했다.
+The registered plate pair, 6 and 14, had no repeats at 0.5 µM. For this follow-up I matched each primary well to every other plate with exactly one well of the same formulation at that dose. I used the extra wells only for this check. Of {n_repeats} possible cell line comparisons, {n_repeats - int(same["matched_pairs"])} fell below the cell count threshold on at least one plate.
 
-![동일 처리와 다른 처리의 발현 패턴 유사도, 반복 plate 간 세포주별 반응 크기 순위](repeats.png)
+![Profile correlations against other drugs on the same comparison plate, and repeatability of response ranks before and after cell count adjustment](repeats.png)
 
-| 범위 | 처리명 | plate 비교 | 유효 쌍 | 패턴 r | 다른 처리 대비 Δr | 크기 ρ | 세포 수 보정 후 ρ |
+| Sample | Treatments | Plate pairs | Valid matches | Profile r | Paired Δr | Raw L ρ | Adjusted L ρ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-{repeat_row(same, "전체")}
-{repeat_row(restricted, "plate 13 제외")}
-{repeat_row(tested, "표적 분석 제형")}
+{repeat_row(same, "All repeats")}
+{repeat_row(restricted, "Without plate 13")}
+{repeat_row(tested, "Dependency analysis")}
 
-**발현 패턴**은 같은 세포주의 두 logFC 벡터 사이의 Pearson r이다. 같은 세포주에서 주 plate의 발현 패턴과 상대 plate의 다른 모화합물들을 비교한 r의 중앙값을 기준으로 삼았다. 같은 모화합물의 여러 제형은 먼저 중앙값으로 묶었다. Δr은 세포주마다 같은 처리의 r에서 비교 기준을 뺀 뒤 집계했다. Δr이 양수인 처리명은 {same["drugs"]}개 중 {same["positive_excess"]}개였다.
+**Profile agreement.** I compared the two log₂ fold-change vectors for the same cell line using Pearson r. As a baseline, I compared the primary vector with other parent compounds on the second plate, taking the median within each parent first. I subtracted this baseline within each cell line before taking the median Δr. The median difference was positive for {same["positive_excess"]} of {same["drugs"]} treatments.
 
-**반응 크기의 일치도**는 공통 세포주에서 L의 순위가 plate 간에 얼마나 유지되는지 나타낸다. 각 plate에서 세포 수를 따로 보정했다. 배경을 공유하는 데서 생길 수 있는 상관을 피하려고 이 비교에서는 다른 약물의 평균을 빼지 않았다. 공통 세포주가 20개 이상인 plate 쌍마다 통계를 구했다. 여러 쌍이 있는 처리명은 쌍별 값의 중앙값으로 한 번만 세고, 마지막으로 처리명 간 중앙값을 구했다.
+**Response ranks.** I compared the ranks of L across shared cell lines, then repeated the comparison after adjusting for cell counts separately on each plate. Subtracting a common background could induce correlation, so I left it out. I required 20 shared cell lines per comparison and took medians first across plate pairs for each treatment, then across treatments.
 
-{same["comparisons"]}개 비교 중 {n_13}개에 plate 13이 들어간다. 특히 표적 분석에 쓴 제형 {tested["drugs"]}개의 반복은 모두 plate {"·".join(map(str, tested_plates))} 조합이었다. plate 13을 빼면 다른 처리명 {restricted["drugs"]}개만 남는다.
+Plate 13 appeared in {n_13} of {same["comparisons"]} comparisons. All {tested["drugs"]} repeat comparisons for drugs in the dependency analysis involved plates {" and ".join(map(str, tested_plates))}. Removing plate 13 left only {restricted["drugs"]} other treatments.
 
-[Huang의 반복 라벨 점검](https://arxiv.org/pdf/2611.01604#page=6)에서도 plate 13의 일치도가 낮았다. 그 연구는 세포주 평균 발현으로 반복 well의 순위를 살폈다. 나는 세포주별로 같은 처리와 다른 처리의 유사도를 비교했다. 이 결과만으로 라벨 오류를 판단하거나 전체 약물의 반복 일치도를 추정하기는 어렵다.
+[Huang's repeat-label analysis](https://arxiv.org/pdf/2611.01604#page=6) also reported low agreement for plate 13. That analysis ranked repeat wells using expression averaged across cell lines. I compared same-drug and other-drug profiles within each cell line. My comparison cannot establish a labeling error or estimate repeatability for the entire screen.
 
-[세포주별 비교와 탈락 사유](inputs/repeat_pairs.tsv) · [plate별 결과](repeat_plates.tsv) · [처리명별 결과](repeat_drugs.tsv) · [반복 요약](repeat_qc.tsv)
+[Cell line matches and exclusions](inputs/repeat_pairs.tsv) · [Plate pairs](repeat_plates.tsv) · [Treatments](repeat_drugs.tsv) · [Repeat summary](repeat_qc.tsv)
 
-## 양성 대조
+## Positive control
 
-Tahoe의 작용기전 분류가 있는 약물 중 서로 다른 plate에서 공통 세포주가 20개 이상인 약물 쌍을 골랐다. 약물 {len(control_drugs)}개에서 {len(pairs):,}쌍을 비교했다. 쌍마다 세포주별 발현 벡터 간 Pearson r의 중앙값을 구했다.
+I expected drugs with the same annotated mechanism to have more similar expression profiles. I used all eligible mechanism labels in Tahoe, including drugs outside the target analysis. I compared {len(pairs):,} cross-plate pairs spanning {len(control_drugs)} drugs. Each pair's score was the median Pearson r across at least 20 shared cell lines.
 
-같은 기전의 쌍은 {control["same_classes"]}개 계열에서 나왔다. 유사도 중앙값은 같은 기전에서 {number(ctrl["same_median"], 4)}, 다른 기전에서 {number(ctrl["other_median"], 4)}이었다. 각 plate 안에서 기전 라벨을 {int(control["valid"]):,}회 섞어 차이를 검정했다(단측 p = {number(control["p"], 4)}).
+The same-mechanism pairs covered {control["same_classes"]} classes. Median similarity was {number(ctrl["same_median"], 4)} for the same mechanism and {number(ctrl["other_median"], 4)} for different mechanisms. I shuffled mechanism labels within plates {int(control["valid"]):,} times (one-sided p = {number(control["p"], 4)}).
 
-| 포함한 쌍 | 같은 기전 | 다른 기전 | 중앙값 차이 |
+| Pairs included | Same mechanism | Different mechanisms | Difference in medians |
 | --- | ---: | ---: | ---: |
-| 전체 | {int(ctrl["same_pairs"]):,} | {int(ctrl["other_pairs"]):,} | {number(ctrl["difference"], 4)} |
-| DNA 합성·복구 억제제가 들어간 쌍 제외 | {int(omit_dna["same_pairs"]):,} | {int(omit_dna["other_pairs"]):,} | {number(omit_dna["difference"], 4)} |
-| plate 13이 들어간 쌍 제외 | {int(omit_13["same_pairs"]):,} | {int(omit_13["other_pairs"]):,} | {number(omit_13["difference"], 4)} |
+| All | {int(ctrl["same_pairs"]):,} | {int(ctrl["other_pairs"]):,} | {number(ctrl["difference"], 4)} |
+| Excluding DNA synthesis or repair inhibitors | {int(omit_dna["same_pairs"]):,} | {int(omit_dna["other_pairs"]):,} | {number(omit_dna["difference"], 4)} |
+| Excluding plate 13 | {int(omit_13["same_pairs"]):,} | {int(omit_13["other_pairs"]):,} | {number(omit_13["difference"], 4)} |
 
-같은 기전 {ctrl["same_pairs"]}쌍 중 {dna["same_pairs"]}쌍({int(dna["same_pairs"]) / int(ctrl["same_pairs"]):.1%})이 DNA 합성·복구 억제제였다. 이 계열을 제외해도 차이는 0에 가까웠다. plate 조합 {len(differences)}개 중 {nonzero}개에서 차이가 양수였다. 한 plate씩 제외한 차이는 {span(r for (k, _), r in breakdown.items() if k == "without_plate")}였다. 어느 한 계열이나 plate가 실패의 원인이라고 특정하기 어렵다. 같은 약물이 여러 쌍에 들어가므로 이 분해에는 별도 검정을 붙이지 않았다.
+DNA synthesis or repair inhibitors accounted for {dna["same_pairs"]} of {ctrl["same_pairs"]} same-mechanism pairs ({int(dna["same_pairs"]) / int(ctrl["same_pairs"]):.1%}). The difference stayed near zero when I removed them. It was positive for {nonzero} of {len(differences)} plate combinations. Leaving out one plate at a time gave differences ranging from {span(r for (k, _), r in breakdown.items() if k == "without_plate")}. I could not attribute the failure to a single class or plate. Since pairs share drugs, I treated this breakdown as descriptive.
 
-[양성 대조 판정](positive_control.tsv) · [약물 쌍별 점수](inputs/control_pairs.tsv) · [기전·plate별 비교와 제외 결과](control_breakdown.tsv)
+[Control result](positive_control.tsv) · [Pair scores](inputs/control_pairs.tsv) · [Results by mechanism and plate](control_breakdown.tsv)
 
-## 보정과 표본 구성
+## Cell counts and sample composition
 
-처리 후 세포 수에는 약물이 생존 세포 구성에 미친 영향이 섞일 수 있다. 같은 {main["drug_models"]}개 관측을 유지하고 보정 방법만 바꿨다. 아래 값은 약물 안에서 각각 구한 순위상관의 중앙값이다.
+The number of cells recovered after treatment can itself reflect a drug response. I varied the adjustment while keeping the same {main["drug_models"]} observations. Each entry is the median of the within-drug Spearman correlations.
 
-| 보정 방법 | 의존성 × L | 의존성 × R | 처리 세포 수 × L | 처리 세포 수 × R |
+| Adjustment | Dependency × L | Dependency × R | Treated cells × L | Treated cells × R |
 | --- | ---: | ---: | ---: | ---: |
-{adjustment_row("raw", "보정 전")}
-{adjustment_row("counts", "처리·대조 세포 수")}
-{adjustment_row("control_background", "대조 세포 수와 배경")}
-{adjustment_row("full", "처리·대조 세포 수와 배경")}
+{adjustment_row("raw", "None")}
+{adjustment_row("counts", "Both cell counts")}
+{adjustment_row("control_background", "Control count and background")}
+{adjustment_row("full", "Both counts and background")}
 
-표적 의존성과 L의 상관 중앙값은 보정에 따라 부호가 바뀌었다. 로그 세포 수에 대한 선형 관계를 제거해도 순위상관이 0이 된다는 보장은 없다. 처리 후 세포 수를 보정에서 빼도 의존성과의 상관은 작았다.
+The median association between dependency and L changed sign after adjustment. It remained small when I left out the treated cell count. Removing a linear trend in log counts can leave a rank correlation with cell count.
 
-*EGFR* 표적 약물 {len(egfr)}개를 함께 빼면 L과 의존성의 상관 중앙값은 {number(influence["L", "without_target", "EGFR"]["median_rho"])}이었다. 한 표적씩 제외하면 {span(target_drops, "median_rho")} 범위에 머물렀다. 한 계통씩 제외하고 보정부터 다시 계산했을 때는 {low} 계통을 뺀 값이 가장 낮았고({number(omitted[low]["median_rho"])}), {high} 계통을 뺀 값이 가장 높았다({number(omitted[high]["median_rho"])}).
+When I excluded all {len(egfr)} drugs targeting *EGFR*, the median ρ for L was {number(influence["L", "without_target", "EGFR"]["median_rho"])}. Leaving out one target at a time gave values from {span(target_drops, "median_rho")}. When I dropped one lineage and refit both adjustments, the lowest value was {number(omitted[low]["median_rho"])} without {low} and the highest was {number(omitted[high]["median_rho"])} without {high}.
 
-| 복원추출 단위 | L의 가운데 95% | R의 가운데 95% |
+| Resampling unit | Middle 95% for L | Middle 95% for R |
 | --- | ---: | ---: |
-{interval_row("targets", "표적")}
-{interval_row("models", "계통 내 세포주")}
-{interval_row("crossed", "표적과 세포주")}
+{interval_row("targets", "Targets")}
+{interval_row("models", "Cell lines within lineage")}
+{interval_row("crossed", "Targets and cell lines")}
 
-최종 보정값을 고정하고 {int(uncertainty["L", "crossed"]["attempted"]):,}회 다시 뽑았다. 같은 표적의 약물은 함께 뽑고 세포주는 모든 약물에 공통으로 뽑았다. 이 범위는 관측한 표본 구성이 달라질 때의 변동을 보여준다. 독립 well 간 오차나 유전자 선정에 따른 변동은 포함하지 않는다.
+I held the fitted responses fixed for {int(uncertainty["L", "crossed"]["attempted"]):,} bootstrap draws. I sampled drugs targeting the same gene together and shared the cell line draws across drugs. These ranges describe sensitivity to the observed sample composition. They exclude variation between independent wells and uncertainty in gene selection.
 
-[보정별 비교](adjustments.tsv) · [약물별 보정 효과](adjustment_drugs.tsv) · [처리·대조 세포 수와의 상관](cell_count_correlations.tsv) · [표적·계통별 영향](influence.tsv) · [복원추출 결과](uncertainty.tsv)
+[Adjustment summary](adjustments.tsv) · [Drug estimates](adjustment_drugs.tsv) · [Cell count correlations](cell_count_correlations.tsv) · [Influence by target and lineage](influence.tsv) · [Bootstrap estimates](uncertainty.tsv)
 
-## 모의 검정력
+## Simulated power
 
-![한 계통을 제외하고 다시 적합한 상관 중앙값과 가정한 신호 크기별 검출률](sensitivity.png)
+![Median correlations after leaving out each lineage and simulated detection rates across effect sizes](sensitivity.png)
 
-현재 표본에서 어느 정도의 신호를 검출할 수 있는지 확인했다. 계통 안에서 세포주별 의존성 점수를 섞은 뒤, 약물마다 관측된 세포주에서 계통별 평균을 빼고 표준화했다. 보정한 L도 표준화하고, 앞에서 구한 의존성에 β를 곱해 더했다. β는 의존성이 1표준편차 높을 때 더하는 반응의 크기다. 모든 약물에 같은 β를 적용했다.
+I asked how often I could detect a signal of a given size in this sample. I shuffled dependency rows within lineage. Within each drug's observed cell lines, I centered dependency by lineage and standardized it. I added β times that standardized value to the standardized adjusted L. I used the same β for every drug. At β = 0.10, each standard deviation of within-lineage dependency added 0.10 standard deviations of response. I detected that signal in {rates[0.10]:.2%} of simulations.
 
-| β | 모의 ρ 중앙값 | 검출 횟수 | 검출률 | 모의 오차 95% 구간 |
+| β | Median simulated ρ | Detections | Detection rate | 95% Monte Carlo interval |
 | ---: | ---: | ---: | ---: | ---: |
 {power_rows}
 
-신호별로 {int(power[0]["simulations"]):,}개 자료에 각각 {int(power[0]["permutations"]):,}회 계통 내 순열검정을 적용했다. 상관 중앙값이 양수이고 단측 p ≤ 0.05일 때 검출로 셌다. β = 0의 검출률은 오탐률이다. 표와 그림의 Wilson 구간은 공통 순열 묶음에 조건부인 모의 오차를 나타낸다. 실제 효과가 일부 표적에만 있다면 검정력은 달라질 수 있다. 이 계산에는 코호트 선정과 양성 대조를 통과할 확률이 들어가지 않는다.
+At each β I simulated {int(power[0]["simulations"]):,} datasets and tested each against {int(power[0]["permutations"]):,} within-lineage permutations. I counted a detection when the median ρ was positive and the one-sided p-value was ≤ 0.05. The rate at β = 0 estimates false positives. The Wilson intervals describe simulation error conditional on the shared permutation set. Power may differ if only a subset of targets has an effect. The simulation starts after adjustment and excludes the probability of passing cohort selection or the positive control.
 
-[신호별 검출률](power.tsv) · [회차별 통계량과 꼬리 횟수](power_draws.tsv)
+[Detection rates](power.tsv) · [Simulated statistics and tail counts](power_draws.tsv)
 
-## 해석 범위와 자료 출처
+## Interpretation
 
-[배포팀 답변]({source})에 따르면 같은 세포주·plate의 DMSO 두 well을 합쳐 대조로 썼다. 합산 카운트에서 군별로 가상 반복 3개를 만들었으므로 표준오차는 관측 카운트의 재표집에 조건부다. 미축소 계수와 표준오차의 대응은 미확인이다. 여러 세포주가 한 well을 공유하고, 약물이 다른 표적에도 작용할 수 있다. 측정값에는 처리 후 살아남은 세포의 구성도 반영된다. 나는 이 결과를 표적의 인과 효과나 생존율 변화로 해석하지 않았다.
+The [release team]({source}) pooled two DMSO wells per cell line and plate. They drew three multinomial pseudoreplicates per arm from pooled counts. The reported standard errors therefore reflect resampling of observed counts. They do not estimate variation across independent wells. The team described dispersion shrinkage but did not specify whether the published coefficients were unshrunk or whether the standard errors matched those coefficients.
 
-[Zhang 등](https://doi.org/10.1016/j.cell.2026.08.035)은 약물 처리에 따른 전사체 변화를, [Shen](https://doi.org/10.21203/rs.3.rs-10448056/v2)은 반응이 세포주에 따라 달라지는 양상을 분석했다. [FORGE](https://doi.org/10.1038/s41467-026-73977-2)는 표적 의존성과 약물 감수성(IC₅₀)을 함께 모델링했다. 내가 비교한 값은 동일 약물 안에서의 표적 의존성과 전사체 반응 크기다.
+Several cell lines shared each well, a drug can act on multiple targets, and treatment can change which cells remain. I cannot infer a causal target effect or drug sensitivity from this analysis.
 
-## 재현
+[Zhang et al.](https://doi.org/10.1016/j.cell.2026.08.035) characterized transcriptional responses to drugs in Tahoe-100M. [Shen](https://doi.org/10.21203/rs.3.rs-10448056/v2) examined how responses vary across cell lines. [FORGE](https://doi.org/10.1038/s41467-026-73977-2) modeled target dependency and drug sensitivity (IC₅₀). I compared dependency with the magnitude of transcriptional change across cell lines exposed to the same drug.
 
-[저장소 루트](../../README.md#재현)에서 환경을 준비한 뒤 실행한다.
+## Reproduction
 
-| 명령 | 입력과 동작 |
+Run these commands from the [repository root](../../README.md#reproduce-the-results) after installing the locked environment.
+
+| Command | Inputs and outputs |
 | --- | --- |
-| `make reproduce` | 고정 설정과 [분석 입력표](inputs)에서 판정, 순열, 민감도, 복원추출, 모의 검정력, 그림과 두 보고서를 재생성해 저장본과 비교한다. |
-| `make reproduce-full` | 고정 코호트에서 시작해 Tahoe 차등발현 파일과 DepMap 원자료로 분석 입력표까지 다시 만들고 비교한다. 키 캐시가 없으면 차등발현 파일 약 88.9 GB를 읽는다. |
-| `make explore` | 원자료에서 탐색 결과와 보고서를 갱신한다. |
-| `make report` | 사전등록 판정을 다시 계산하고 저장한 탐색표로 보고서와 그림을 갱신한다. |
+| `make reproduce` | Verify the frozen cohort and [input tables](inputs). Recompute both analyses, resampling, simulations, figures and reports in a temporary directory and compare them with the committed files. |
+| `make reproduce-full` | Start with the frozen cohort and regenerate the exploratory inputs from Tahoe and DepMap before running the same checks. With no key cache, this reads {de_bytes / 1e9:.1f} GB of differential expression files. |
+| `make explore` | Extract exploratory inputs and update the saved results, figures and reports. |
+| `make report` | Recompute the preregistered decision and refresh both reports and figures from the saved exploratory tables. |
 
-코호트 자체를 재구축하려면 `make manifest`와 `make targets`를 순서대로 실행한다. 화학 큐레이션에는 보관한 응답이나 체크섬이 일치하는 ChEMBL 37·PubChem 자료가 필요하다. [버전과 체크섬](../../config/sources.tsv) · [화학 자료 조회](../../config/chemistry_sources.tsv) · [차등발현 방법의 근거](../../config/de_methods.tsv)
+To rebuild the cohort, run `make manifest` and then `make targets`. The chemical curation step requires the archived responses or matching versions of the ChEMBL 37 and PubChem records. The [source manifest](../../config/sources.tsv) and [chemistry manifest](../../config/chemistry_sources.tsv) record versions and checksums.
+
+[Model matching](../../scripts/panel.py) · [Response adjustment](../../scripts/responses.py) · [Permutation test](../../scripts/hypothesis.py) · [Repeats](../../scripts/repeatability.py) · [Resampling and power](../../scripts/resampling.py) · [Verification](../../scripts/reproduce.py)
+
+## Data sources and terms
+
+- **Tahoe-100M.** I used the [pinned metadata and pseudobulk differential expression release](https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). I summarized profiles and counts by treatment and model. The [DE evidence table](../../config/de_methods.tsv) records the source and date of each clarification.
+- **Broad DepMap (2024).** [DepMap 24Q4 Public, version 1](https://doi.org/10.25452/figshare.plus.27993248.v1) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I subset the model and gene effect tables and reversed the sign of Chronos scores.
+- **ChEMBL 37.** I mapped formulations to parents and summarized target and mechanism records from [ChEMBL](https://www.ebi.ac.uk/chembl/). ChEMBL data and my adaptations of those records are available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Record-level references](../tables/mechanism_evidence.tsv)
+- **PubChem and DailyMed.** I checked structures through [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) and recorded the specific [DailyMed labeling references](../../config/mechanism_references.tsv) used in curation.
 """
     with temporary_path(folder) as temp:
         temp.write_text(detail, encoding="utf-8")

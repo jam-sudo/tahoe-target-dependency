@@ -162,7 +162,7 @@ def de_shards(inputs):
     count = len(shards)
     expected = {f"{prefix}{i:05}-of-{count:05}.parquet" for i in range(count)}
     if not count or {r["path"] for r in shards} != expected:
-        raise ValueError("DE 파일 목록 누락 또는 중복")
+        raise ValueError("Missing or duplicate DE file list entries")
     return sorted(shards, key=lambda r: r["path"])
 
 

@@ -20,7 +20,7 @@ def selected_plates(rows, *, all_repeats=False):
         if (all_repeats or plate in (6, 14)) and int(row["n_wells"]) == 1:
             repeat_wells.setdefault(key, set()).add(plate)
     if len({(drug, dose) for drug, dose, _ in selected}) != len(selected):
-        raise ValueError("약물·농도별 주 plate 중복")
+        raise ValueError("Multiple primary plates for a drug and dose")
     repeated = {(*key, p) for key, wells in repeat_wells.items() if len(wells) > 1 for p in wells}
     return [(*key, key in selected, key in repeated) for key in sorted(selected | repeated)]
 
@@ -61,9 +61,9 @@ def project_shards(con, shards, plates, models, directory, *, all_repeats=False)
     model_ids = sorted(models)
     plate_rows = selected_plates(plates, all_repeats=all_repeats)
     if len(model_ids) != len(set(model_ids)) or not model_ids or not plate_rows:
-        raise ValueError("모델·plate 설정 오류")
+        raise ValueError("Invalid model or plate selection")
     if not shards or len({r["path"] for r in shards}) != len(shards):
-        raise ValueError("DE 파일 목록 누락 또는 중복")
+        raise ValueError("Missing or duplicate DE file list entries")
     source_hash = file_sha(Path(__file__))
     settings = json.dumps([source_hash, plate_rows, model_ids, DOSES], separators=(",", ":")).encode()
     cache = directory / hashlib.sha256(settings).hexdigest()
@@ -132,7 +132,10 @@ def project_shards(con, shards, plates, models, directory, *, all_repeats=False)
             (row["path"], row["checksum"], record["raw_rows"], record["selected_rows"]),
         )
         if index in pilot:
-            measurements.append((row["path"], int(row["bytes"]), path.stat().st_size, record["peak_temp"]))
+            peak = record["peak_temp"]
+            if not isinstance(peak, int) or peak < 0:
+                raise ValueError(f"Invalid peak temp storage for {row['path']}")
+            measurements.append((row["path"], int(row["bytes"]), path.stat().st_size, peak))
         if index == pilot[-1]:
             projected_ratio = sum(m[2] for m in measurements) / sum(m[1] for m in measurements)
             uncached = [r for r in shards if not (cache / (r["checksum"] + ".parquet")).exists()]

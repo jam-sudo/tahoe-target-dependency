@@ -20,26 +20,44 @@ def test_panel_uses_primary_selected_drug_plate_and_chronos_lineage():
         ("2", "X", 0.05, "uM", "ACH-000005"),
         ("2", "X", 0.5, "mM", "ACH-000006"),
     ]
-    panel, overlap, reasons, coverage = model_panel(keys, {("X", 2), ("Z", 1)}, {"ACH-000001", "ACH-000003"},
-                                         {"ACH-000001": "Lung", "ACH-000002": "Skin"})
+    panel, overlap, reasons, coverage = model_panel(
+        keys, {("X", 2), ("Z", 1)}, {"ACH-000001", "ACH-000003"}, {"ACH-000001": "Lung", "ACH-000002": "Skin"}
+    )
     assert panel == [("ACH-000001", "Lung")]
     assert coverage == [("X", 2, 1), ("Z", 1, 0)]
-    assert overlap == [("ACH-000001", "Lung", 1, "selected"), ("ACH-000002", "Skin", 1, "no_chronos"),
-                       ("ACH-000003", "", 1, "no_lineage"), ("NA", "", 1, "invalid_model_id")]
-    assert dict(reasons) == {"invalid_dose_or_unit": 1, "not_selected_drug_plate": 1,
-                             "other_dose": 1, "selected_drug_plate": 5}
+    assert overlap == [
+        ("ACH-000001", "Lung", 1, "selected"),
+        ("ACH-000002", "Skin", 1, "no_chronos"),
+        ("ACH-000003", "", 1, "no_lineage"),
+        ("NA", "", 1, "invalid_model_id"),
+    ]
+    assert dict(reasons) == {
+        "invalid_dose_or_unit": 1,
+        "not_selected_drug_plate": 1,
+        "other_dose": 1,
+        "selected_drug_plate": 5,
+    }
 
 
 def test_key_projection_resume_and_corrupt_inputs(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     upstream = tmp_path / "upstream.parquet"
     with duckdb.connect() as con:
-        con.execute("""COPY (SELECT '2' AS plate, 'X' AS drug, 0.5::DOUBLE AS concentration,
+        con.execute(
+            """COPY (SELECT '2' AS plate, 'X' AS drug, 0.5::DOUBLE AS concentration,
                        'uM' AS concentration_unit, 'ACH-000001' AS Cell_ID_DepMap
-                       FROM range(5)) TO ? (FORMAT parquet)""", [str(upstream)])
+                       FROM range(5)) TO ? (FORMAT parquet)""",
+            [str(upstream)],
+        )
     sha = hashlib.sha256(upstream.read_bytes()).hexdigest()
-    row = {"path": "metadata/fixture.parquet", "source": "tahoe", "hash_type": "sha256",
-           "checksum": sha, "url": upstream.as_uri(), "bytes": upstream.stat().st_size}
+    row = {
+        "path": "metadata/fixture.parquet",
+        "source": "tahoe",
+        "hash_type": "sha256",
+        "checksum": sha,
+        "url": upstream.as_uri(),
+        "bytes": upstream.stat().st_size,
+    }
     cache = tmp_path / "cache"
     expected = [["2", "X", 0.5, "uM", "ACH-000001"]]
     assert list(map(list, shard_keys(row, cache))) == expected
@@ -53,7 +71,7 @@ def test_key_projection_resume_and_corrupt_inputs(tmp_path, monkeypatch):
     assert list(map(list, shard_keys(row, cache))) == expected
     assert shard_keys(row, cache) == expected
     Path("data/raw/tahoe/metadata/fixture.parquet").write_bytes(b"bad")
-    with pytest.raises(ValueError, match="크기 불일치"):
+    with pytest.raises(ValueError, match="File size mismatch"):
         source_file(row)
 
 
@@ -77,14 +95,25 @@ def test_interrupted_shard_scan_resumes_without_double_counting(tmp_path, monkey
     for i, models in enumerate([["ACH-000001"], ["ACH-000001", "ACH-000002"]]):
         path = tmp_path / f"shard{i}.parquet"
         with duckdb.connect() as con:
-            con.execute("""COPY (SELECT 2 AS plate, 'X' AS drug, 0.5::DOUBLE AS concentration,
+            con.execute(
+                """COPY (SELECT 2 AS plate, 'X' AS drug, 0.5::DOUBLE AS concentration,
                            'uM' AS concentration_unit, unnest(?) AS Cell_ID_DepMap)
-                           TO ? (FORMAT parquet)""", [models, str(path)])
+                           TO ? (FORMAT parquet)""",
+                [models, str(path)],
+            )
         data = path.read_bytes()
-        rows.append({"path": path.name, "source": "tahoe", "hash_type": "sha256",
-                     "checksum": hashlib.sha256(data).hexdigest(), "url": path.as_uri(), "bytes": len(data)})
+        rows.append(
+            {
+                "path": path.name,
+                "source": "tahoe",
+                "hash_type": "sha256",
+                "checksum": hashlib.sha256(data).hexdigest(),
+                "url": path.as_uri(),
+                "bytes": len(data),
+            }
+        )
     path.write_bytes(b"truncated")
-    with pytest.raises(ValueError, match="크기 불일치"):
+    with pytest.raises(ValueError, match="File size mismatch"):
         census(rows)
     (tmp_path / "shard0.parquet").unlink()
     path.write_bytes(data)

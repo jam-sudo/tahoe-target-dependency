@@ -1,10 +1,12 @@
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
 from PIL import Image
 
+from cohort_gate import REGISTRATION
 from inputs import write_tsv
 from portfolio import coverage
 from reproduce import compare_figure, compare_table, frozen_inputs, replay
@@ -26,13 +28,13 @@ def test_report_counts_unobserved_and_low_cell_conditions_separately(tmp_path):
     )
     table, short = coverage(tmp_path, rows, labels, panel)
     assert table.splitlines() == [
-        "| 전체 처리명 2개 | 4 | 1 | 2 | 1 | 0 |",
-        "| 적격 모화합물 1개 | 2 | 0 | 1 | 1 | 0 |",
+        "| All 2 treatments | 4 | 1 | 2 | 1 | 0 |",
+        "| 1 eligible parent | 2 | 0 | 1 | 1 | 0 |",
     ]
-    assert short == "D(1개), E(0개)"
-    with pytest.raises(ValueError, match="고정 패널"):
+    assert short == "D (1), E (0)"
+    with pytest.raises(ValueError, match="fixed panel"):
         coverage(tmp_path, rows[:-1], labels, panel)
-    with pytest.raises(ValueError, match="중복"):
+    with pytest.raises(ValueError, match="duplicate"):
         coverage(tmp_path, [*rows, rows[0]], labels, panel)
 
 
@@ -53,12 +55,30 @@ def test_compare_table_matches_keys_and_preserves_missing_values(tmp_path):
             compare_table(a, b)
 
 
-def test_compact_input_change_stops_replay(tmp_path, monkeypatch):
+def test_original_tag_identifies_the_registered_commit():
     root = Path(__file__).resolve().parents[1]
-    table = root / "results/exploratory/inputs/dependencies.tsv"
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "refs/tags/preregistration-original^{commit}"], cwd=root, text=True
+    )
+    assert revision.strip() == REGISTRATION
+
+
+@pytest.mark.parametrize(
+    ("name", "message"),
+    [
+        ("PREREGISTRATION.md", "Preregistration differs"),
+        ("config/de_methods.tsv", "Frozen cohort configuration mismatch"),
+        ("results/exploratory/METHOD.md", "Exploratory protocol mismatch"),
+        ("results/exploratory/FOLLOWUP.md", "Exploratory protocol mismatch"),
+        ("results/exploratory/inputs/dependencies.tsv", "Exploratory input mismatch"),
+    ],
+)
+def test_change_to_frozen_record_stops_replay(tmp_path, monkeypatch, name, message):
+    root = Path(__file__).resolve().parents[1]
+    record = root / name
     read = Path.read_bytes
-    monkeypatch.setattr(Path, "read_bytes", lambda path: read(path) + (b"\n" if path == table else b""))
-    with pytest.raises(ValueError, match="탐색 분석 입력 불일치"):
+    monkeypatch.setattr(Path, "read_bytes", lambda path: read(path) + (b"\n" if path == record else b""))
+    with pytest.raises(ValueError, match=message):
         frozen_inputs(root, tmp_path)
 
 
@@ -70,17 +90,26 @@ def test_figure_comparison_checks_pixels_and_resolution(tmp_path):
     assert a.read_bytes() != b.read_bytes()
     compare_figure(a, b)
     fig.save(b, dpi=(300, 300))
-    with pytest.raises(ValueError, match="그림 불일치"):
+    with pytest.raises(ValueError, match="Figure mismatch"):
         compare_figure(a, b)
     fig.putpixel((1, 1), (0, 0, 0, 255))
     fig.save(b, dpi=(600, 600))
-    with pytest.raises(ValueError, match="그림 불일치"):
+    with pytest.raises(ValueError, match="Figure mismatch"):
         compare_figure(a, b)
 
 
 def test_report_links_reach_local_outputs_and_sections():
     root = Path(__file__).resolve().parents[1]
-    for page in (root / "README.md", root / "results/exploratory/README.md"):
+    pages = [
+        "README.md",
+        "PREREGISTRATION.en.md",
+        "scripts/README.md",
+        "results/exploratory/README.md",
+        "results/exploratory/METHOD.en.md",
+        "results/exploratory/FOLLOWUP.en.md",
+    ]
+    for name in pages:
+        page = root / name
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
             url = urlsplit(link)
             if url.scheme:

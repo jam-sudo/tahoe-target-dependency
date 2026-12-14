@@ -1,11 +1,10 @@
 import numpy as np
 import pytest
 
-from controls import control_test
-from permutations import permutations, permutation_result
+from controls import build_controls, control_test
 from fixtures.synthetic import write_fixture
+from permutations import permutation_result, permutations
 from profiles import build_profiles
-from controls import build_controls
 
 
 def test_exact_multiset_and_invalid_denominator():

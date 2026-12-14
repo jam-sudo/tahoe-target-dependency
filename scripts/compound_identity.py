@@ -5,18 +5,45 @@ import duckdb
 from rdkit import Chem, rdBase
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
-from chemical_sources import ChemicalSources, PUBCHEM
+from chemical_sources import PUBCHEM, ChemicalSources
 from inputs import source_file, sources, write_tsv
 
-
-FIELDS = ("drug", "drug_original", "pubchem_cid", "pubchem_inchikey", "active_inchikey", "salt_components",
-          "molecule_chembl_id", "parent_chembl_id", "pubchem_url", "chembl_url", "identity_decision")
-# 염을 분리할 때만 사용한다. 목록 밖의 성분은 활성 성분일 수 있다.
+FIELDS = (
+    "drug",
+    "drug_original",
+    "pubchem_cid",
+    "pubchem_inchikey",
+    "active_inchikey",
+    "salt_components",
+    "molecule_chembl_id",
+    "parent_chembl_id",
+    "pubchem_url",
+    "chembl_url",
+    "identity_decision",
+)
+# Only remove known counterions. Other components may be active.
 SALT_SMILES = (
-    "O", "Cl", "[Cl-]", "Br", "[Br-]", "[Na+]", "[K+]", "[Ca+2]", "[Mg+2]",
-    "CS(=O)(=O)O", "Cc1ccc(S(=O)(=O)O)cc1", "O=C(O)/C=C/C(=O)O", "O=C(O)/C=C\\C(=O)O",
-    "O=C(O)C=CC(=O)O", "O=S(=O)(O)O", "O=S(=O)([O-])O", "O=P(O)(O)O", "CC(=O)O",
-    "O=S(=O)(O)CCO", "O=C(O)C(=O)O", "O=C(O)CC(O)(CC(=O)O)C(=O)O",
+    "O",
+    "Cl",
+    "[Cl-]",
+    "Br",
+    "[Br-]",
+    "[Na+]",
+    "[K+]",
+    "[Ca+2]",
+    "[Mg+2]",
+    "CS(=O)(=O)O",
+    "Cc1ccc(S(=O)(=O)O)cc1",
+    "O=C(O)/C=C/C(=O)O",
+    "O=C(O)/C=C\\C(=O)O",
+    "O=C(O)C=CC(=O)O",
+    "O=S(=O)(O)O",
+    "O=S(=O)([O-])O",
+    "O=P(O)(O)O",
+    "CC(=O)O",
+    "O=S(=O)(O)CCO",
+    "O=C(O)C(=O)O",
+    "O=C(O)CC(O)(CC(=O)O)C(=O)O",
 )
 SALT_KEYS = {Chem.MolToInchiKey(Chem.MolFromSmiles(s)) for s in SALT_SMILES}
 FORMULATION_COMPONENT = {
@@ -54,21 +81,30 @@ def compatible(tahoe, pubchem):
         return False
     left = Chem.MolToInchiKey(tahoe)
     right = Chem.MolToInchiKey(pubchem)
-    return bool(left and right and (left == right or (
-        left.split("-")[0] == right.split("-")[0] and tahoe.GetNumAtoms() == pubchem.GetNumAtoms()
-        and tahoe.GetNumBonds() == pubchem.GetNumBonds() and pubchem.HasSubstructMatch(tahoe, useChirality=True)
-    )))
+    return bool(
+        left
+        and right
+        and (
+            left == right
+            or (
+                left.split("-")[0] == right.split("-")[0]
+                and tahoe.GetNumAtoms() == pubchem.GetNumAtoms()
+                and tahoe.GetNumBonds() == pubchem.GetNumBonds()
+                and pubchem.HasSubstructMatch(tahoe, useChirality=True)
+            )
+        )
+    )
 
 
 def compound_properties(api, cids):
     properties = {}
     ids = sorted(set(cids))
     for start in range(0, len(ids), 30):
-        batch = ids[start:start + 30]
+        batch = ids[start : start + 30]
         url = PUBCHEM + "compound/cid/" + ",".join(map(str, batch)) + "/property/InChIKey,SMILES/JSON"
         records = api.get(url)["PropertyTable"]["Properties"]
         if sorted(r["CID"] for r in records) != batch:
-            raise ValueError(f"PubChem CID 응답 누락 또는 중복: {url}")
+            raise ValueError(f"Missing or duplicate PubChem CID: {url}")
         properties.update((r["CID"], r) for r in records)
     return properties
 
@@ -91,16 +127,20 @@ def match_chembl(row, by_key):
             return mol_id, "", "parent_conflict"
     if not full and parent_id != mol_id:
         return "", "", "active_structure_requires_review"
-    # mol_id는 실험한 제형의 ID다. 활성 성분만 매칭된 염에는 부여하지 않는다.
+    # A match to the active moiety alone does not identify the tested salt.
     return (mol_id if full else ""), parent_id, ("exact_structure" if full else "salt_parent")
 
 
 def build_identity():
     api = ChemicalSources()
     metadata = next(r for r in sources() if r["path"] == "metadata/drug_metadata.parquet")
-    drugs = duckdb.read_parquet(str(source_file(metadata))).select("drug, pubchem_cid, canonical_smiles").fetchall()
+    drugs = (
+        duckdb.read_parquet(str(source_file(metadata)))
+        .select("drug, pubchem_cid, canonical_smiles")
+        .fetchall()
+    )
     if len({name.strip() for name, _, _ in drugs}) != len(drugs):
-        raise ValueError("정규화한 처리명 충돌")
+        raise ValueError("Treatment names collide after normalization")
     props = compound_properties(api, (int(cid) for _, cid, _ in drugs if cid is not None))
     rows = []
     for name, cid, smiles in sorted(drugs):
@@ -113,8 +153,11 @@ def build_identity():
         cid = int(cid)
         prop = props[cid]
         molecule = Chem.MolFromSmiles(prop["SMILES"])
-        row.update(pubchem_cid=cid, pubchem_inchikey=prop["InChIKey"],
-                   pubchem_url=f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}")
+        row.update(
+            pubchem_cid=str(cid),
+            pubchem_inchikey=prop["InChIKey"],
+            pubchem_url=f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
+        )
         if molecule is None or Chem.MolToInchiKey(molecule) != prop["InChIKey"]:
             row["identity_decision"] = "pubchem_structure_conflict"
         elif not compatible(Chem.MolFromSmiles(smiles), molecule):
@@ -124,10 +167,19 @@ def build_identity():
             row.update(active_inchikey=parent, salt_components=salts)
             if mixture:
                 row["identity_decision"] = "unresolved_components"
-    keys = {r[c] for r in rows if not r["identity_decision"]
-            for c in ("pubchem_inchikey", "active_inchikey") if r[c]}
-    molecules = api.records("molecule", "molecule_structures__standard_inchi_key", keys,
-                            ("molecule_chembl_id", "molecule_hierarchy", "molecule_structures"))
+    keys = {
+        r[c]
+        for r in rows
+        if not r["identity_decision"]
+        for c in ("pubchem_inchikey", "active_inchikey")
+        if r[c]
+    }
+    molecules = api.records(
+        "molecule",
+        "molecule_structures__standard_inchi_key",
+        keys,
+        ("molecule_chembl_id", "molecule_hierarchy", "molecule_structures"),
+    )
     by_key = defaultdict(list)
     for record in molecules:
         by_key[record["molecule_structures"]["standard_inchi_key"]].append(record)
@@ -140,7 +192,9 @@ def build_identity():
             row["chembl_url"] = f"https://www.ebi.ac.uk/chembl/api/data/molecule/{mol or parent}.json"
     api.save()
     write_tsv(Path("config/compound_identity.tsv"), FIELDS, ([r[k] for k in FIELDS] for r in rows))
-    print(f"RDKit {rdBase.rdkitVersion}, 처리명 {len(rows)}개, parent 매핑 {sum(bool(r['parent_chembl_id']) for r in rows)}개")
+    print(
+        f"RDKit {rdBase.rdkitVersion} matched {sum(bool(r['parent_chembl_id']) for r in rows)} of {len(rows)} treatment names to parent compounds"
+    )
 
 
 if __name__ == "__main__":

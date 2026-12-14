@@ -1,9 +1,9 @@
 from collections import Counter
+from collections.abc import Iterator
 from itertools import product
 from math import factorial, prod
 
 import numpy as np
-
 
 SEED = 20261204
 MAX_EXACT = 10000
@@ -26,7 +26,7 @@ def distinct_orders(values):
         yield order.copy()
 
 
-def random_orders(values, strata, size, seed):
+def random_orders(values: np.ndarray, strata: np.ndarray, size: int, seed: int) -> Iterator[np.ndarray]:
     rng = np.random.Generator(np.random.PCG64(seed))
     blocks = [np.flatnonzero(strata == key) for key in sorted(set(strata))]
     for _ in range(size):
@@ -36,7 +36,8 @@ def random_orders(values, strata, size, seed):
         yield perm
 
 
-def permutations(values, strata):
+def permutations(values: np.ndarray, strata: np.ndarray) -> tuple[bool, Iterator[np.ndarray]]:
+    """Enumerate distinct label assignments up to the registered cutoff, then sample."""
     blocks = [np.flatnonzero(strata == key) for key in sorted(set(strata))]
     n = prod(factorial(len(b)) // prod(factorial(k) for k in Counter(values[b]).values()) for b in blocks)
     exact = n <= MAX_EXACT
@@ -54,7 +55,8 @@ def permutations(values, strata):
     return exact, draws()
 
 
-def permutation_result(observed, null, exact):
+def permutation_result(observed: float, null: list[float | None] | np.ndarray, exact: bool) -> dict:
+    """Count ties in the upper tail and apply the plus-one correction only to sampled draws."""
     valid = np.array([v for v in null if v is not None], dtype=float)
     hits = int(np.count_nonzero(valid >= observed - 1e-12))
     offset = int(not exact)

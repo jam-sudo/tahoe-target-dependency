@@ -141,5 +141,5 @@ def test_missing_manifest_shard_fails_before_projection():
     prefix = "metadata/pseudobulk_differential_expression/train-"
     rows = [dict(path=prefix + f"{i:05}-of-00002.parquet") for i in range(2)]
     assert de_shards(rows[::-1]) == rows
-    with pytest.raises(ValueError, match="파일 목록"):
+    with pytest.raises(ValueError, match="DE file list"):
         de_shards(rows[:1])

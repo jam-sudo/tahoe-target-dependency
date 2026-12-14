@@ -60,7 +60,7 @@ def test_resume_verified_projection_after_interruption(tmp_path, monkeypatch):
         with duckdb.connect() as con:
             return project_shards(con, shards, [plate(6)], ["ACH-000001"], Path("cache"))
 
-    with pytest.raises(ValueError, match="크기 불일치"):
+    with pytest.raises(ValueError, match="File size mismatch"):
         scan()
     (tmp_path / "0.parquet").unlink()
     upstream.write_bytes(original)

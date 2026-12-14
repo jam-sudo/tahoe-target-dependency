@@ -10,7 +10,6 @@ from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import PercentFormatter
 
-
 INK = "#202831"
 GRAY = "#536371"
 LINE = "#C1CBD1"
@@ -66,14 +65,14 @@ def association(folder):
         m: {r["drug"]: float(r["rho"]) for r in read_tsv(folder / f"drug_rho_{m}.tsv") if r["rho"]}
         for m in ("L", "R")
     }
-    drugs = sorted(rho["L"], key=rho["L"].get, reverse=True)
+    drugs = sorted(rho["L"], key=lambda drug: rho["L"][drug], reverse=True)
     null = np.array([float(r["median_rho"]) for r in read_tsv(folder / "null_L.tsv")])
     summary = index_rows(read_tsv(folder / "summary.tsv"), "metric")["L"]
     observed = float(summary["median_rho"])
     fig = plt.figure(figsize=(7.6, 5.45))
     heading(fig, 0.019, 0.938, "a", "Target dependency and response")
     key(fig, 0.042, 0.883, "L  ·  primary", "R  ·  sensitivity")
-    ax = fig.add_axes([0.219, 0.108, 0.284, 0.736])
+    ax = fig.add_axes((0.219, 0.108, 0.284, 0.736))
     x = [rho["L"][d] for d in drugs]
     y = [rho["R"].get(d, np.nan) for d in drugs]
     limit = max(0.4, np.ceil(5 * np.nanmax(np.abs(x + y))) / 5)
@@ -87,10 +86,9 @@ def association(folder):
         f"L   ·   {len(null):,} permutations   ·   one-sided $P$ = {float(summary['one_sided_p']):.3f}",
         color=GRAY,
     )
-    dist = fig.add_axes([0.643, 0.61, 0.324, 0.213])
+    dist = fig.add_axes((0.643, 0.61, 0.324, 0.213))
     guide(dist, "y")
-    edges = np.histogram_bin_edges(null, bins=32)
-    dist.hist(null, bins=edges, color="#A9B8C2", edgecolor="white", lw=0.3)
+    dist.hist(null, bins=32, color="#A9B8C2", edgecolor="white", lw=0.3)
     dist.axvline(observed, lw=1.45, color=RED)
     dist.text(
         observed + 0.006,
@@ -104,7 +102,7 @@ def association(folder):
 
     heading(fig, 0.575, 0.438, "c", "Resampling uncertainty")
     fig.text(0.61, 0.382, "L   ·   central 95% of bootstrap estimates", color=GRAY)
-    interval = fig.add_axes([0.675, 0.108, 0.292, 0.227])
+    interval = fig.add_axes((0.675, 0.108, 0.292, 0.227))
     guide(interval)
     rows = {r["unit"]: r for r in read_tsv(folder / "uncertainty.tsv") if r["metric"] == "L"}
     groups = {"targets": "Targets", "models": "Cell lines", "crossed": "Both"}
@@ -141,7 +139,7 @@ def repeats(folder):
             key(fig, left - 0.025, 0.865, "Same drug", "Other drugs")
         else:
             key(fig, left - 0.025, 0.865, "Count-adjusted L", "Raw L")
-        ax = fig.add_axes([left, 0.13, 0.33, 0.673])
+        ax = fig.add_axes((left, 0.13, 0.33, 0.673))
         names = [r["drug"] if j == 0 else "" for r in rows]
         x = [float(r[main] or "nan") for r in rows]
         y = [float(r[other] or "nan") for r in rows]
@@ -159,7 +157,7 @@ def sensitivity(folder):
         if r["scope"] == "without_lineage" and r["median_rho"]
     }
     labels = sorted((k for m, k in rows if m == "L"), key=lambda k: rows["L", k], reverse=True)
-    ax = fig.add_axes([0.203, 0.163, 0.278, 0.595])
+    ax = fig.add_axes((0.203, 0.163, 0.278, 0.595))
     paired(
         ax,
         labels,
@@ -173,7 +171,7 @@ def sensitivity(folder):
     heading(fig, 0.553, 0.907, "b", "Detection in simulated data")
     power = read_tsv(folder / "power.tsv")
     fig.text(0.59, 0.8, f"L   ·   {int(power[0]['simulations']):,} simulations per signal", color=GRAY)
-    curve = fig.add_axes([0.635, 0.163, 0.33, 0.595])
+    curve = fig.add_axes((0.635, 0.163, 0.33, 0.595))
     guide(curve, "y")
     for r in power:
         x, y, lo, hi = (float(r[k]) for k in ("beta", "rate", "mc_low", "mc_high"))
@@ -192,20 +190,22 @@ def sensitivity(folder):
 
 
 def draw(folder):
-    style = {
-        "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans"],
-        "font.size": 7.7,
-        "ytick.labelsize": 7.2,
-        "xtick.labelsize": 7.5,
-        "axes.labelpad": 5,
-        "axes.edgecolor": GRAY,
-        "axes.linewidth": 0.65,
-        "axes.labelcolor": INK,
-        "ytick.color": INK,
-        "xtick.color": INK,
-        "text.color": INK,
-    }
+    style = matplotlib.RcParams(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["DejaVu Sans"],
+            "font.size": 7.7,
+            "ytick.labelsize": 7.2,
+            "xtick.labelsize": 7.5,
+            "axes.labelpad": 5,
+            "axes.edgecolor": GRAY,
+            "axes.linewidth": 0.65,
+            "axes.labelcolor": INK,
+            "ytick.color": INK,
+            "xtick.color": INK,
+            "text.color": INK,
+        }
+    )
     with plt.rc_context():
         plt.rcdefaults()
         plt.rcParams.update(style)

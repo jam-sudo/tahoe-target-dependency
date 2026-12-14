@@ -5,9 +5,10 @@ from pathlib import Path
 import duckdb
 import numpy as np
 
-from inputs import index_rows, read_tsv, write_tsv
-from permutations import permutations, permutation_result
+from inputs import Row, index_rows, read_tsv, write_tsv
+from permutations import permutation_result, permutations
 
+type PairScore = tuple[str, str, int, float]
 
 PAIR_FIELDS = ("drug_a", "drug_b", "models", "median_pearson")
 CONTROL_FIELDS = (
@@ -25,7 +26,8 @@ CONTROL_FIELDS = (
 )
 
 
-def pair_scores(path, drugs):
+def pair_scores(path: Path, drugs: list[Row]) -> tuple[list[PairScore], dict[str, int]]:
+    """Score cross-plate pairs by median profile correlation across shared models."""
     drug_rows = index_rows(drugs, "drug")
     with duckdb.connect() as con:
         rows = con.execute(
@@ -40,7 +42,7 @@ def pair_scores(path, drugs):
                 if drug_rows[drug]["moa_fine"].strip().lower() in {"", "unclear", "unknown", "na"}:
                     continue
                 if model in profiles[drug] or plates.setdefault(drug, plate) != plate:
-                    raise ValueError("중복 프로파일 또는 주 plate 불일치")
+                    raise ValueError("Duplicate profile or inconsistent primary plate")
                 v = np.asarray(vector, dtype=float)
                 centered = v - v.mean()
                 norm = np.linalg.norm(centered)
@@ -67,7 +69,8 @@ def pair_scores(path, drugs):
     return scores, plates
 
 
-def control_test(scores, plates, labels):
+def control_test(scores: list[PairScore], plates: dict[str, int], labels: dict[str, str]) -> dict:
+    """Permute mechanism labels within plates while keeping drug pairs fixed."""
     drugs = sorted({name for a, b, _, _ in scores for name in (a, b)})
     ids = {name: i for i, name in enumerate(drugs)}
     left = np.array([ids[a] for a, _, _, _ in scores], dtype=int)
@@ -106,7 +109,7 @@ def build_controls(
     elif qc["status"] in {"insufficient_genes", "held_at_first_gate"}:
         result = dict(reason=qc["status"], status="not_run")
     else:
-        raise ValueError("알 수 없는 프로파일 상태")
+        raise ValueError("Unknown profile status")
     write_tsv(tables / "control_pairs.tsv", PAIR_FIELDS, scores)
     write_tsv(tables / "positive_control.tsv", CONTROL_FIELDS, [[result.get(k) for k in CONTROL_FIELDS]])
     return result
@@ -134,7 +137,16 @@ def control_breakdown(pairs, plates, labels):
             status = "no_other_pairs"
         else:
             status = "computed"
-        return scope, level, len(same), len(other), x, y, x - y if same and other else None, status
+        return (
+            scope,
+            level,
+            len(same),
+            len(other),
+            x,
+            y,
+            x - y if x is not None and y is not None else None,
+            status,
+        )
 
     yield describe("all", "all", rows)
     for p, q in plate_pairs:

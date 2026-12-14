@@ -5,25 +5,36 @@ import duckdb
 from chemical_sources import ChemicalSources
 from inputs import read_tsv, source_file, sources, write_tsv
 
-
-MECHANISM_FIELDS = ("mec_id", "molecule_chembl_id", "parent_molecule_chembl_id", "target_chembl_id",
-                    "action_type", "variant_sequence", "mechanism_of_action", "mechanism_refs", "direct_interaction")
+MECHANISM_FIELDS = (
+    "mec_id",
+    "molecule_chembl_id",
+    "parent_molecule_chembl_id",
+    "target_chembl_id",
+    "action_type",
+    "variant_sequence",
+    "mechanism_of_action",
+    "mechanism_refs",
+    "direct_interaction",
+)
 TARGET_FIELDS = ("target_chembl_id", "organism", "target_type", "target_components")
 
 
 def mechanism_records(identity):
     api = ChemicalSources()
     by_id = {}
-    for field, key in (("parent_molecule_chembl_id", "parent_chembl_id"), ("molecule_chembl_id", "molecule_chembl_id")):
+    for field, key in (
+        ("parent_molecule_chembl_id", "parent_chembl_id"),
+        ("molecule_chembl_id", "molecule_chembl_id"),
+    ):
         ids = {r[key] for r in identity if r[key]}
         for record in api.records("mechanism", field, ids, MECHANISM_FIELDS):
             if record[field] not in ids or by_id.setdefault(record["mec_id"], record) != record:
-                raise ValueError(f"ChEMBL mechanism 조회 불일치: {record['mec_id']}")
+                raise ValueError(f"Inconsistent ChEMBL mechanism record: {record['mec_id']}")
     target_ids = {r["target_chembl_id"] for r in by_id.values() if r["target_chembl_id"]}
     targets = api.records("target", "target_chembl_id", target_ids, TARGET_FIELDS)
     by_target = {r["target_chembl_id"]: r for r in targets}
     if set(by_target) != target_ids or len(by_target) != len(targets):
-        raise ValueError("ChEMBL 표적 응답 누락 또는 중복")
+        raise ValueError("Missing or duplicate ChEMBL target")
     api.save()
     return by_id, by_target
 
@@ -55,8 +66,11 @@ def mechanism_decision(records, targets, symbol):
     aliases = component_symbols(component, "GENE_SYMBOL_OTHER")
     if len(approved) != 1 or symbol not in approved | aliases:
         return "gene_mismatch"
-    if not any(ref["ref_url"] and ref["ref_type"] in {"PubMed", "PMC", "DOI", "FDA", "EMA", "DailyMed"}
-               for r, _ in human for ref in r["mechanism_refs"]):
+    if not any(
+        ref["ref_url"] and ref["ref_type"] in {"PubMed", "PMC", "DOI", "FDA", "EMA", "DailyMed"}
+        for r, _ in human
+        for ref in r["mechanism_refs"]
+    ):
         return "original_reference_review"
     return "matched"
 
@@ -70,12 +84,23 @@ def mechanism_evidence(records, targets):
         t = targets.get(r["target_chembl_id"], {})
         components = t.get("target_components", [])
         refs = r["mechanism_refs"]
-        yield (r["mec_id"], r["molecule_chembl_id"], r["parent_molecule_chembl_id"], r["target_chembl_id"],
-               t.get("organism"), t.get("target_type"), len(components), joined(c["accession"] for c in components),
-               joined(g for c in components for g in component_symbols(c, "GENE_SYMBOL")),
-               joined(g for c in components for g in component_symbols(c, "GENE_SYMBOL_OTHER")),
-               (r["variant_sequence"] or {}).get("mutation"), r["action_type"], r["direct_interaction"],
-               joined(ref["ref_url"] for ref in refs), f"https://www.ebi.ac.uk/chembl/api/data/mechanism/{r['mec_id']}.json")
+        yield (
+            r["mec_id"],
+            r["molecule_chembl_id"],
+            r["parent_molecule_chembl_id"],
+            r["target_chembl_id"],
+            t.get("organism"),
+            t.get("target_type"),
+            len(components),
+            joined(c["accession"] for c in components),
+            joined(g for c in components for g in component_symbols(c, "GENE_SYMBOL")),
+            joined(g for c in components for g in component_symbols(c, "GENE_SYMBOL_OTHER")),
+            (r["variant_sequence"] or {}).get("mutation"),
+            r["action_type"],
+            r["direct_interaction"],
+            joined(ref["ref_url"] for ref in refs),
+            f"https://www.ebi.ac.uk/chembl/api/data/mechanism/{r['mec_id']}.json",
+        )
 
 
 def select_formulations(rows):
@@ -97,7 +122,7 @@ def curate():
     for ref in read_tsv("config/mechanism_references.tsv"):
         r = by_id[int(ref["mechanism_id"])]
         if ref["target_id"] != r["target_chembl_id"]:
-            raise ValueError(f"추가 문헌과 ChEMBL 표적 불일치: {ref['drug']}")
+            raise ValueError(f"Reference and ChEMBL target mismatch: {ref['drug']}")
         r["mechanism_refs"].append(ref)
     by_parent, by_molecule = defaultdict(set), defaultdict(set)
     for mid, r in by_id.items():
@@ -107,13 +132,18 @@ def curate():
     metadata = duckdb.read_parquet(str(source_file(source))).select('drug, targets, "moa-fine"').fetchall()
     annotations = {d.strip(): (g or "", moa or "") for d, g, moa in metadata}
     if len(annotations) != len(identity) or set(annotations) != {r["drug"] for r in identity}:
-        raise ValueError("처리명 매핑 불일치")
-    plates = {r["drug"]: r["plate"] for r in read_tsv("config/plates.tsv")
-              if r["dose_um"] == "0.5" and r["decision"] == "selected"}
-    coverage = {(r["drug"], r["plate"]): int(r["panel_models_observed"])
-                for r in read_tsv("results/tables/primary_coverage.tsv")}
+        raise ValueError("Treatment name mapping mismatch")
+    plates = {
+        r["drug"]: r["plate"]
+        for r in read_tsv("config/plates.tsv")
+        if r["dose_um"] == "0.5" and r["decision"] == "selected"
+    }
+    coverage = {
+        (r["drug"], r["plate"]): int(r["panel_models_observed"])
+        for r in read_tsv("results/tables/primary_coverage.tsv")
+    }
     if set(plates.items()) != set(coverage):
-        raise ValueError("주 농도 plate와 모델 관측 키 불일치")
+        raise ValueError("Primary plate and observed model keys differ")
     variation = {r["symbol"]: r for r in read_tsv("results/tables/target_variation.tsv")}
     rows = []
     for row in identity:
@@ -142,21 +172,68 @@ def curate():
             decision = mechanism
         else:
             decision = "eligible"
-        row.update(tahoe_targets=gene, moa_fine=moa, primary_plate=plates.get(drug), panel_models_observed=n_models, entrez=v.get("entrez"),
-                   sample_sd=v.get("sample_sd"), variation_decision=v.get("decision"), mechanism_decision=mechanism,
-                   mechanism_ids=joined(mids), target_ids=joined(r["target_chembl_id"] for r in records),
-                   actions=joined(r["action_type"] for r in records), selected_formulation="", decision=decision)
+        row.update(
+            tahoe_targets=gene,
+            moa_fine=moa,
+            primary_plate=plates.get(drug, ""),
+            panel_models_observed=str(n_models),
+            entrez=v.get("entrez", ""),
+            sample_sd=v.get("sample_sd", ""),
+            variation_decision=v.get("decision", ""),
+            mechanism_decision=mechanism,
+            mechanism_ids=joined(mids),
+            target_ids=joined(r["target_chembl_id"] for r in records),
+            actions=joined(r["action_type"] for r in records),
+            selected_formulation="",
+            decision=decision,
+        )
         rows.append(row)
     select_formulations(rows)
-    fields = ("drug", "pubchem_cid", "molecule_chembl_id", "parent_chembl_id", "identity_decision", "moa_fine",
-              "tahoe_targets", "entrez", "primary_plate", "panel_models_observed", "sample_sd", "variation_decision", "mechanism_ids",
-              "target_ids", "actions", "mechanism_decision", "selected_formulation", "decision")
-    write_tsv("results/tables/mechanism_evidence.tsv",
-              ("mechanism_id", "molecule_id", "parent_id", "target_id", "organism", "target_type", "n_components",
-               "accessions", "gene_symbols", "gene_aliases", "mutation", "action", "direct_interaction",
-               "reference_urls", "record_url"), mechanism_evidence(by_id, targets))
+    fields = (
+        "drug",
+        "pubchem_cid",
+        "molecule_chembl_id",
+        "parent_chembl_id",
+        "identity_decision",
+        "moa_fine",
+        "tahoe_targets",
+        "entrez",
+        "primary_plate",
+        "panel_models_observed",
+        "sample_sd",
+        "variation_decision",
+        "mechanism_ids",
+        "target_ids",
+        "actions",
+        "mechanism_decision",
+        "selected_formulation",
+        "decision",
+    )
+    write_tsv(
+        "results/tables/mechanism_evidence.tsv",
+        (
+            "mechanism_id",
+            "molecule_id",
+            "parent_id",
+            "target_id",
+            "organism",
+            "target_type",
+            "n_components",
+            "accessions",
+            "gene_symbols",
+            "gene_aliases",
+            "mutation",
+            "action",
+            "direct_interaction",
+            "reference_urls",
+            "record_url",
+        ),
+        mechanism_evidence(by_id, targets),
+    )
     write_tsv("config/drug_targets.tsv", fields, ([r[k] for k in fields] for r in rows))
-    print(f"ChEMBL 작용 레코드 {len(by_id)}개, 적격 모화합물 {sum(r['decision'] == 'eligible' for r in rows)}개")
+    print(
+        f"{len(by_id)} ChEMBL mechanisms, {sum(r['decision'] == 'eligible' for r in rows)} eligible parent compounds"
+    )
 
 
 if __name__ == "__main__":

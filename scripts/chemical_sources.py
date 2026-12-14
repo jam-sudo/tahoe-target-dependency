@@ -10,7 +10,6 @@ from urllib.request import urlopen
 
 from inputs import temporary_path, verify, write_tsv
 
-
 CHEMBL = "https://www.ebi.ac.uk/chembl/api/data/"
 PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/"
 FIELDS = ("source", "version", "retrieved_utc", "url", "path", "bytes", "hash_type", "checksum")
@@ -25,11 +24,11 @@ def response_bytes(url):
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
             retry = exc.headers.get("Retry-After", "")
-            time.sleep(int(retry) if retry.isdigit() else 2 ** attempt)
+            time.sleep(int(retry) if retry.isdigit() else 2**attempt)
         except (TimeoutError, URLError):
             if attempt == 2:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(2**attempt)
 
 
 class ChemicalSources:
@@ -45,7 +44,7 @@ class ChemicalSources:
     def check_release(self):
         status = json.loads(response_bytes(CHEMBL + "status.json"))
         if status["chembl_db_version"] != "ChEMBL_37":
-            raise ValueError("조회한 ChEMBL 버전이 사전등록한 37과 다름")
+            raise ValueError("Expected the preregistered ChEMBL release 37")
         self.checked_release = True
 
     def get(self, url):
@@ -54,12 +53,12 @@ class ChemicalSources:
         elif url.startswith(PUBCHEM):
             source, version = "pubchem", "PUG REST"
         else:
-            raise ValueError(f"지원하지 않는 자료 URL: {url}")
+            raise ValueError(f"Unsupported source URL: {url}")
         name = hashlib.sha256(url.encode()).hexdigest() + ".json"
         path = Path("data/raw") / source / name
         row = self.rows.get(url)
         if row and (row["path"], row["version"], row["source"]) != (name, version, source):
-            raise ValueError(f"조회 기록 불일치: {url}")
+            raise ValueError(f"Cached source record mismatch: {url}")
         if row and path.exists():
             verify(path, row)
             return json.loads(path.read_bytes())
@@ -74,8 +73,22 @@ class ChemicalSources:
             temp.replace(path)
         if not row:
             stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            self.rows[url] = dict(zip(FIELDS, (source, version, stamp, url, name, len(data),
-                                               "sha256", hashlib.sha256(data).hexdigest()), strict=True))
+            self.rows[url] = dict(
+                zip(
+                    FIELDS,
+                    (
+                        source,
+                        version,
+                        stamp,
+                        url,
+                        name,
+                        len(data),
+                        "sha256",
+                        hashlib.sha256(data).hexdigest(),
+                    ),
+                    strict=True,
+                )
+            )
         return parsed
 
     def save(self):
@@ -87,24 +100,30 @@ class ChemicalSources:
         records = []
         ordered = sorted(set(values))
         for start in range(0, len(ordered), 20):
-            params = {field + "__in": ",".join(ordered[start:start + 20]), "only": ",".join(fields),
-                      "limit": 100, "order_by": fields[0]}
+            params = {
+                field + "__in": ",".join(ordered[start : start + 20]),
+                "only": ",".join(fields),
+                "limit": 100,
+                "order_by": fields[0],
+            }
             endpoint = CHEMBL + resource + ".json"
             url = endpoint + "?" + urlencode(params)
             seen = set()
             received = 0
             while url:
                 if url in seen or not url.startswith(endpoint + "?"):
-                    raise ValueError(f"잘못된 ChEMBL 페이지: {url}")
+                    raise ValueError(f"Invalid ChEMBL page: {url}")
                 seen.add(url)
                 page = self.get(url)
-                items = page[{"molecule": "molecules", "mechanism": "mechanisms", "target": "targets"}[resource]]
+                items = page[
+                    {"molecule": "molecules", "mechanism": "mechanisms", "target": "targets"}[resource]
+                ]
                 if page["page_meta"]["offset"] != received:
-                    raise ValueError(f"ChEMBL 페이지 순서 불일치: {url}")
+                    raise ValueError(f"Unexpected ChEMBL page order: {url}")
                 received += len(items)
                 records.extend(items)
                 next_url = page["page_meta"]["next"]
                 url = urljoin(url, next_url) if next_url else None
             if received != page["page_meta"]["total_count"]:
-                raise ValueError(f"ChEMBL 조회 결과 누락: {resource} {field}")
+                raise ValueError(f"Missing ChEMBL records for: {resource} {field}")
         return records

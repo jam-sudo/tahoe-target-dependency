@@ -1,5 +1,5 @@
 from profiles import build_profiles
 
-
 if __name__ == "__main__":
-    print(build_profiles())
+    status = build_profiles()
+    print("Preregistered profiles:", status.replace("_", " "))

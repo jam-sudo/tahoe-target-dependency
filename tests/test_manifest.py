@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 
-
 module = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/01_manifest.py"))
 
 
@@ -16,8 +15,16 @@ def catalogs():
     shards[-1] = file(shards[-1]["rfilename"], 88_859_715_303 - 1025)
     metadata = [file(f"metadata/{name}.parquet", 3) for name in module["METADATA"]]
     tahoe = {"sha": module["REVISION"], "siblings": shards + metadata + [file("data/train-0.parquet", 9)]}
-    files = [{"name": name, "id": file_id, "size": 5, "download_url": f"https://example.org/{file_id}",
-              "computed_md5": "b" * 32} for name, file_id in module["DEPMAP"].items()]
+    files = [
+        {
+            "name": name,
+            "id": file_id,
+            "size": 5,
+            "download_url": f"https://example.org/{file_id}",
+            "computed_md5": "b" * 32,
+        }
+        for name, file_id in module["DEPMAP"].items()
+    ]
     return tahoe, {"doi": module["DOI"], "files": files}
 
 
@@ -28,7 +35,9 @@ def test_manifest_uses_only_pinned_inputs(catalogs):
     assert all("/data/train" not in r[3] for r in rows)
 
 
-@pytest.mark.parametrize("fault", ["missing", "duplicate", "extra", "checksum", "size", "release", "depmap_id"])
+@pytest.mark.parametrize(
+    "fault", ["missing", "duplicate", "extra", "checksum", "size", "release", "depmap_id"]
+)
 def test_incomplete_or_changed_catalogs_fail(catalogs, fault):
     tahoe, depmap = catalogs
     files = tahoe["siblings"]

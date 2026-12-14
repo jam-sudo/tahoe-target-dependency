@@ -15,10 +15,10 @@ def dependencies(folder, models, eligible):
     scores = index_rows(read_tsv(folder / "inputs/dependencies.tsv"), "entrez", "model")
     genes = sorted({r["entrez"] for r in eligible})
     if scores.keys() != {(e, m) for e in genes for m in models}:
-        raise ValueError("표적·모델 의존성 키 불일치")
+        raise ValueError("Target and model keys differ from the dependency table")
     values = {e: np.array([float(scores[e, m]["dependency"]) for m in models]) for e in genes}
     if any(not np.isfinite(x).all() for x in values.values()):
-        raise ValueError("의존성 결측")
+        raise ValueError("Missing dependency score")
     return values
 
 
@@ -29,18 +29,18 @@ def conditions(folder, primary, models):
     responses = []
     for r in sorted(rows, key=lambda r: (r["model"], r["drug"])):
         if r["model"] not in models or primary.get(r["drug"]) != int(r["plate"]):
-            raise ValueError("주 plate 또는 모델 매핑 불일치")
+            raise ValueError("Primary plate or model mapping mismatch")
         decision = r["decision"]
         counts[decision] += 1
         if decision != "complete":
             if r["L"] or r["R"]:
-                raise ValueError("탈락한 조건에 반응값이 있음")
+                raise ValueError("Excluded condition has a response")
             if decision == "low_cell_counts" and min(int(r["trt"]), int(r["ctrl"])) >= 50:
-                raise ValueError("세포 수와 제외 사유 불일치")
+                raise ValueError("Cell counts contradict the exclusion reason")
             continue
         trt, ctrl, L, R = int(r["trt"]), int(r["ctrl"]), float(r["L"]), float(r["R"])
         if min(trt, ctrl) < 50 or not 0 <= R <= L or not np.isfinite(L):
-            raise ValueError("세포 수 또는 반응 크기 오류")
+            raise ValueError("Invalid cell count or response magnitude")
         responses.append(dict(drug=r["drug"], model=r["model"], dose=0.5, trt=trt, ctrl=ctrl, L=L, R=R))
     counts["usable"] = counts["complete"] + counts["incomplete_vector"]
     write_tsv(
@@ -58,7 +58,7 @@ def conditions(folder, primary, models):
     genes = read_tsv(folder / "inputs/genes.tsv")
     index_rows(genes, "gene")
     if len(genes) != int(qc["selected"]) or int(qc["primary_conditions"]) != counts["usable"]:
-        raise ValueError("고정 유전자 수 또는 선정 분모 불일치")
+        raise ValueError("Fixed gene count or selection denominator mismatch")
     write_tsv(folder / "gene_qc.tsv", qc.keys(), [qc.values()])
     return responses
 
@@ -70,7 +70,7 @@ def controls(folder, primary, drugs):
     for (a, b), r in index_rows(rows, "drug_a", "drug_b").items():
         n, pearson = int(r["models"]), float(r["median_pearson"])
         if a >= b or primary[a] == primary[b] or n < 20 or not abs(pearson) <= 1 + 1e-12:
-            raise ValueError(f"잘못된 대조 쌍: {a}, {b}")
+            raise ValueError(f"Invalid positive control pair: {a}, {b}")
         pairs.append((a, b, n, pearson))
     control = control_test(pairs, primary, labels)
     write_tsv(folder / "positive_control.tsv", CONTROL_FIELDS, [[control.get(k) for k in CONTROL_FIELDS]])
@@ -109,13 +109,14 @@ def response_qc(folder, responses):
     )
 
 
-def evaluate(folder):
+def evaluate(folder: Path) -> None:
+    """Recompute the exploratory analysis from the six frozen input tables."""
     drugs = index_rows(read_tsv("config/drug_targets.tsv"), "drug")
     plates = read_tsv("config/plates.tsv")
     chosen = [r for r in plates if float(r["dose_um"]) == 0.5 and r["decision"] == "selected"]
     primary = {d: int(r["plate"]) for d, r in index_rows(chosen, "drug").items()}
     if not primary.keys() <= drugs.keys():
-        raise ValueError("처리명이 약물표에 없음")
+        raise ValueError("Treatment missing from the drug table")
     panel = sorted(read_tsv("config/panel.tsv"), key=lambda r: r["model_id"])
     models = list(index_rows(panel, "model_id"))
     eligible = [r for r in drugs.values() if r["decision"] == "eligible"]
@@ -188,7 +189,16 @@ def evaluate(folder):
         ("metric", "scope", "level", "drugs", "targets", "models", "observations", "median_rho"),
         estimates,
     )
-    print(summaries, flush=True)
+    for metric, n, targets, observations, rho, _, _, p, decision in summaries:
+        result = (
+            f"median rho = {rho:.4f}, one-sided p = {p:.4f}"
+            if decision == "computed"
+            else decision.replace("_", " ")
+        )
+        print(
+            f"Exploratory {metric}: {n} drugs, {targets} targets, {observations} observations, {result}.",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

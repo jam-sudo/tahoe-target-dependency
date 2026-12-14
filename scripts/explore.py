@@ -91,14 +91,14 @@ def save_profiles(derived, folder, parents, models, plates):
             for drug, plate, model, lfc, se in batch:
                 key = (drug, str(plate), model)
                 if key not in full or len(lfc) != len(genes) or len(se) != len(genes):
-                    raise ValueError(f"조건 중복 또는 벡터 길이 불일치: {key}")
+                    raise ValueError(f"Duplicate condition or incorrect vector length: {key}")
                 full.remove(key)
                 L, R, _ = magnitudes(lfc, se)
                 qc[key].update(L=L, R=R)
                 if (drug, plate) in primary or plate in secondary:
                     profiles[drug, plate, model] = lfc
     if full:
-        raise ValueError(f"완전 관측 벡터 {len(full)}개 누락")
+        raise ValueError(f"Missing vectors for {len(full)} complete conditions")
     columns = ("drug", "plate", "model", "trt", "ctrl", "L", "R", "decision")
     write_tsv(
         folder / "conditions.tsv",

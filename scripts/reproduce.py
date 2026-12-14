@@ -8,7 +8,6 @@ from tempfile import TemporaryDirectory
 
 from cohort_gate import REGISTRATION
 
-
 COHORT_COMMIT = "511440a4471a2f593923ffed67a9323733820ebd"
 EVIDENCE = "2826d5bb9b4b35f2d7510f6f1f81f89e9f00dcee"
 EXPLORATORY = Path("results/exploratory")
@@ -70,101 +69,105 @@ FLOAT_FIELDS = {
 }
 
 
-def frozen_inputs(root, work, *, full=False):
+def frozen_inputs(root: Path, work: Path, *, full: bool = False) -> None:
+    """Verify each protocol and input against the commit that froze it."""
+
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=root)
 
     files = git("ls-tree", "-r", "--name-only", COHORT_COMMIT, "config").decode().splitlines()
     if set(files) != {p.relative_to(root).as_posix() for p in (root / "config").glob("*.tsv")}:
-        raise ValueError("고정 코호트와 현재 설정 파일 목록 불일치")
+        raise ValueError("Configuration files differ from the frozen cohort")
     (work / "config").mkdir()
     for name in files:
         content = git("show", f"{COHORT_COMMIT}:{name}")
         if (root / name).read_bytes() != content:
-            raise ValueError(f"고정 코호트 설정과 불일치: {name}")
+            raise ValueError(f"Frozen cohort configuration mismatch: {name}")
         (work / name).write_bytes(content)
     if git("show", f"{REGISTRATION}:PREREGISTRATION.md") != (root / "PREREGISTRATION.md").read_bytes():
-        raise ValueError("등록 시점의 가설·분석 기준과 불일치")
+        raise ValueError("Preregistration differs from the original document")
     for name, revision in DESIGNS.items():
         if git("show", f"{revision}:{name}") != (root / name).read_bytes():
-            raise ValueError(f"탐색 분석 기준 불일치: {name}")
+            raise ValueError(f"Exploratory protocol mismatch: {name}")
     directory = EXPLORATORY / "inputs"
     files = git("ls-tree", "-r", "--name-only", EVIDENCE, directory).decode().splitlines()
     if not files or set(files) != {p.relative_to(root).as_posix() for p in (root / directory).glob("*.tsv")}:
-        raise ValueError("탐색 분석 입력 목록 불일치")
+        raise ValueError("Exploratory input file list mismatch")
     if not full:
         (work / directory).mkdir(parents=True)
     for name in files:
         content = git("show", f"{EVIDENCE}:{name}")
         if (root / name).read_bytes() != content:
-            raise ValueError(f"탐색 분석 입력 불일치: {name}")
+            raise ValueError(f"Exploratory input mismatch: {name}")
         if not full:
             (work / name).write_bytes(content)
 
 
-def compare_table(expected, actual):
+def compare_table(expected: Path, actual: Path) -> None:
+    """Match rows by key and compare missingness before numeric tolerance."""
+
     def load(path):
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f, delimiter="\t")
             header = reader.fieldnames
             if not header or len(set(header)) != len(header):
-                raise ValueError(f"표 헤더 오류: {path}")
+                raise ValueError(f"Invalid table header: {path}")
             records = {}
             keys = [k for k in header if k not in FLOAT_FIELDS]
             for row in reader:
                 key = tuple(row[k] for k in keys)
                 if None in row or None in row.values() or key in records:
-                    raise ValueError(f"행 길이 또는 고유 키 오류: {path.name} {key}")
+                    raise ValueError(f"Invalid row length or duplicate key: {path.name} {key}")
                 records[key] = row
         return header, records
 
     a, left = load(expected)
     b, right = load(actual)
     if a != b or left.keys() != right.keys():
-        raise ValueError(f"재현 표 구조 또는 키 불일치: {expected.name}")
+        raise ValueError(f"Table schema or key mismatch: {expected.name}")
     for key, row in left.items():
         for field in FLOAT_FIELDS.intersection(a):
             x, y = row[field], right[key][field]
             if any(value and not math.isfinite(float(value)) for value in (x, y)):
-                raise ValueError(f"유한하지 않은 수치: {expected.name} {key} {field}")
+                raise ValueError(f"Non-finite value: {expected.name} {key} {field}")
             if x == y:
                 continue
             if not x or not y or not math.isclose(float(x), float(y), rel_tol=0.0, abs_tol=1e-8):
-                raise ValueError(f"재현 수치 또는 결측 불일치: {expected.name} {key} {field}")
+                raise ValueError(f"Numeric value or missingness mismatch: {expected.name} {key} {field}")
 
 
-def compare_figure(expected, actual):
+def compare_figure(expected: Path, actual: Path) -> None:
     if expected.read_bytes() == actual.read_bytes():
         return
     from PIL import Image
 
     with Image.open(expected) as a, Image.open(actual) as b:
         if a.size != b.size or a.mode != b.mode or a.info != b.info or a.tobytes() != b.tobytes():
-            raise ValueError(f"재현 그림 불일치: {expected.name}")
+            raise ValueError(f"Figure mismatch: {expected.name}")
 
 
-def compare_exploration(expected, actual):
+def compare_exploration(expected: Path, actual: Path) -> None:
     tables = {p.relative_to(expected) for p in expected.rglob("*.tsv")}
     if not tables or tables != {p.relative_to(actual) for p in actual.rglob("*.tsv")}:
-        raise ValueError("탐색 결과표 목록 불일치")
+        raise ValueError("Exploratory table list mismatch")
     for name in sorted(tables):
         compare_table(expected / name, actual / name)
     if (expected / "inputs/genes.tsv").read_bytes() != (actual / "inputs/genes.tsv").read_bytes():
-        raise ValueError("고정 유전자 순서 또는 선정 통계 불일치")
+        raise ValueError("Fixed gene order or selection statistics differ")
     figures = {p.name for p in expected.glob("*.png")}
     if not figures or figures != {p.name for p in actual.glob("*.png")}:
-        raise ValueError("탐색 그림 목록 불일치")
+        raise ValueError("Exploratory figure list mismatch")
     for name in sorted(figures):
         compare_figure(expected / name, actual / name)
     if (expected / "README.md").read_bytes() != (actual / "README.md").read_bytes():
-        raise ValueError("탐색 보고서 불일치")
+        raise ValueError("Exploratory report mismatch")
     inputs = len(list((actual / "inputs").glob("*.tsv")))
     print(
-        f"탐색 결과 일치: 입력표 {inputs}개, 결과표 {len(tables) - inputs}개, 그림 {len(figures)}개, README"
+        f"Verified {inputs} exploratory inputs, {len(tables) - inputs} result tables, {len(figures)} figures and the exploratory report."
     )
 
 
-def replay(root, work, *, full=False):
+def replay(root: Path, work: Path, *, full: bool = False) -> int:
     def run(name):
         subprocess.run([sys.executable, root / "scripts" / name], cwd=work, check=True)
 
@@ -186,15 +189,15 @@ def replay(root, work, *, full=False):
     tables = root / "results/tables"
     regenerated = sorted((work / "results/tables").glob("*.tsv"))
     if {p.name for p in regenerated} != {p.name for p in tables.glob("*.tsv")} - COHORT_TABLES:
-        raise ValueError("재현 결과표 목록 불일치")
+        raise ValueError("Preregistered table list mismatch")
     for path in regenerated:
         compare_table(tables / path.name, path)
     if (root / "README.md").read_bytes() != (work / "README.md").read_bytes():
-        raise ValueError("재현 보고서 불일치")
+        raise ValueError("Project README mismatch")
     for name in ("hypothesis.png", "example.png"):
         a, b = (p / "results/figures" / name for p in (root, work))
         if a.exists() != b.exists():
-            raise ValueError(f"재현 그림 불일치: {name}")
+            raise ValueError(f"Figure mismatch: {name}")
         if a.exists():
             compare_figure(a, b)
     compare_exploration(root / EXPLORATORY, work / EXPLORATORY)
@@ -203,11 +206,13 @@ def replay(root, work, *, full=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--full", action="store_true", help="원자료에서 탐색 분석 입력표까지 재구축")
+    parser.add_argument(
+        "--full", action="store_true", help="Rebuild exploratory inputs from the original data"
+    )
     args = parser.parse_args()
     root = Path.cwd()
     with TemporaryDirectory(prefix="tahoe-reproduce-") as scratch:
         work = Path(scratch)
         frozen_inputs(root, work, full=args.full)
         count = replay(root, work, full=args.full)
-    print(f"사전등록 결과 일치: 결과표 {count}개, README, 판정별 그림")
+    print(f"Verified {count} preregistered result tables, the project README and figure status.")

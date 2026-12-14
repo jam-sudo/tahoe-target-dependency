@@ -1,14 +1,15 @@
 from collections import defaultdict
+from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 import numpy as np
+from numpy.typing import NDArray
 from scipy.stats import binomtest, rankdata
 
 from associations import dependencies
-from hypothesis import ranked_unit
+from hypothesis import DrugResponse, Scores, ranked_unit
 from inputs import index_rows, read_tsv, write_tsv
 from permutations import random_orders
-
 
 BETAS = (0.0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50)
 
@@ -21,14 +22,14 @@ def observed_pairs(folder, metric, models, eligible, scores):
     for (drug, model), row in index_rows(points, "drug", "model").items():
         i = indices[model]
         if not np.isclose(scores[targets[drug]][i], float(row["dependency"]), atol=1e-12, rtol=0):
-            raise ValueError(f"의존성 점수 불일치: {drug}, {model}")
+            raise ValueError(f"Dependency score mismatch: {drug}, {model}")
         by_drug[drug][i] = float(row["adjusted_response"])
     pairs = []
     for drug, values in sorted(by_drug.items()):
         mask = np.array(sorted(values))
         y = np.array([values[i] for i in mask])
         if len(y) < 20 or not np.isfinite(y).all() or np.ptp(y) == 0:
-            raise ValueError(f"관측 수 또는 보정 반응 오류: {drug}")
+            raise ValueError(f"Invalid observation count or adjusted response: {drug}")
         pairs.append((drug, targets[drug], mask, y))
     return pairs
 
@@ -61,7 +62,10 @@ def weighted_medians(values, weights):
     return result
 
 
-def bootstrap(pairs, scores, lineages, size=10000):
+def bootstrap(
+    pairs: list[DrugResponse], scores: Scores, lineages: NDArray[np.str_], size: int = 10000
+) -> dict[str, NDArray[np.float64]]:
+    """Resample targets as clusters and share within-lineage model draws across drugs."""
     rng = np.random.Generator(np.random.PCG64(20261213))
     targets, membership = np.unique([p[1] for p in pairs], return_inverse=True)
     sampled = rng.integers(len(targets), size=(size, len(targets)))
@@ -83,7 +87,7 @@ def bootstrap(pairs, scores, lineages, size=10000):
 def standardize(x):
     sd = np.std(x, axis=-1, keepdims=True)
     if np.any(sd == 0):
-        raise ValueError("모의 신호 또는 반응의 분산이 0임")
+        raise ValueError("Simulated signal or response has zero variance")
     return (x - np.mean(x, axis=-1, keepdims=True)) / sd
 
 
@@ -94,7 +98,7 @@ def tail_counts(null_ranks, response_ranks, observed):
         threshold = observed[batch, None] - 1e-12
         products = (y[batch] @ x.T for x, y in zip(null_ranks, response_ranks, strict=True))
         if len(null_ranks) % 2:
-            # 약물 수가 홀수이면 중앙값의 꼬리를 과반수 비교로 계산할 수 있다.
+            # For an odd number of drugs, the median reaches the threshold iff a majority do.
             above = sum((r >= threshold).astype(np.int16) for r in products)
             extreme = above > len(null_ranks) // 2
         else:
@@ -103,7 +107,15 @@ def tail_counts(null_ranks, response_ranks, observed):
     return np.array(hits)
 
 
-def simulate(pairs, scores, lineages, size=2000, permutations=9999, betas=BETAS):
+def simulate(
+    pairs: list[DrugResponse],
+    scores: Scores,
+    lineages: NDArray[np.str_],
+    size: int = 2000,
+    permutations: int = 9999,
+    betas: Sequence[float] = BETAS,
+) -> Iterator[tuple[float, np.ndarray, np.ndarray, np.ndarray]]:
+    """Inject a common standardized effect after adjustment and reuse the same null draws."""
     ids = np.arange(len(lineages))
     assignments = np.stack(list(random_orders(ids, lineages, size, 20261214)))
     reference = np.stack(list(random_orders(ids, lineages, permutations, 20261215)))
@@ -126,7 +138,7 @@ def simulate(pairs, scores, lineages, size=2000, permutations=9999, betas=BETAS)
         yield beta, observed, hits, (observed > 0) & (p <= 0.05)
 
 
-def estimate(folder):
+def estimate(folder: Path) -> None:
     panel = sorted(read_tsv("config/panel.tsv"), key=lambda r: r["model_id"])
     models = list(index_rows(panel, "model_id"))
     lineages = np.array([r["lineage"] for r in panel])

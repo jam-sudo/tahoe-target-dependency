@@ -1,12 +1,15 @@
 from collections import defaultdict
+from collections.abc import Mapping, Sequence
+from pathlib import Path
 
 import numpy as np
 
-from inputs import index_rows, read_tsv, write_tsv
+from inputs import Row, index_rows, read_tsv, write_tsv
 from responses import cell_residuals, correlation, median
 
 
-def comparisons(plates):
+def comparisons(plates: list[Row]) -> list[tuple[str, int, int]]:
+    """Match each primary well to single wells of the same formulation on other plates."""
     primary = {}
     others = []
     for r in index_rows(plates, "drug", "dose_um", "plate").values():
@@ -15,7 +18,7 @@ def comparisons(plates):
         drug, plate = r["drug"], int(r["plate"])
         if r["decision"] == "selected":
             if drug in primary:
-                raise ValueError(f"주 plate 중복: {drug}")
+                raise ValueError(f"Duplicate primary plate: {drug}")
             primary[drug] = plate
         else:
             others.append((drug, plate))
@@ -46,7 +49,8 @@ def repeat_scores(combos, models, profiles, parents):
             yield drug, a, b, model, same, baseline, n
 
 
-def plate_summary(rows):
+def plate_summary(rows: Sequence[Mapping[str, str | float]]) -> dict:
+    """Compute paired differences before aggregating over shared cell lines."""
     matched = [r for r in rows if r["decision_a"] == r["decision_b"] == "complete"]
     valid = [r for r in matched if r["pearson"] not in ("", None)]
     paired = [r for r in valid if r["other_pearson"] not in ("", None)]
@@ -63,19 +67,19 @@ def plate_summary(rows):
             for side in ("a", "b")
         ]
         raw = correlation(*([r["L"] for r in group] for group in sides), ranks=True)
-        residuals = [cell_residuals(group, "L") for group in sides]
-        if all(e is not None for e in residuals):
-            adjusted = correlation(*residuals, ranks=True)
+        left, right = (cell_residuals(group, "L") for group in sides)
+        if left is not None and right is not None:
+            adjusted = correlation(left, right, ranks=True)
     return dict(result, pearson=same, other_pearson=other, excess=excess, rho_L=raw, rho_residual=adjusted)
 
 
-def summarize_repeats(folder, plates, models, tested):
+def summarize_repeats(folder: Path, plates: list[Row], models: list[str], tested: set[str]) -> None:
     rows = read_tsv(folder / "inputs/repeat_pairs.tsv")
     records = index_rows(rows, "drug", "plate_a", "plate_b", "model")
     combos = comparisons(plates)
     expected = {(d, str(a), str(b), m) for d, a, b in combos for m in models}
     if records.keys() != expected:
-        raise ValueError("반복 측정의 처리명·plate·모델 키 불일치")
+        raise ValueError("Repeat treatment, plate or model key mismatch")
     groups = defaultdict(list)
     for r in rows:
         groups[r["drug"], int(r["plate_a"]), int(r["plate_b"])].append(r)

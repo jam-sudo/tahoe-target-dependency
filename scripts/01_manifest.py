@@ -5,7 +5,6 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
-
 REVISION = "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8"
 REPO = "tahoebio/Tahoe-100M"
 DOI = "10.25452/figshare.plus.27993248.v1"
@@ -22,7 +21,7 @@ def fetch_json(url):
 
 def manifest(tahoe, depmap):
     if tahoe["sha"] != REVISION or depmap["doi"] != DOI:
-        raise ValueError("입력 릴리스 불일치")
+        raise ValueError("Input release does not match the pinned revision")
 
     metadata = {f"metadata/{name}.parquet" for name in METADATA}
     shards = {f"{DE}/train-{i:05d}-of-01026.parquet" for i in range(1026)}
@@ -34,21 +33,21 @@ def manifest(tahoe, depmap):
         path = file["rfilename"]
         if path not in expected:
             if path.startswith(DE + "/") and path.endswith(".parquet"):
-                raise ValueError(f"예상하지 않은 DE 파일: {path}")
+                raise ValueError(f"Unexpected DE file: {path}")
             continue
         size = file["size"]
         lfs = file["lfs"]
         if path in found or size <= 0 or size != lfs["size"]:
-            raise ValueError(f"중복 파일 또는 크기 오류: {path}")
+            raise ValueError(f"Duplicate file or invalid size: {path}")
         if not re.fullmatch("[0-9a-f]{64}", lfs["sha256"]):
-            raise ValueError(f"SHA-256 오류: {path}")
+            raise ValueError(f"Invalid SHA-256 digest: {path}")
         found.add(path)
         if path in shards:
             shard_bytes += size
         url = f"https://huggingface.co/datasets/{REPO}/resolve/{REVISION}/{path}"
         rows.append(("tahoe", REVISION, path, url, size, "sha256", lfs["sha256"]))
     if found != expected or shard_bytes != 88_859_715_303:
-        raise ValueError("Tahoe 파일 목록 또는 DE 총 크기 불일치")
+        raise ValueError("Unexpected Tahoe file list or total DE size")
 
     found = set()
     for file in depmap["files"]:
@@ -56,13 +55,13 @@ def manifest(tahoe, depmap):
         if name not in DEPMAP:
             continue
         if name in found or file["id"] != DEPMAP[name] or file["size"] <= 0:
-            raise ValueError(f"DepMap 파일 오류: {name}")
+            raise ValueError(f"Unexpected or duplicate DepMap file: {name}")
         if not re.fullmatch("[0-9a-f]{32}", file["computed_md5"]):
-            raise ValueError(f"MD5 오류: {name}")
+            raise ValueError(f"Invalid MD5 digest: {name}")
         found.add(name)
         rows.append(("depmap", DOI, name, file["download_url"], file["size"], "md5", file["computed_md5"]))
     if found != set(DEPMAP):
-        raise ValueError("DepMap 파일 누락")
+        raise ValueError("Missing DepMap files")
     return sorted(rows)
 
 

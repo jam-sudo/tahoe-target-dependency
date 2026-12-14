@@ -1,17 +1,20 @@
 from collections import defaultdict
+from collections.abc import Iterable
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from scipy.stats import rankdata
 
 from inputs import write_tsv
 
 
-def median(values):
+def median(values: Iterable[float | None]) -> float | None:
     valid = [x for x in values if x is not None]
     return float(np.median(valid)) if valid else None
 
 
-def correlation(x, y, ranks=False):
+def correlation(x: ArrayLike, y: ArrayLike, ranks: bool = False) -> float | None:
+    x, y = np.asarray(x), np.asarray(y)
     if len(x) < 2 or np.ptp(x) == 0 or np.ptp(y) == 0:
         return None
     if ranks:
@@ -19,7 +22,10 @@ def correlation(x, y, ranks=False):
     return float(np.corrcoef(x, y)[0, 1])
 
 
-def cell_residuals(group, metric, counts=("trt", "ctrl")):
+def cell_residuals(
+    group, metric: str, counts: tuple[str, ...] = ("trt", "ctrl")
+) -> NDArray[np.float64] | None:
+    """Fit log cell counts within one drug and dose with at least 20 models."""
     y = np.array([r[metric] for r in group])
     if len(group) < 20 or np.ptp(y) == 0:
         return None
@@ -28,7 +34,10 @@ def cell_residuals(group, metric, counts=("trt", "ctrl")):
     return residuals if np.ptp(residuals) > 1e-12 else None
 
 
-def adjust_responses(rows, parents, metric="R", counts=("trt", "ctrl")):
+def adjust_responses(
+    rows, parents: dict[str, str], metric: str = "R", counts: tuple[str, ...] = ("trt", "ctrl")
+):
+    """Add residuals and leave-one-parent-out responses to each row in place."""
     by_drug, backgrounds = defaultdict(list), defaultdict(lambda: defaultdict(list))
     for r in rows:
         by_drug[r["drug"], r["dose"]].append(r)
@@ -54,7 +63,8 @@ def adjust_responses(rows, parents, metric="R", counts=("trt", "ctrl")):
     return by_drug
 
 
-def magnitudes(lfc, se):
+def magnitudes(lfc: ArrayLike, se: ArrayLike) -> tuple[float, float, bool]:
+    """Return L, the SE-adjusted R and an indicator for clipping at zero."""
     lfc, se = np.asarray(lfc, dtype=np.float64), np.asarray(se, dtype=np.float64)
     squared = np.dot(lfc, lfc)
     corrected = squared - np.dot(se, se)

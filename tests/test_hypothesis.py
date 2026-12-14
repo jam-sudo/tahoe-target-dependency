@@ -1,8 +1,8 @@
-from itertools import permutations
-from pathlib import Path
 import os
 import subprocess
 import sys
+from itertools import permutations
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -57,8 +57,10 @@ def test_registered_pipeline_and_two_independent_stopping_rules(tmp_path):
     r = run()
     assert r["status"] == "supported" and float(r["T"]) == pytest.approx(1) and float(r["p"]) == 0.0001
     figures = tmp_path / "results/figures"
-    assert all((figures / name).read_bytes().startswith(b"\x89PNG") for name in ("hypothesis.png", "example.png"))
-    assert "H1 지지" in (tmp_path / "README.md").read_text()
+    assert all(
+        (figures / name).read_bytes().startswith(b"\x89PNG") for name in ("hypothesis.png", "example.png")
+    )
+    assert "H1 supported" in (tmp_path / "README.md").read_text()
     tables = tmp_path / "results/tables"
     rho = [float(row["rho"]) for row in read_tsv(tables / "drug_rho.tsv")]
     null = [float(row["T"]) for row in read_tsv(tables / "h1_null.tsv")]
@@ -83,7 +85,7 @@ def test_registered_pipeline_and_two_independent_stopping_rules(tmp_path):
         and read_tsv(tables / "h1_null.tsv") == []
     )
     assert not list(figures.glob("*.png"))
-    assert "H1 판정 보류" in (tmp_path / "README.md").read_text()
+    assert "H1 on hold" in (tmp_path / "README.md").read_text()
     drugs[-1]["decision"] = "excluded"
     save()
     r = run()

@@ -11,7 +11,6 @@ import duckdb
 from inputs import download, source_file, sources, temporary_path, verify, write_tsv
 from plates import dose_um, plate_number
 
-
 KEY_QUERY = """
 SELECT DISTINCT plate, drug, concentration, concentration_unit, Cell_ID_DepMap
 FROM read_parquet(?)
@@ -34,7 +33,7 @@ def shard_keys(row, cache):
                 return json.loads(content)
         except (KeyError, UnicodeError, json.JSONDecodeError, AttributeError, TypeError):
             pass
-        print(f"처리 키 캐시 재검증: {output.name}", flush=True)
+        print(f"Rebuilding invalid treatment key cache: {output.name}", flush=True)
 
     path = Path("data/raw/tahoe") / row["path"]
     if path.exists():
@@ -62,7 +61,7 @@ def census(shards):
             keys.update(map(tuple, records))
             audit.append((row["path"], row["checksum"], len(records)))
             if len(audit) % 100 == 0 or len(audit) == len(shards):
-                print(f"처리 키 {len(audit)}/{len(shards)} 파일", flush=True)
+                print(f"Read treatment keys from {len(audit)}/{len(shards)} files", flush=True)
     return keys, audit
 
 
@@ -72,17 +71,17 @@ def depmap_models(model_path, effect_path):
         for row in csv.DictReader(file):
             model = row["ModelID"]
             if model in lineages:
-                raise ValueError(f"중복 ModelID: {model}")
+                raise ValueError(f"Duplicate ModelID: {model}")
             lineages[model] = row["OncotreeLineage"].strip()
     with effect_path.open(encoding="utf-8-sig", newline="") as file:
         header = file.readline().split(",", 1)[0]
         if header != "":
-            raise ValueError("Chronos 첫 열 헤더 불일치")
+            raise ValueError("Unexpected first column in the Chronos file")
         models = set()
         for line in file:
             model = line.split(",", 1)[0]
             if not re.fullmatch(r"ACH-[0-9]{6}", model) or model in models:
-                raise ValueError(f"잘못된 Chronos ModelID: {model}")
+                raise ValueError(f"Invalid Chronos ModelID: {model}")
             models.add(model)
     return models, lineages
 
@@ -126,20 +125,25 @@ def model_panel(keys, plates, models, lineages):
 def build_panel():
     inputs = sources()
     with Path("config/plates.tsv").open(encoding="utf-8", newline="") as file:
-        plates = {(r["drug"], int(r["plate"])) for r in csv.DictReader(file, delimiter="\t")
-                  if r["dose_um"] == "0.5" and r["decision"] == "selected"}
+        plates = {
+            (r["drug"], int(r["plate"]))
+            for r in csv.DictReader(file, delimiter="\t")
+            if r["dose_um"] == "0.5" and r["decision"] == "selected"
+        }
     if not plates:
-        raise ValueError("선정된 주 농도 plate 없음")
+        raise ValueError("No primary plate selected at the primary dose")
     depmap = {r["path"]: source_file(r) for r in inputs if r["source"] == "depmap"}
     models, lineages = depmap_models(depmap["Model.csv"], depmap["CRISPRGeneEffect.csv"])
     shards = [r for r in inputs if r["path"].startswith("metadata/pseudobulk_differential_expression/")]
     if len(shards) != 1026 or len({r["path"] for r in shards}) != 1026:
-        raise ValueError("DE manifest 파일 수 불일치")
+        raise ValueError("DE file count differs from the manifest")
     keys, audit = census(shards)
     panel, overlap, reasons, coverage = model_panel(keys, plates, models, lineages)
     write_tsv("results/tables/primary_coverage.tsv", ("drug", "plate", "panel_models_observed"), coverage)
     write_tsv("results/tables/key_qc.tsv", ("decision", "n_distinct_keys"), reasons)
     write_tsv("results/tables/key_inventory.tsv", ("path", "sha256", "distinct_keys"), audit)
-    write_tsv("results/tables/model_overlap.tsv", ("model_id", "lineage", "n_primary_drugs", "decision"), overlap)
+    write_tsv(
+        "results/tables/model_overlap.tsv", ("model_id", "lineage", "n_primary_drugs", "decision"), overlap
+    )
     write_tsv("config/panel.tsv", ("model_id", "lineage"), panel)
-    print(f"고유 조건 키 {len(keys):,}개, 교집합 모델 {len(panel)}개")
+    print(f"{len(keys):,} distinct condition keys, {len(panel)} shared models")

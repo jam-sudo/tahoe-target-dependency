@@ -84,7 +84,7 @@ def test_unobserved_conditions_are_distinct_from_filtered_and_zero(tmp_path):
     (missing,) = read_tsv(tmp_path / "missing_conditions.tsv")
     assert missing == dict(drug="D", plate="2", model="M3", decision="missing_condition")
     write_tsv(inputs / "conditions.tsv", columns, [*rows, rows[0]])
-    with pytest.raises(ValueError, match="중복"):
+    with pytest.raises(ValueError, match="duplicate"):
         conditions(tmp_path, {"D": 2}, models)
 
 

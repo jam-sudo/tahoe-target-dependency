@@ -16,7 +16,7 @@ def plate(drug, n, status="selected"):
 def test_repeat_matches_exact_treatment_and_weights_other_parents_once():
     rows = [plate("A", 2), plate("A", 8, "higher_plate"), plate("A", 13, "higher_plate")]
     assert comparisons(rows) == [("A", 2, 8), ("A", 2, 13)]
-    with pytest.raises(ValueError, match="중복"):
+    with pytest.raises(ValueError, match="duplicate"):
         comparisons(rows + [rows[0]])
     x = np.array([-1, 0, 1])
     parents = dict(A="P", B="P", C="Q", D="Q", E="")
@@ -100,7 +100,7 @@ def test_three_plates_count_the_treatment_once_and_missing_is_not_zero(tmp_path)
     assert float(no13["median_pearson"]) == 0
     assert float(tested["median_pearson"]) == 1
     write_tsv(path, cols, records[1:])
-    with pytest.raises(ValueError, match="불일치"):
+    with pytest.raises(ValueError, match="mismatch"):
         summarize_repeats(tmp_path, rows, models, {"B"})
 
 
@@ -147,7 +147,7 @@ def test_adjustment_uses_the_specified_covariates_and_same_observations():
     assert all(r[3] == 21 for r in result)
     assert result[0][4] == 1
     assert result[-1][4] == pytest.approx(spearmanr(x, pairs[0][-1]).statistic)
-    with pytest.raises(ValueError, match="중복"):
+    with pytest.raises(ValueError, match="duplicate"):
         index_rows(responses + [responses[0]], "drug", "model")
 
 

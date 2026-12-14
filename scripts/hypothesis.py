@@ -3,13 +3,16 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+from numpy.typing import NDArray
 from scipy.stats import rankdata
 
-from inputs import read_tsv, source_file, write_tsv
-from permutations import permutations, permutation_result
+from inputs import Row, read_tsv, source_file, write_tsv
+from permutations import permutation_result, permutations
 from plates import DOSES
 from responses import correlation
 
+type Scores = dict[str, NDArray[np.float64]]
+type DrugResponse = tuple[str, str, NDArray[np.intp], NDArray[np.float64]]
 
 H1_FIELDS = (
     "registration_sha",
@@ -36,7 +39,8 @@ RHO_FIELDS = ("drug", "parent", "entrez", "models", "rho", "decision")
 DOSE_FIELDS = ("drug", "models", "rho_0.05", "rho_0.5", "rho_5", "decision")
 
 
-def dependency_scores(path, models, drugs):
+def dependency_scores(path: Path, models: list[str], drugs: list[Row]) -> Scores:
+    """Index negative Chronos effects by Entrez ID in the fixed model order."""
     columns = {r["entrez"]: f"{r['tahoe_targets']} ({r['entrez']})" for r in drugs}
     scores = {e: np.full(len(models), np.nan) for e in columns}
     indexes = {m: i for i, m in enumerate(models)}
@@ -45,19 +49,19 @@ def dependency_scores(path, models, drugs):
         reader = csv.reader(f)
         header = next(reader)
         if header[0] or len(set(header)) != len(header):
-            raise ValueError("Chronos 헤더 중복 또는 모델 열 불일치")
+            raise ValueError("Duplicate Chronos column or unexpected model header")
         positions = {e: header.index(col) for e, col in columns.items()}
         for row in reader:
             model = row[0]
             if model not in indexes:
                 continue
             if model in seen or len(row) != len(header):
-                raise ValueError("Chronos 모델 행 중복 또는 크기 불일치")
+                raise ValueError("Duplicate Chronos model or invalid row length")
             seen.add(model)
             for e, j in positions.items():
                 scores[e][indexes[model]] = -float(row[j])
     if seen != set(models) or any(not np.isfinite(x).all() for x in scores.values()):
-        raise ValueError("고정 표적·모델의 Chronos 점수 누락")
+        raise ValueError("Missing Chronos score for a fixed target or model")
     return scores
 
 
@@ -68,21 +72,25 @@ def response_values(rows, models):
         key = (r["drug"], float(r["dose"]))
         i = indexes[r["model"]]
         if i in values[key]:
-            raise ValueError("중복 약물·농도·모델 반응")
+            raise ValueError("Duplicate response for a drug, dose and model")
         y = float(r["Y"]) if r["Y"] not in ("", None) else None
         if y is not None and not np.isfinite(y):
-            raise ValueError("유한하지 않은 저장 반응")
+            raise ValueError("Non-finite response in the saved table")
         values[key][i] = y
     return {k: {i: y for i, y in by_model.items() if y is not None} for k, by_model in values.items()}
 
 
-def ranked_unit(x):
+def ranked_unit(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Center and normalize average ranks so their dot product gives Spearman rho."""
     ranks = rankdata(x, axis=-1, method="average")
     ranks -= ranks.mean(axis=-1, keepdims=True)
     return ranks / np.linalg.norm(ranks, axis=-1, keepdims=True)
 
 
-def primary_pairs(drugs, values, scores):
+def primary_pairs(
+    drugs: list[Row], values: dict[tuple[str, float], dict[int, float]], scores: Scores
+) -> tuple[list[DrugResponse], list[tuple]]:
+    """Fix the evaluable drugs and observed model indices before permutation."""
     pairs = []
     rows = []
     for row in sorted(drugs, key=lambda r: r["drug"]):
@@ -106,7 +114,10 @@ def primary_pairs(drugs, values, scores):
     return pairs, rows
 
 
-def hypothesis_test(pairs, scores, lineages):
+def hypothesis_test(
+    pairs: list[DrugResponse], scores: Scores, lineages: list[str]
+) -> tuple[dict, NDArray[np.float64]]:
+    """Shuffle whole DepMap rows within lineage and rerank each drug's observed models."""
     exact, draws = permutations(np.arange(len(lineages)), np.asarray(lineages))
     orders = np.stack(list(draws))
     null_by_drug = []
@@ -155,7 +166,7 @@ def build_h1(config=Path("config"), derived=Path("data/derived/profiles"), table
     (gate,) = read_tsv(tables / "first_gate.tsv")
     (qc,) = read_tsv(tables / "qc.tsv")
     (control,) = read_tsv(tables / "positive_control.tsv")
-    result = dict(
+    result: dict[str, str | float | int | None] = dict(
         registration_sha=gate["registration_sha"],
         panel_models=gate["panel_models"],
         cohort_parents=gate["eligible_parents"],

@@ -1,7 +1,7 @@
 import pytest
 from rdkit import Chem
 
-from chemical_sources import ChemicalSources, PUBCHEM
+from chemical_sources import PUBCHEM, ChemicalSources
 from compound_identity import compatible, match_chembl, salt_parent
 
 
@@ -39,5 +39,5 @@ def test_recorded_response_replays_offline_and_detects_changes(tmp_path, monkeyp
     monkeypatch.setattr("chemical_sources.response_bytes", lambda url: pytest.fail(url))
     assert ChemicalSources().get(url) == {"CID": 1}
     next((tmp_path / "data/raw/pubchem").glob("*.json")).write_bytes(b'{"CID":2}')
-    with pytest.raises(ValueError, match="체크섬"):
+    with pytest.raises(ValueError, match="Checksum"):
         ChemicalSources().get(url)

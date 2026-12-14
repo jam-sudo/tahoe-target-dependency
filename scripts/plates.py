@@ -6,22 +6,21 @@ import duckdb
 
 from inputs import source_file, sources, write_tsv
 
-
 DOSES = (0.05, 0.5, 5.0)
 
 
-def plate_number(value):
+def plate_number(value: str | int) -> int | None:
     match = re.fullmatch(r"(?:plate)?([1-9][0-9]*)", str(value))
     return int(match[1]) if match else None
 
 
-def dose_um(value, unit):
-    if unit not in ("uM", "µM", "μM") or type(value) not in (float, int):
+def dose_um(value: object, unit: object) -> float | None:
+    if unit not in ("uM", "µM", "μM") or not (type(value) is float or type(value) is int):
         return None
     return next((dose for dose in DOSES if abs(value - dose) <= 0.00001), None)
 
 
-def treatment(text):
+def treatment(text: str) -> tuple[str, object, object] | None:
     try:
         parts = ast.literal_eval(text)
     except (TypeError, ValueError, SyntaxError):
@@ -35,6 +34,7 @@ def treatment(text):
 
 
 def select_plates(samples, drugs):
+    """Pick the first single-well plate at each dose, reserving plate 14 for repeats."""
     originals = defaultdict(set)
     for name in drugs:
         originals[name.strip()].add(name)
@@ -44,11 +44,11 @@ def select_plates(samples, drugs):
     excluded = []
     for sample, plate_text, original, text in samples:
         if not sample:
-            raise ValueError("표본 ID 누락")
+            raise ValueError("Missing sample ID")
         record = (plate_text, original, text)
         if sample in seen:
             if seen[sample] != record:
-                raise ValueError(f"표본 키 충돌: {sample}")
+                raise ValueError(f"Conflicting sample key: {sample}")
             continue
         seen[sample] = record
         plate = plate_number(plate_text)
@@ -97,7 +97,10 @@ def plates():
     drug_path = source_file(files["metadata/drug_metadata.parquet"])
     samples = duckdb.read_parquet(str(sample_path)).select("sample, plate, drug, drugname_drugconc")
     drugs = duckdb.read_parquet(str(drug_path)).select("drug")
-    selected, excluded = select_plates(samples.fetchall(), [name for name, in drugs.fetchall()])
+    selected, excluded = select_plates(samples.fetchall(), [name for (name,) in drugs.fetchall()])
     write_tsv("config/plates.tsv", ("drug", "dose_um", "plate", "n_wells", "decision"), selected)
-    write_tsv("results/tables/sample_exclusions.tsv",
-              ("sample", "plate", "drug_original", "drugname_drugconc", "reason"), excluded)
+    write_tsv(
+        "results/tables/sample_exclusions.tsv",
+        ("sample", "plate", "drug_original", "drugname_drugconc", "reason"),
+        excluded,
+    )

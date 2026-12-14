@@ -1,5 +1,5 @@
 from controls import build_controls
 
-
 if __name__ == "__main__":
-    print(build_controls()["status"])
+    status = build_controls()["status"]
+    print("Preregistered positive control:", status.replace("_", " "))

@@ -11,6 +11,39 @@ def interval(row):
     return f"{number(row['q025'])}∼{number(row['q975'])}"
 
 
+def coverage(folder, conditions, labels, panel):
+    absent = read_tsv(folder / "missing_conditions.tsv")
+    pairs = index_rows(conditions + absent, "drug", "model")
+    drugs = {d for d, _ in pairs}
+    models = index_rows(panel, "model_id")
+    if pairs.keys() != {(d, m) for d in drugs for m in models}:
+        raise ValueError("조건표의 세포주가 고정 패널과 다름")
+    targets = {d for d, row in labels.items() if row["decision"] == "eligible"}
+    counts = Counter(r["drug"] for r in conditions if r["decision"] == "complete")
+    rows = [
+        r
+        for r in read_tsv(folder / "cell_count_correlations.tsv")
+        if r["cell_count"] == "trt" and r["response"] == "adjusted_L"
+    ]
+    adjusted = {d: int(r["n_models"]) for d, r in index_rows(rows, "drug").items()}
+    if adjusted.keys() != counts.keys() or any(not 0 <= n <= counts[d] for d, n in adjusted.items()):
+        raise ValueError("약물별 보정 전후 관측 수 불일치")
+
+    def row(title, group):
+        total = len(group) * len(panel)
+        missing = sum(r["drug"] in group for r in absent)
+        low = sum(r["drug"] in group and r["decision"] == "low_cell_counts" for r in conditions)
+        complete = sum(counts[d] for d in group)
+        fitted = sum(adjusted.get(d, 0) for d in group)
+        if missing + low + complete != total:
+            raise ValueError(f"조건별 제외 수와 집계가 맞지 않음: {title}")
+        return f"| {title} {len(group)}개 | {total:,} | {missing:,} | {low:,} | {complete:,} | {fitted:,} |"
+
+    rows = [row("전체 처리명", drugs), row("적격 모화합물", targets)]
+    short = [f"{d}({counts[d]}개)" for d in sorted(drugs) if counts[d] < 20]
+    return "\n".join(rows), ", ".join(short)
+
+
 def report(folder, h1, flow, drugs, panel):
     summary = index_rows(read_tsv(folder / "summary.tsv"), "metric")
     main = summary["L"]
@@ -29,7 +62,7 @@ def report(folder, h1, flow, drugs, panel):
     conditions = read_tsv(folder / "inputs/conditions.tsv")
     de = index_rows(read_tsv("config/de_methods.tsv"), "criterion")
     counts = Counter(r["decision"] for r in conditions)
-    names = {r["drug"] for r in conditions}
+    sample_rows, too_few = coverage(folder, conditions, labels, panel)
     n_lineages = len({r["lineage"] for r in panel})
     n_genes = int(genes["selected"])
     n_files = sum("pseudobulk_differential_expression" in r["path"] for r in read_tsv("config/sources.tsv"))
@@ -149,16 +182,17 @@ make reproduce
     differences = [r for (k, _), r in breakdown.items() if k == "plate_pair"]
     target_drops = [r for (m, k, _), r in influence.items() if m == "L" and k == "without_target"]
     n_treatment = sum(r["drug"] == "Encorafenib" and int(r["trt"]) < 50 for r in conditions)
-    n_target = sum(labels[r["drug"]]["decision"] == "eligible" for r in conditions)
-    n_missing = n_target - int(main["drug_models"])
+    pairs = read_tsv(folder / "inputs/control_pairs.tsv")
+    control_drugs = {r[k] for r in pairs for k in ("drug_a", "drug_b")}
+    repeat_rows = read_tsv(folder / "repeat_plates.tsv")
+    tested_plates = sorted(
+        {int(r[k]) for r in repeat_rows if r["drug"] in rho["L"] for k in ("plate_a", "plate_b")}
+    )
     n_repeats = len(read_tsv(folder / "inputs/repeat_pairs.tsv"))
     n_13 = int(same["comparisons"]) - int(restricted["comparisons"])
     n_qualify = int(genes["selected"]) + int(genes["above_cap"])
     points = read_tsv(folder / "points_L.tsv")
     n_models = Counter(r["drug"] for r in points)
-    absent = read_tsv(folder / "missing_conditions.tsv")
-    n_absent = len(absent)
-    n_target_absent = sum(labels[r["drug"]]["decision"] == "eligible" for r in absent)
     nonzero = sum(float(r["difference"]) > 0 for r in differences)
     model_excluded = {r["model_id"] for r in panel} - {r["model"] for r in points}
     power_rows = "\n".join(
@@ -170,17 +204,23 @@ make reproduce
 
 [프로젝트 개요](../../README.md) · [첫 탐색 설계](METHOD.md) · [결과를 본 뒤 정한 점검 기준](FOLLOWUP.md) · [사전등록 판정](../tables/h1.tsv)
 
-사전등록 검정은 코호트 단계에서 보류했다. 나는 후속 탐색에서만 모화합물 {h1["minimum_parents"]}개 하한과 미축소 계수·표준오차 확인 조건을 풀었다. 표준오차가 어떤 계수에 대응하는지 불확실해, 표준오차를 쓰지 않는 반응 크기 L을 주 지표로 정했다. 표준오차를 반영하는 등록식 R은 민감도 분석에만 썼다.
+사전등록 분석은 코호트 단계에서 멈췄다. H1 검정과 세 농도 비교는 실행하지 않았다. 나는 0.5 µM 후속 탐색에서만 모화합물 {h1["minimum_parents"]}개 하한과 미축소 계수·표준오차 확인 조건을 풀었다. 표준오차가 어떤 계수에 대응하는지 불확실해, 표준오차를 쓰지 않는 반응 크기 L을 주 지표로 정했다. 표준오차를 반영하는 등록식 R은 민감도 분석에만 썼다.
 
 0.5 µM에서 표적에 더 의존하는 세포주일수록 반응이 크다는 일관된 증거는 얻지 못했다. 약물별 상관 중앙값은 L에서 {number(main["median_rho"], 4)}, R에서 {number(summary["R"]["median_rho"], 4)}이었다. 양성 대조도 통과하지 못했다. 이 결과를 본 뒤 반복 측정과 양성 대조를 점검하고, 보정 방법과 표본 구성에 따른 변동, 가정한 신호 크기별 검정력을 살폈다.
 
 ## 분석에 남은 표본
 
-- 주 plate를 정한 처리명 {len(names)}개와 패널 세포주 {len(panel)}개의 조합 중 {n_absent}개는 원자료에 없었다. 관측한 {len(conditions):,}개 조건에서 처리군이나 대조군의 세포 수가 50개 미만인 {counts["low_cell_counts"]:,}개를 제외했다.
-- 남은 {counts["complete"]:,}개 조건의 95% 이상에서 평균 발현량(`baseMean`)이 10 이상이고 유한한 계수와 양의 유한한 표준오차를 갖는 유전자는 {n_qualify:,}개였다. 발현량 중앙값이 큰 순으로 {n_genes:,}개를 고정했다. 모든 조건에서 이 유전자들의 벡터를 완성했다.
-- 적격 모화합물 {h1["cohort_parents"]}개에 한정하면 {n_target_absent}개 조합은 관측되지 않았고, 관측한 {n_target:,}개 중 {n_missing}개가 세포 수 기준에서 탈락했다. Encorafenib은 관측한 {n_treatment}개 세포주 모두에서 처리군의 세포 수가 50개 미만이었다. 최종 표본은 약물 {main["drugs"]}개, 표적 {main["targets"]}개, 고유 세포주 {base["models"]}개, 약물·세포주 조합 {int(main["drug_models"]):,}개다. 세포주 {", ".join(sorted(model_excluded))}에서는 세포 수 기준을 통과한 관측이 없었다.
+주 plate를 정한 각 처리명과 세포주 {len(panel)}개를 짝지었다. 원자료에 조합이 없는 경우와 처리군이나 대조군의 세포 수가 50개 미만인 경우를 구분했다. 둘째 행은 첫째 행에서 표적 선정 기준을 통과한 제형만 남긴 결과다.
 
-[관측되지 않은 조합](missing_conditions.tsv) · [조건별 세포 수와 제외 사유](inputs/conditions.tsv) · [고정 유전자와 순서](inputs/genes.tsv) · [유전자 선정](gene_qc.tsv) · [의존성 점수](inputs/dependencies.tsv)
+| 범위 | 가능한 조합 | 미관측 | 세포 수 미달 | 벡터 완성 | L 보정 완료 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+{sample_rows}
+
+- **유전자 선정**에 쓴 {counts["complete"]:,}개 조건 중 95% 이상에서 평균 발현량(`baseMean`)이 10 이상이고 유한한 계수와 양의 유한한 표준오차를 갖는 유전자는 {n_qualify:,}개였다. 발현량 중앙값이 큰 순으로 {n_genes:,}개를 고정했다.
+- **세포 수 회귀**에 필요한 세포주 20개를 확보하지 못한 처리는 {too_few}였다. 이 중 적격 모화합물인 Encorafenib은 관측한 {n_treatment}개 세포주 모두에서 처리군의 세포 수가 50개 미만이었다.
+- **최종 표본**은 약물 {main["drugs"]}개, 표적 {main["targets"]}개, 고유 세포주 {base["models"]}개, 약물·세포주 조합 {int(main["drug_models"]):,}개다. 세포주 {", ".join(sorted(model_excluded))}에서는 세포 수 기준을 통과한 관측이 없었다.
+
+[미관측 조합](missing_conditions.tsv) · [조건별 세포 수와 제외 사유](inputs/conditions.tsv) · [고정 유전자와 순서](inputs/genes.tsv) · [유전자 선정](gene_qc.tsv) · [반응 보정](response_qc.tsv) · [의존성 점수](inputs/dependencies.tsv)
 
 ## 약물 안에서의 순위상관
 
@@ -219,13 +259,17 @@ R이 0으로 절단된 조건은 {int(responses["complete_conditions"]):,}개 �
 
 **반응 크기의 일치도**는 공통 세포주에서 L의 순위가 plate 간에 얼마나 유지되는지 나타낸다. 각 plate에서 세포 수를 따로 보정했다. 배경을 공유하는 데서 생길 수 있는 상관을 피하려고 이 비교에서는 다른 약물의 평균을 빼지 않았다. 공통 세포주가 20개 이상인 plate 쌍마다 통계를 구했다. 여러 쌍이 있는 처리명은 쌍별 값의 중앙값으로 한 번만 세고, 마지막으로 처리명 간 중앙값을 구했다.
 
-{same["comparisons"]}개 비교 중 {n_13}개에 plate 13이 들어간다. [Huang의 반복 라벨 점검](https://arxiv.org/pdf/2611.01604#page=6)에서도 이 plate의 일치도가 낮았다. 그 연구는 세포주 평균 발현으로 반복 well의 순위를 살폈다. 나는 세포주별로 같은 처리와 다른 처리의 유사도를 비교했다. 이 결과만으로 라벨 오류를 판단할 수 없다. plate 13을 빼면 {restricted["drugs"]}개 처리명만 남아 전체 약물로 일반화하기 어렵다.
+{same["comparisons"]}개 비교 중 {n_13}개에 plate 13이 들어간다. 특히 표적 분석에 쓴 제형 {tested["drugs"]}개의 반복은 모두 plate {"·".join(map(str, tested_plates))} 조합이었다. plate 13을 빼면 다른 처리명 {restricted["drugs"]}개만 남는다.
+
+[Huang의 반복 라벨 점검](https://arxiv.org/pdf/2611.01604#page=6)에서도 plate 13의 일치도가 낮았다. 그 연구는 세포주 평균 발현으로 반복 well의 순위를 살폈다. 나는 세포주별로 같은 처리와 다른 처리의 유사도를 비교했다. 이 결과만으로 라벨 오류를 판단하거나 전체 약물의 반복 일치도를 추정하기는 어렵다.
 
 [세포주별 비교와 탈락 사유](inputs/repeat_pairs.tsv) · [plate별 결과](repeat_plates.tsv) · [처리명별 결과](repeat_drugs.tsv) · [반복 요약](repeat_qc.tsv)
 
 ## 양성 대조
 
-Tahoe의 작용기전 분류가 있는 약물 중 서로 다른 plate에서 공통 세포주가 20개 이상인 쌍을 비교했다. 점수는 세포주별 발현 벡터 간 Pearson r의 중앙값이다. 같은 기전 {control["same_classes"]}개 계열의 약물 쌍에서 중앙값은 {number(ctrl["same_median"], 4)}, 다른 기전의 약물 쌍에서는 {number(ctrl["other_median"], 4)}이었다. 각 plate 안에서 기전 라벨을 {int(control["valid"]):,}회 섞어 차이를 검정했다(단측 p = {number(control["p"], 4)}).
+Tahoe의 작용기전 분류가 있는 약물 중 서로 다른 plate에서 공통 세포주가 20개 이상인 약물 쌍을 골랐다. 약물 {len(control_drugs)}개에서 {len(pairs):,}쌍을 비교했다. 쌍마다 세포주별 발현 벡터 간 Pearson r의 중앙값을 구했다.
+
+같은 기전의 쌍은 {control["same_classes"]}개 계열에서 나왔다. 유사도 중앙값은 같은 기전에서 {number(ctrl["same_median"], 4)}, 다른 기전에서 {number(ctrl["other_median"], 4)}이었다. 각 plate 안에서 기전 라벨을 {int(control["valid"]):,}회 섞어 차이를 검정했다(단측 p = {number(control["p"], 4)}).
 
 | 포함한 쌍 | 같은 기전 | 다른 기전 | 중앙값 차이 |
 | --- | ---: | ---: | ---: |

@@ -5,7 +5,35 @@ from urllib.parse import urlsplit
 import pytest
 from PIL import Image
 
+from inputs import write_tsv
+from portfolio import coverage
 from reproduce import compare_figure, compare_table, frozen_inputs, replay
+
+
+def test_report_counts_unobserved_and_low_cell_conditions_separately(tmp_path):
+    panel = [{"model_id": m} for m in ("M1", "M2")]
+    labels = {"D": {"decision": "eligible"}, "E": {"decision": "excluded"}}
+    rows = [
+        {"drug": "D", "model": "M1", "decision": "complete"},
+        {"drug": "D", "model": "M2", "decision": "low_cell_counts"},
+        {"drug": "E", "model": "M1", "decision": "low_cell_counts"},
+    ]
+    write_tsv(tmp_path / "missing_conditions.tsv", ("drug", "model"), [("E", "M2")])
+    write_tsv(
+        tmp_path / "cell_count_correlations.tsv",
+        ("drug", "cell_count", "response", "n_models"),
+        [("D", "trt", "adjusted_L", 0)],
+    )
+    table, short = coverage(tmp_path, rows, labels, panel)
+    assert table.splitlines() == [
+        "| 전체 처리명 2개 | 4 | 1 | 2 | 1 | 0 |",
+        "| 적격 모화합물 1개 | 2 | 0 | 1 | 1 | 0 |",
+    ]
+    assert short == "D(1개), E(0개)"
+    with pytest.raises(ValueError, match="고정 패널"):
+        coverage(tmp_path, rows[:-1], labels, panel)
+    with pytest.raises(ValueError, match="중복"):
+        coverage(tmp_path, [*rows, rows[0]], labels, panel)
 
 
 def test_compare_table_matches_keys_and_preserves_missing_values(tmp_path):

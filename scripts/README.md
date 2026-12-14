@@ -26,4 +26,6 @@ I run the pipeline from the [repository root](../README.md#reproduce-the-results
 
 [reproduce.py](reproduce.py) checks the original protocols, configuration and input tables against the commits that fixed them. It reruns the analysis in a temporary directory. Table comparisons match keys and missing values exactly and allow an absolute difference of 10⁻⁸ in numeric fields listed in `FLOAT_FIELDS`. The gene list and both reports must match byte for byte. Figures must match in dimensions, color mode, metadata and decoded pixels.
 
+For the permutation histogram, I round the plotted values and bin edges to 12 decimal places. This keeps tied ranks in the same bin across platforms. The stored statistics and permutation tests retain their original precision.
+
 `make reproduce` uses the committed input tables. [Rebuilding from the release files](../results/exploratory/README.md#reproduction) also checks the extraction step. The [tests](../tests) exercise the full decision path on synthetic data, including the branches the frozen cohort never reached.

@@ -3,10 +3,12 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import numpy as np
 import pytest
 from PIL import Image
 
 from cohort_gate import REGISTRATION
+from exploratory_figure import permutation_histogram
 from inputs import write_tsv
 from portfolio import coverage
 from reproduce import compare_figure, compare_table, frozen_inputs, replay
@@ -80,6 +82,17 @@ def test_change_to_frozen_record_stops_replay(tmp_path, monkeypatch, name, messa
     monkeypatch.setattr(Path, "read_bytes", lambda path: read(path) + (b"\n" if path == record else b""))
     with pytest.raises(ValueError, match=message):
         frozen_inputs(root, tmp_path)
+
+
+def test_histogram_keeps_rank_ties_together_across_roundoff():
+    null = np.array([-0.125, -0.0625, 0, 0, 0.0625, 0.125])
+    for direction in (-np.inf, np.inf):
+        values = np.nextafter(null, direction)
+        original = values.copy()
+        counts, edges = permutation_histogram(values, bins=4)
+        np.testing.assert_array_equal(counts, [1, 1, 2, 2])
+        np.testing.assert_array_equal(edges, [-0.125, -0.0625, 0, 0.0625, 0.125])
+        np.testing.assert_array_equal(values, original)
 
 
 def test_figure_comparison_checks_pixels_and_resolution(tmp_path):

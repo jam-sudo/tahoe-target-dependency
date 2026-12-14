@@ -60,6 +60,12 @@ def paired(ax, labels, primary, reference, limits, ticks, xlabel):
     ax.scatter(primary, y - 0.07, color=RED, edgecolor="white", lw=0.45, s=22, zorder=4)
 
 
+def permutation_histogram(values: np.ndarray, bins: int = 32) -> tuple[np.ndarray, np.ndarray]:
+    # Round only for display so floating-point noise cannot split rank ties at a bin edge.
+    edges = np.histogram_bin_edges(values, bins=bins).round(12)
+    return np.histogram(values.round(12), bins=edges)
+
+
 def association(folder):
     rho = {
         m: {r["drug"]: float(r["rho"]) for r in read_tsv(folder / f"drug_rho_{m}.tsv") if r["rho"]}
@@ -88,7 +94,10 @@ def association(folder):
     )
     dist = fig.add_axes((0.643, 0.61, 0.324, 0.213))
     guide(dist, "y")
-    dist.hist(null, bins=32, color="#A9B8C2", edgecolor="white", lw=0.3)
+    counts, edges = permutation_histogram(null)
+    dist.bar(
+        edges[:-1], counts, width=np.diff(edges), align="edge", color="#A9B8C2", edgecolor="white", lw=0.3
+    )
     dist.axvline(observed, lw=1.45, color=RED)
     dist.text(
         observed + 0.006,

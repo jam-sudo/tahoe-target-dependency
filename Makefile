@@ -1,7 +1,12 @@
-.PHONY: manifest test
+.PHONY: manifest lint test
 
 manifest:
 	uv run --locked python scripts/01_manifest.py
+
+lint:
+	uv run --locked ruff check scripts tests
+	uv run --locked ruff format --check scripts tests
+	uv run --locked --group curation ty check --extra-search-path scripts scripts tests
 
 test:
 	uv run --locked --group curation pytest -q

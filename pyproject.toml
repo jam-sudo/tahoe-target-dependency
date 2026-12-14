@@ -1,6 +1,8 @@
 [project]
 name = "tahoe-target-dependency"
 version = "0.1.0"
+description = "Within-drug comparisons of target dependency and transcriptional response in Tahoe-100M and DepMap"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = ["duckdb", "matplotlib", "numpy", "pillow", "scipy"]
 
@@ -8,8 +10,20 @@ dependencies = ["duckdb", "matplotlib", "numpy", "pillow", "scipy"]
 curation = [
     "rdkit>=2026.9.3",
 ]
-dev = ["pytest"]
+dev = [
+    "pytest",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+src = ["scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
